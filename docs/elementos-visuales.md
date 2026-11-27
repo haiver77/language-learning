@@ -29,13 +29,14 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 
 ## 4. Práctica y modos
 
-4.1. **Vista Practice** (`[data-panel="practice"]`): selector de modo oculto visualmente (`#modeSelect`) y lista de botones (`.mode-option[data-mode]`) para Manual Mode, Speaking Practice Mode, Intensive Challenge y Writing Practice Mode. El modo seleccionado se indica con `active`. El selector también contiene la opción Auto Mode.
+4.1. **Vista Practice** (`[data-panel="practice"]`): selector de modo oculto visualmente (`#modeSelect`) y lista de botones (`.mode-option[data-mode]`) para Manual Mode, Speaking Practice Mode, Intensive Challenge, Intensive Memorization y Writing Practice Mode. El modo seleccionado se indica con `active`. El selector también contiene la opción Auto Mode.
 
 4.2. **Contenido del modo** (`#modeContent`): se reemplaza según el modo:
 - Manual: no añade controles propios al contenedor; siguen disponibles los controles de frase de 2.3.
 - Auto: intervalo (`#autoInterval`), aleatorio (`#auto-random`), inicio (`#autoStart`), detención (`#autoStop`) y estado (`#autoStatus`).
 - Speaking: panel de transcripción y puntuación (`#sp-live`, `#sp-progress`, `#sp-score`, `#sp-silence-counter`), opción aleatoria (`#sp-random`), similitud mínima (`#sp-min`), esperas (`#sp-wait`, `#sp-after-min`), inicio y detención (`#sp-start`, `#sp-stop`) y estado (`#sp-status`). La tarjeta de práctica complementaria descrita en 2.2 muestra el contador diario (`#sp-practiced-today`) y los indicadores de práctica.
 - Intensive Challenge: la tarjeta condicional de `#speakingPracticePanel` muestra la cantidad de frases practicadas hoy (`#ic-practiced-today`), transcripción, progreso, estado, contador y celebración (`#ic-live`, `#ic-progress`, `#ic-score`, `#ic-status`, `#ic-silence-counter`, `#ic-celebration`).
+- Intensive Memorization: la misma tarjeta condicional con prefijo `im-` (`#im-practiced-today`, `#im-live`, `#im-progress`, `#im-score`, `#im-status`, `#im-silence-counter`, `#im-celebration`) y un indicador de fase y repetición (`#im-phase`, por ejemplo `Memorize 2/3` o `Recall 1/3`).
 - Escritura: opción aleatoria (`#wr-random`), inicio y detención (`#wr-start`, `#wr-stop`) y estado (`#wr-status`); la tarjeta de `#writingPracticePanel` contiene el campo de respuesta y sus indicadores.
 
 4.3. **Acceso a estadísticas**: tarjeta `button[data-open-statistics]` dentro de la vista Practice.
@@ -82,7 +83,7 @@ La vista `[data-panel="csv"]` contiene el editor `#csvBox` y su presentación su
 
 ## 9. Ajustes
 
-La vista `[data-panel="settings"]` contiene `#settingsPanel`. El menú `[data-settings-view="menu"]` ofrece botones `data-settings-open` para `appearance`, `languages`, `speaking`, `course` y `goal`. Las vistas de detalle usan `[data-settings-view]`, botones de retorno `[data-settings-back]` y, antes de seleccionarse, `aria-hidden="true"` e `inert`.
+La vista `[data-panel="settings"]` contiene `#settingsPanel`. El menú `[data-settings-view="menu"]` ofrece botones `data-settings-open` para `appearance`, `languages`, `speaking`, `course`, `memorization` y `goal`. Las vistas de detalle usan `[data-settings-view]`, botones de retorno `[data-settings-back]` y, antes de seleccionarse, `aria-hidden="true"` e `inert`.
 
 9.1. **Appearance** (`[data-settings-view="appearance"]`): nombre de tema (`#activeThemeName`), opciones de tema (`#visualThemeChoices`, `label[data-theme]` con radios `name="visualTheme"`) y estado (`#themeSaveStatus`).
 
@@ -92,7 +93,9 @@ La vista `[data-panel="settings"]` contiene `#settingsPanel`. El menú `[data-se
 
 9.4. **Course** (`[data-settings-view="course"]`): umbrales de progreso (`#courseKnownThreshold`, `#courseLearningThreshold`, `#courseLearnedThreshold`, `#courseMasteredThreshold`), reintentos de Intensive Challenge (`#courseIntensiveChallengeForcedRetries`) y estado (`#courseSettingsStatus`). Los controles numéricos con pasos tienen botones `data-step-target`.
 
-9.5. **Goal** (`[data-settings-view="goal"]`): meta diaria (`#dailyPracticeGoal`), botones de incremento/decremento `data-step-target` y estado (`#dailyPracticeGoalStatus`).
+9.5. **Intensive Memorization** (`[data-settings-view="memorization"]`): repeticiones de memorización (`#memorizationFullReps`) y de recuerdo (`#memorizationNativeReps`), cada una con botones de incremento/decremento `data-step-target`, y estado (`#memorizationSettingsStatus`).
+
+9.6. **Goal** (`[data-settings-view="goal"]`): meta diaria (`#dailyPracticeGoal`), botones de incremento/decremento `data-step-target` y estado (`#dailyPracticeGoalStatus`).
 
 ## 10. Aviso global y diagnóstico auxiliar
 

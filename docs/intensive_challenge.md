@@ -11,6 +11,8 @@ El intento se cierra de una de estas dos maneras:
 
 El modo reutiliza el reconocimiento, la comparación de palabras, las opciones de voz y los efectos visuales que ya existen en la aplicación, pero tiene sus propias reglas de cierre y avance. El silencio cierra el intento y revela la respuesta. Si falla el primer intento y hay reintentos forzados configurados, vuelve a escuchar la misma frase después de leerla hasta completar todas las repeticiones, independientemente de sus resultados.
 
+Intensive Challenge comparte su motor de reconocimiento, puntuación y avance con [Intensive Memorization](./intensive_memorization.md), que añade repeticiones de memorización y recuerdo por frase. Los reintentos forzados descritos aquí no se aplican en ese modo.
+
 ## Preparación y configuración
 
 - El usuario selecciona **Intensive Challenge** desde la lista de modos del panel **Practice**.

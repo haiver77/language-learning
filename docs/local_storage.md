@@ -34,6 +34,8 @@ Guarda la selección, configuración, progreso y sesiones de práctica de cursos
 | `practiceTypes` | Mapa `idCurso → idFormato`, con el formato de práctica seleccionado para cada curso. |
 | `thresholds` | Objeto con los umbrales de dominio `known`, `learning`, `learned` y `mastered`. |
 | `intensiveChallengeRetries` | Número entero no negativo de repeticiones forzadas tras un fallo en Intensive Challenge. Es el nombre usado al persistir; el código también reconoce `forcedIntensiveChallengeRetries` en datos previos. |
+| `memorizationFullReps` | Número entero no negativo de repeticiones de la fase de memorización de Intensive Memorization (**Full Phrase Repetitions**). Valor inicial: 3; un valor inválido guardado se sustituye por el inicial. |
+| `memorizationNativeReps` | Número entero no negativo de repeticiones de la fase de recuerdo de Intensive Memorization (**Native-Only Repetitions**). Valor inicial: 3; un valor inválido guardado se sustituye por el inicial. |
 | `wordProgress` | Mapa de progreso global por idioma y palabra. La clave combina el código del idioma destino, un separador nulo (`\u0000`) y la palabra normalizada (sin diferencias de mayúsculas, acentos ni puntuación). Cada valor contiene `practices` y `pronunciationCorrect`, ambos contadores; Statistics usa `practices` para el historial de palabras de cursos. |
 | `dailyPracticeGoal` | Cantidad entera de frases que se deben practicar al día para completar la meta; el valor inicial es 10 y el intervalo admitido es 1–1000. |
 | `practiceActivity` | Mapa de fecha local `AAAA-MM-DD` a frases practicadas. Conserva los 400 días más recientes; los calendarios Activity y Year Effort comparan estos conteos con la meta diaria actual. |

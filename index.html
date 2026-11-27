@@ -2630,6 +2630,7 @@
     body.theme-dark .theme-choice-card[data-theme="tropical-expedition"] { --preview-bg: linear-gradient(135deg,#183d34,#214d43,#3b4937); --preview-accent: linear-gradient(90deg,#4cc6a0,#a1db67); }
     .word-correct { color: var(--success); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
     .word-incorrect { color: var(--danger); font-weight: 900; text-decoration: underline wavy; text-underline-offset: 2px; }
+    select.voice-missing { border-color: var(--danger); color: var(--danger); box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger) 25%, transparent); }
     button:disabled, input:disabled, select:disabled { color: var(--disabled-text); background-color: var(--disabled-surface); }
     button, .nav-item, .replay-btn { touch-action: manipulation; }
     .replay-btn:active, .toggle-pill:active, .action-btn:active, .nav-item:active { filter: brightness(.84); }
@@ -3359,12 +3360,14 @@
                 <option>Auto Mode</option>
                 <option>Speaking Practice Mode</option>
                 <option>Intensive Challenge</option>
+                <option>Intensive Memorization</option>
                 <option>Writing Practice Mode</option>
               </select>
               <div class="mode-option-list" aria-label="Practice modes">
                 <button type="button" class="mode-option" data-mode="Manual Mode"><span class="emoji">🧠</span><span>Manual Mode</span></button>
                 <button type="button" class="mode-option" data-mode="Speaking Practice Mode"><span class="emoji">🎤</span><span>Speaking Practice</span></button>
                 <button type="button" class="mode-option" data-mode="Intensive Challenge"><span class="emoji">⚡</span><span>Intensive Challenge</span></button>
+                <button type="button" class="mode-option" data-mode="Intensive Memorization"><span class="emoji">🔁</span><span>Intensive Memorization</span></button>
                 <button type="button" class="mode-option" data-mode="Writing Practice Mode"><span class="emoji">✍️</span><span>Dictate Practice</span></button>
               </div>
               <div id="modeContent" style="width:100%; margin-top:12px;"></div>
@@ -3637,6 +3640,11 @@
                   <span class="settings-section-copy"><span class="settings-section-name">Course Settings</span><span class="settings-section-description">Configure learning milestones</span></span>
                   <span class="settings-section-arrow" aria-hidden="true">›</span>
                 </button>
+                <button class="settings-section-card" type="button" data-settings-open="memorization" style="--settings-accent:#e0679a">
+                  <span class="settings-section-icon" aria-hidden="true">🔁</span>
+                  <span class="settings-section-copy"><span class="settings-section-name">Intensive Memorization</span><span class="settings-section-description">Repetitions per phrase</span></span>
+                  <span class="settings-section-arrow" aria-hidden="true">›</span>
+                </button>
                 <button class="settings-section-card" type="button" data-settings-open="goal" style="--settings-accent:#47b66b">
                   <span class="settings-section-icon" aria-hidden="true">★</span>
                   <span class="settings-section-copy"><span class="settings-section-name">Daily Practice Goal</span><span class="settings-section-description">Set your daily phrase target</span></span>
@@ -3813,6 +3821,26 @@
               </div>
             </section>
 
+            <section class="settings-page-view" data-settings-view="memorization" aria-labelledby="settings-memorization-title" aria-hidden="true" inert>
+              <header class="settings-detail-header">
+                <button class="settings-back-button" type="button" data-settings-back aria-label="Back to Settings">‹</button>
+                <div><h2 class="settings-detail-heading" id="settings-memorization-title">Intensive Memorization</h2><p class="settings-detail-description">Repetitions for each phrase in Intensive Memorization mode.</p></div>
+              </header>
+              <div class="settings-detail-content speaking-option-list">
+                <div class="speaking-option-card">
+                  <div class="speaking-option-heading"><label for="memorizationFullReps">Full Phrase Repetitions</label></div>
+                  <p class="speaking-option-description">Times the native and target phrases are shown together, read aloud, and repeated by you. Use 0 to skip this phase. Default: 3.</p>
+                  <div class="settings-stepper"><button type="button" data-step-target="memorizationFullReps" data-step="-1" aria-label="Decrease full phrase repetitions">−</button><input type="number" id="memorizationFullReps" min="0" step="1" value="3" /><button type="button" data-step-target="memorizationFullReps" data-step="1" aria-label="Increase full phrase repetitions">+</button></div>
+                </div>
+                <div class="speaking-option-card">
+                  <div class="speaking-option-heading"><label for="memorizationNativeReps">Native-Only Repetitions</label></div>
+                  <p class="speaking-option-description">Times only the native phrase is shown and you say the target phrase from memory before it is revealed and read. Use 0 to skip this phase. Default: 3.</p>
+                  <div class="settings-stepper"><button type="button" data-step-target="memorizationNativeReps" data-step="-1" aria-label="Decrease native-only repetitions">−</button><input type="number" id="memorizationNativeReps" min="0" step="1" value="3" /><button type="button" data-step-target="memorizationNativeReps" data-step="1" aria-label="Increase native-only repetitions">+</button></div>
+                </div>
+                <p id="memorizationSettingsStatus" class="status" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+
             <section class="settings-page-view" data-settings-view="goal" aria-labelledby="settings-goal-title" aria-hidden="true" inert>
               <header class="settings-detail-header">
                 <button class="settings-back-button" type="button" data-settings-back aria-label="Back to Settings">‹</button>
@@ -3939,6 +3967,9 @@
         coursesStatus: document.getElementById('coursesStatus'),
         courseSettingsStatus: document.getElementById('courseSettingsStatus'),
         intensiveChallengeForcedRetries: document.getElementById('courseIntensiveChallengeForcedRetries'),
+        memorizationFullReps: document.getElementById('memorizationFullReps'),
+        memorizationNativeReps: document.getElementById('memorizationNativeReps'),
+        memorizationSettingsStatus: document.getElementById('memorizationSettingsStatus'),
         dailyPracticeGoal: document.getElementById('dailyPracticeGoal'),
         dailyPracticeGoalStatus: document.getElementById('dailyPracticeGoalStatus'),
         courseThresholds: {
@@ -4367,6 +4398,13 @@
         utterance: null,
         forcedRetryCount: 0,
         forcedRetryAfterRead: false,
+        // Intensive Memorization state (variant stays 'challenge' for Intensive Challenge).
+        variant: 'challenge',
+        memoStage: 'memorize',
+        memoRep: 0,
+        memoIndicatorEl: null,
+        memoStepTimer: null,
+        memoPronunciationVisit: -1,
         silenceTimer: null,
         silenceInterval: null,
         restartTimer: null,
@@ -4383,6 +4421,8 @@
       };
       let savedConfig = null;
       let readAloudPreferences = {};
+      // Preferred voice per language code ({ es: voiceURI, ... }); persisted via saveConfig()/loadConfig().
+      let voicePreferences = {};
       const COURSES_STORAGE_KEY = 'language_courses_state_v1';
       const COURSE_FILES_DB_NAME = 'language-practice-course-files';
       const COURSE_FILES_DB_VERSION = 2;
@@ -4390,6 +4430,7 @@
       const COURSE_REVISION_CHECK_INTERVAL = 24 * 60 * 60 * 1000;
       const DEFAULT_COURSE_THRESHOLDS = { known: 1, learning: 2, learned: 6, mastered: 8 };
       const DEFAULT_INTENSIVE_CHALLENGE_FORCED_RETRIES = 2;
+      const DEFAULT_MEMORIZATION_REPS = 3;
       let courseState = {
         selectedCourseId: null,
         selectedUnitId: null,
@@ -4402,6 +4443,8 @@
         sessions: {},
         thresholds: { ...DEFAULT_COURSE_THRESHOLDS },
         forcedIntensiveChallengeRetries: DEFAULT_INTENSIVE_CHALLENGE_FORCED_RETRIES,
+        memorizationFullReps: DEFAULT_MEMORIZATION_REPS,
+        memorizationNativeReps: DEFAULT_MEMORIZATION_REPS,
       };
       let courseCatalog = [];
       let courseCatalogDiagnostics = [];
@@ -4993,6 +5036,8 @@
           const voices = speechSynthesis.getVoices();
           const vmap = getVoicesMap();
           const v = findVoiceForLang(voices, vmap[langCode], langCode);
+          // No installed voice for this language: do not speak it with another language's voice.
+          if (!v && voices.length > 0) return;
           const u = new SpeechSynthesisUtterance(spokenText);
           if (v) u.voice = v;
           u.lang = (v && v.lang) ? v.lang : (langMeta[langCode]?.localeGuess?.[0] || 'en-US');
@@ -5026,28 +5071,28 @@
       function getVoicesMap() {
         const map = {};
         const [l1, l2] = getSelectedLangCodes();
-        map[l1] = (els.voices[1].options[els.voices[1].selectedIndex]?.value) || els.voices[1].value || '';
-        map[l2] = (els.voices[2].options[els.voices[2].selectedIndex]?.value) || els.voices[2].value || '';
+        // Combos only contain voices of their language; disabled placeholder options carry ''.
+        const valueOf = (sel) => {
+          const opt = sel.options[sel.selectedIndex];
+          return (opt && !opt.disabled && opt.value) ? opt.value : '';
+        };
+        map[l1] = valueOf(els.voices[1]);
+        map[l2] = valueOf(els.voices[2]);
         return map;
       }
 
       // Find a matching SpeechSynthesisVoice given a desired selection (name) or language
       function findVoiceForLang(voices, desiredName, k) {
+        // Only voices that belong to the language are acceptable (never a voice of another language).
+        const candidates = (voices || []).filter(vv => voiceMatchesLang(vv, k));
         if (desiredName) {
-          // Exact name match
-          let v = voices.find(vv => vv.name === desiredName || vv.voiceURI === desiredName);
-          if (v) return v;
-          // Case-insensitive contains match
-          v = voices.find(vv => (vv.name || '').toLowerCase().includes(desiredName.toLowerCase()));
-          if (v) return v;
+          const exact = candidates.find(vv => vv.voiceURI === desiredName || vv.name === desiredName);
+          if (exact) return exact;
         }
-        // Fallback: prefer voices whose lang matches our guesses
+        // Fallback: prefer the language's preferred locales, then any voice of that language
         const guessList = langMeta[k]?.localeGuess || [k];
-        let v = voices.find(vv => vv.lang && guessList.some(gl => vv.lang.startsWith(gl)));
-        if (v) return v;
-        // Last resort: match by language prefix (es, en, it, pt)
-        v = voices.find(vv => vv.lang && vv.lang.startsWith(k));
-        return v || null;
+        const preferred = candidates.find(vv => guessList.some(gl => String(vv.lang).toLowerCase().replace('_', '-').startsWith(gl.toLowerCase())));
+        return preferred || candidates[0] || null;
       }
 
       function getRatePitch() {
@@ -5197,7 +5242,10 @@
           cfg.show[l1] = !!els.show[1].checked; cfg.show[l2] = !!els.show[2].checked;
           readAloudPreferences[l1] = cfg.read[l1] = !!els.read[1].checked;
           readAloudPreferences[l2] = cfg.read[l2] = !!els.read[2].checked;
-          cfg.voices[l1] = els.voices[1].value || ''; cfg.voices[l2] = els.voices[2].value || '';
+          // Update only the active languages; keep preferences of other languages.
+          if (els.voices[1].value) voicePreferences[l1] = els.voices[1].value;
+          if (l1 !== l2 && els.voices[2].value) voicePreferences[l2] = els.voices[2].value;
+          cfg.voices = { ...voicePreferences };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
           return true;
         } catch (e) { console.warn('saveConfig failed', e); return false; }
@@ -5208,7 +5256,13 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const cfg = JSON.parse(raw);
-          savedConfig = cfg; // keep for populateVoices which runs later
+          savedConfig = cfg;
+          voicePreferences = {};
+          if (cfg.voices && typeof cfg.voices === 'object' && !Array.isArray(cfg.voices)) {
+            for (const [lang, uri] of Object.entries(cfg.voices)) {
+              if (typeof uri === 'string' && uri) voicePreferences[lang] = uri;
+            }
+          }
           readAloudPreferences = cfg.read && typeof cfg.read === 'object' && !Array.isArray(cfg.read)
             ? { ...cfg.read }
             : {};
@@ -5368,6 +5422,8 @@
           totalChars += text.length;
           const u = new SpeechSynthesisUtterance(text);
           const v = findVoiceForLang(voices, voiceIds[k], k);
+          // No installed voice for this language: skip it instead of using another language's voice.
+          if (!v && voices.length > 0) continue;
           if (v) u.voice = v;
           u.lang = (v && v.lang) ? v.lang : (langMeta[k]?.localeGuess?.[0] || 'en-US');
           u.rate = rate;
@@ -5448,6 +5504,8 @@
             };
             speechSynthesis.speak(u);
           }
+          // Nothing to speak (no valid voice for any slot): resolve immediately.
+          if (utters.length === 0) { finishResolve(); return; }
           // Resolution is driven by onend/onerror (maybeFinish), the fallback
           // poll, or the hard timeout — each routes through finishResolve ->
           // resolveOuter, which resolves this promise.
@@ -5470,6 +5528,7 @@
           const vmap = getVoicesMap();
           const voices = speechSynthesis.getVoices();
           const v = findVoiceForLang(voices, vmap[k], k);
+          if (!v && voices.length > 0) return; // no valid voice for this language
           const u = new SpeechSynthesisUtterance(text);
           if (v) u.voice = v;
           u.lang = (v && v.lang) ? v.lang : (langMeta[k]?.localeGuess?.[0] || 'en-US');
@@ -5524,10 +5583,19 @@
         });
       }
 
+      // Intensive Challenge and Intensive Memorization share the same practice engine and UI plumbing.
+      function isIntensiveMode(mode = els.modeSelect?.value) {
+        return mode === 'Intensive Challenge' || mode === 'Intensive Memorization';
+      }
+
+      function isMemorizationMode(mode = els.modeSelect?.value) {
+        return mode === 'Intensive Memorization';
+      }
+
       function getRandomSelectionEnabled() {
         if (activeCourseSession) return false;
         const mode = els.modeSelect?.value;
-        if (mode === 'Intensive Challenge') return intensiveRandomEnabled;
+        if (isIntensiveMode(mode)) return intensiveRandomEnabled;
         if (els.randomToggle) return sharedRandomEnabled;
         if (mode === 'Auto Mode') return !!(els.modeContent?.querySelector('#auto-random')?.checked);
         if (mode === 'Speaking Practice Mode') return !!(els.modeContent?.querySelector('#sp-random')?.checked);
@@ -5632,6 +5700,8 @@
         if (!els.brand) return;
         if (mode === 'Speaking Practice Mode') {
           els.brand.textContent = 'Speaking Practice';
+        } else if (mode === 'Intensive Memorization') {
+          els.brand.textContent = 'Intensive Memorization';
         } else if (mode === 'Intensive Challenge') {
           els.brand.textContent = 'Intensive Challenge';
         } else if (mode === 'Writing Practice Mode') {
@@ -5954,31 +6024,34 @@
             if (els.speakingAfterMin) els.speakingAfterMin.value = wait;
             saveConfig();
           };
-        } else if (m === 'Intensive Challenge') {
+        } else if (isIntensiveMode(m)) {
+          const memo = isMemorizationMode(m);
+          const px = memo ? 'im' : 'ic';
           els.modeContent.style.display = 'none';
           const hostPanel = document.createElement('div');
           hostPanel.className = 'speaking-practice-card';
           hostPanel.innerHTML = `
-            ${buildSpeakingCloudBackdrop('ic')}
-            <div class="panel-title">Intensive Challenge</div>
+            ${buildSpeakingCloudBackdrop(px)}
+            <div class="panel-title">${memo ? 'Intensive Memorization' : 'Intensive Challenge'}</div>
             <div class="speaking-reward-row">
               <div class="speaking-daily-count" role="group" aria-label="Phrases practiced today">
                 ${buildSpeakingDailyCountIcon()}
-                <span><span class="speaking-daily-count-label">Today</span><strong id="ic-practiced-today" class="speaking-daily-count-value" aria-live="polite" aria-atomic="true">0</strong></span>
+                <span><span class="speaking-daily-count-label">Today</span><strong id="${px}-practiced-today" class="speaking-daily-count-value" aria-live="polite" aria-atomic="true">0</strong></span>
               </div>
               <div class="speaking-progress">
-                <div class="speaking-progress-label"><span>Phrase progress</span><span id="ic-score" class="status">0%</span></div>
+                <div class="speaking-progress-label"><span>Phrase progress</span><span id="${px}-score" class="status">0%</span></div>
                 <div class="speaking-progress-track">
-                  <progress id="ic-progress" value="0" max="100" aria-label="Current phrase progress"></progress>
+                  <progress id="${px}-progress" value="0" max="100" aria-label="Current phrase progress"></progress>
                   ${buildSpeakingWaveform()}
                 </div>
               </div>
             </div>
-            <div id="ic-live" class="status speaking-live-transcript"></div>
-            <div id="ic-celebration" class="speaking-celebration" role="status" aria-live="polite"></div>
+            ${memo ? '<div id="im-phase" class="status" role="status" aria-live="polite"></div>' : ''}
+            <div id="${px}-live" class="status speaking-live-transcript"></div>
+            <div id="${px}-celebration" class="speaking-celebration" role="status" aria-live="polite"></div>
             <div class="status-row">
-              <span id="ic-status" class="status">Ready</span>
-              <span id="ic-silence-counter" class="status"></span>
+              <span id="${px}-status" class="status">Ready</span>
+              <span id="${px}-silence-counter" class="status"></span>
             </div>
           `;
           if (host) {
@@ -5986,12 +6059,13 @@
             host.classList.add('visible');
           }
           initCollapsiblePanels();
-          intensivePractice.liveTextEl = hostPanel.querySelector('#ic-live');
-          intensivePractice.progressEl = hostPanel.querySelector('#ic-progress');
-          intensivePractice.scoreEl = hostPanel.querySelector('#ic-score');
-          intensivePractice.statusEl = hostPanel.querySelector('#ic-status');
-          intensivePractice.silenceCounterEl = hostPanel.querySelector('#ic-silence-counter');
-          intensivePractice.celebrationEl = hostPanel.querySelector('#ic-celebration');
+          intensivePractice.liveTextEl = hostPanel.querySelector(`#${px}-live`);
+          intensivePractice.progressEl = hostPanel.querySelector(`#${px}-progress`);
+          intensivePractice.scoreEl = hostPanel.querySelector(`#${px}-score`);
+          intensivePractice.statusEl = hostPanel.querySelector(`#${px}-status`);
+          intensivePractice.silenceCounterEl = hostPanel.querySelector(`#${px}-silence-counter`);
+          intensivePractice.celebrationEl = hostPanel.querySelector(`#${px}-celebration`);
+          intensivePractice.memoIndicatorEl = memo ? hostPanel.querySelector('#im-phase') : null;
           intensivePractice.cardEl = hostPanel;
           intensivePractice.streakEl = null;
           intensivePractice.lang = getPracticeLanguage();
@@ -6055,14 +6129,14 @@
         stopIntensivePractice();
 
         els.modeSelect.value = modeValue;
-        if (modeValue === 'Intensive Challenge') {
+        if (isIntensiveMode(modeValue)) {
           intensiveRandomEnabled = false;
         } else if (els.randomToggle) {
           els.randomToggle.checked = sharedRandomEnabled;
         }
         renderModePanel();
         renderedMode = modeValue;
-        if (modeValue === 'Intensive Challenge') {
+        if (isIntensiveMode(modeValue)) {
           enterIntensiveChallengeMode();
         } else {
           applyShowVisibility();
@@ -6078,6 +6152,7 @@
         if (!activeCourseSession) currentIndex = parsedRows.length ? 0 : -1;
         else currentIndex = Math.max(0, Math.min(parsedRows.length - 1, currentIndex));
         syncRandomToggleVisualState();
+        updateMemorizationIndicator();
         if (!parsedRows.length) {
           if (intensivePractice.statusEl) intensivePractice.statusEl.textContent = 'Load phrases from a CSV to begin.';
           return;
@@ -7121,9 +7196,12 @@
             if (validation.score >= intensivePractice.min && finalText) {
               const vocabulary = activeCourseSession?.metadata?.[currentIndex]?.vocabulary;
               if (activeCourseSession && !rec._coursePronunciationRecorded &&
+                  !(intensivePractice.variant === 'memorization' && intensivePractice.memoPronunciationVisit === phrasePracticeVisit) &&
                   activeCourseSession.languageTarget === intensivePractice.lang &&
                   courseVocabularyWasRecognized(vocabulary, validation)) {
                 rec._coursePronunciationRecorded = true;
+                // Intensive Memorization has many attempts per phrase: record pronunciation once per phrase visit.
+                intensivePractice.memoPronunciationVisit = phrasePracticeVisit;
                 recordCoursePronunciation(currentIndex);
               }
               finishIntensiveAttempt(true, attemptToken);
@@ -7237,16 +7315,27 @@
         intensivePractice.streak = 0;
         intensivePractice.forcedRetryCount = 0;
         intensivePractice.forcedRetryAfterRead = false;
+        intensivePractice.variant = isMemorizationMode() ? 'memorization' : 'challenge';
         if (intensivePractice.streakEl) intensivePractice.streakEl.textContent = '0';
         resetIntensiveFeedback();
         displayIntensivePhrase(parsedRows[currentIndex], false);
         const token = ++phraseSessionId;
+        if (intensivePractice.variant === 'memorization') {
+          beginMemorizationPhrase(token);
+          return;
+        }
         startIntensivePhraseListening(token);
       }
 
       function finishIntensiveAttempt(success, token) {
         if (!intensivePractice.active || intensivePractice.phase !== 'listening' || token !== phraseSessionId) return;
-        intensivePractice.forcedRetryAfterRead = intensivePractice.forcedRetryCount < courseState.forcedIntensiveChallengeRetries &&
+        if (intensivePractice.variant === 'memorization' && intensivePractice.memoStage === 'memorize') {
+          finishMemorizationRepetition(success, token);
+          return;
+        }
+        // Intensive Memorization controls its own repetitions, so forced retries only apply to Intensive Challenge.
+        intensivePractice.forcedRetryAfterRead = intensivePractice.variant !== 'memorization' &&
+          intensivePractice.forcedRetryCount < courseState.forcedIntensiveChallengeRetries &&
           (!success || intensivePractice.forcedRetryCount > 0);
         intensivePractice.phase = 'reading';
         stopIntensiveRecognition();
@@ -7280,6 +7369,7 @@
           const voices = speechSynthesis.getVoices();
           const voiceIds = getVoicesMap();
           const voice = findVoiceForLang(voices, voiceIds[targetLanguage], targetLanguage);
+          if (!voice && voices.length > 0) throw new Error(`no voice installed for "${targetLanguage}"`);
           if (voice) utterance.voice = voice;
           utterance.lang = voice?.lang || langMeta[targetLanguage]?.localeGuess?.[0] || 'en-US';
           const { rate, pitch } = getRatePitch();
@@ -7290,6 +7380,10 @@
             if (!intensivePractice.active || intensivePractice.phase !== 'reading' ||
                 token !== phraseSessionId || intensivePractice.utterance !== utterance) return;
             intensivePractice.utterance = null;
+            if (intensivePractice.variant === 'memorization') {
+              runNextMemorizationStep(token);
+              return;
+            }
             if (intensivePractice.forcedRetryAfterRead) {
               beginForcedIntensiveRetry(token);
               return;
@@ -7326,26 +7420,162 @@
         startIntensiveRecognition(token);
       }
 
+      // --- Intensive Memorization flow ---
+      // Reuses the Intensive Challenge engine (recognition, silence timer, scoring, reveal and read, advance).
+      // Per phrase: N full repetitions (show both, read per "Read Aloud" checkboxes, listen), then
+      // M native-only repetitions (listen, reveal and read the target), then advance once.
+      function clearMemorizationStepTimer() {
+        if (intensivePractice.memoStepTimer) {
+          clearTimeout(intensivePractice.memoStepTimer);
+          intensivePractice.memoStepTimer = null;
+        }
+      }
+
+      function updateMemorizationIndicator() {
+        const el = intensivePractice.memoIndicatorEl;
+        if (!el) return;
+        if (!intensivePractice.active || intensivePractice.variant !== 'memorization') {
+          el.textContent = '';
+          return;
+        }
+        const memorizing = intensivePractice.memoStage === 'memorize';
+        const total = memorizing ? courseState.memorizationFullReps : courseState.memorizationNativeReps;
+        el.textContent = `${memorizing ? 'Memorize' : 'Recall'} ${intensivePractice.memoRep}/${total}`;
+      }
+
+      function failMemorizationRead(token, error) {
+        if (!intensivePractice.active || token !== phraseSessionId) return;
+        intensivePractice.active = false;
+        intensivePractice.phase = 'error';
+        if (intensivePractice.statusEl) {
+          intensivePractice.statusEl.textContent = `Could not read the phrase aloud${error?.error ? `: ${error.error}` : error?.message ? `: ${error.message}` : '.'}`;
+        }
+        try { speechSynthesis.cancel(); } catch {}
+        syncPracticeFocusMode();
+      }
+
+      function beginMemorizationPhrase(token) {
+        intensivePractice.memoStage = 'memorize';
+        intensivePractice.memoRep = 0;
+        runNextMemorizationStep(token);
+      }
+
+      function runNextMemorizationStep(token) {
+        if (!intensivePractice.active || intensivePractice.variant !== 'memorization' || token !== phraseSessionId) return;
+        clearMemorizationStepTimer();
+        const fullReps = courseState.memorizationFullReps;
+        const nativeReps = courseState.memorizationNativeReps;
+        if (fullReps + nativeReps === 0) {
+          stopIntensivePractice();
+          if (intensivePractice.statusEl) intensivePractice.statusEl.textContent = 'Set at least one repetition above 0 in Settings > Intensive Memorization.';
+          return;
+        }
+        if (intensivePractice.memoStage === 'memorize') {
+          if (intensivePractice.memoRep < fullReps) {
+            intensivePractice.memoRep += 1;
+            runMemorizationRepetition(token);
+            return;
+          }
+          intensivePractice.memoStage = 'recall';
+          intensivePractice.memoRep = 0;
+        }
+        if (intensivePractice.memoRep < nativeReps) {
+          intensivePractice.memoRep += 1;
+          runRecallRepetition(token);
+          return;
+        }
+        intensivePractice.phase = 'reading';
+        intensivePractice.memoStage = 'memorize';
+        intensivePractice.memoRep = 0;
+        updateMemorizationIndicator();
+        advanceIntensivePractice(token);
+      }
+
+      function runMemorizationRepetition(token) {
+        const row = parsedRows[currentIndex];
+        resetIntensiveFeedback();
+        displayIntensivePhrase(row, true);
+        intensivePractice.phase = 'reading';
+        updateMemorizationIndicator();
+        if (intensivePractice.statusEl) intensivePractice.statusEl.textContent = 'Reading the phrases…';
+        // Read according to the "Read Aloud" checkboxes and the configured order (also inside course sessions).
+        const readSlots = { 1: !!els.read[1].checked, 2: !!els.read[2].checked };
+        const readSequence = { readSlots, order: getReadOrder().filter(pos => readSlots[pos]) };
+        const failRead = (error) => failMemorizationRead(token, error);
+        speakCurrentRowSequence(token, row, failRead, readSequence)
+          .then(() => {
+            if (!intensivePractice.active || intensivePractice.phase !== 'reading' ||
+                token !== phraseSessionId) return;
+            intensivePractice.phase = 'listening';
+            startIntensiveRecognition(token);
+          })
+          .catch(failRead);
+      }
+
+      function runRecallRepetition(token) {
+        resetIntensiveFeedback();
+        displayIntensivePhrase(parsedRows[currentIndex], false);
+        updateMemorizationIndicator();
+        // With no full repetitions, a course session still reads the native phrase first, like Intensive Challenge.
+        if (intensivePractice.memoRep === 1 && courseState.memorizationFullReps === 0) {
+          startIntensivePhraseListening(token);
+          return;
+        }
+        intensivePractice.phase = 'listening';
+        startIntensiveRecognition(token);
+      }
+
+      // A memorization attempt ends on success or silence; either way the next repetition follows.
+      function finishMemorizationRepetition(success, token) {
+        intensivePractice.phase = 'reading';
+        stopIntensiveRecognition();
+        setPracticeCardListening(intensivePractice.cardEl, false);
+        clearIntensiveSilenceTimers();
+        if (success) {
+          showSpeakingVisualEffects(intensivePractice.lang);
+          if (intensivePractice.celebrationEl) {
+            intensivePractice.celebrationEl.textContent = '✨ Great job!';
+            intensivePractice.celebrationEl.classList.add('visible');
+          }
+          if (intensivePractice.cardEl) intensivePractice.cardEl.classList.add('celebrating');
+        }
+        if (intensivePractice.statusEl) {
+          intensivePractice.statusEl.textContent = success ? 'Success! Next repetition…' : 'Time is up. Next repetition…';
+        }
+        clearMemorizationStepTimer();
+        intensivePractice.memoStepTimer = setTimeout(() => {
+          intensivePractice.memoStepTimer = null;
+          runNextMemorizationStep(token);
+        }, success ? 900 : 500);
+      }
+
       async function advanceIntensivePractice(token) {
         if (!intensivePractice.active || intensivePractice.phase !== 'reading' || token !== phraseSessionId) return;
         if (!parsedRows.length) {
           stopIntensivePractice();
           return;
         }
-        const courseReadSequence = getCourseNativeTargetReadSequence();
+        const memorization = intensivePractice.variant === 'memorization';
+        // Intensive Memorization reads the native phrase as part of its own phases, so it never uses the course start-of-phrase read.
+        const courseReadSequence = memorization ? null : getCourseNativeTargetReadSequence();
         if (!courseReadSequence) {
           void playSpeakingSound('transition', speakingSoundSelections.transition);
         }
         const nextIndex = !activeCourseSession && intensiveRandomEnabled
           ? pickRandomIndex(parsedRows.length)
           : (currentIndex + 1) % parsedRows.length;
+        // Counts exactly one practiced phrase (daily total, statistics, course practice), regardless of repetitions.
         setCoursePhraseIndex(nextIndex, true);
         intensivePractice.forcedRetryCount = 0;
         intensivePractice.forcedRetryAfterRead = false;
         const nextToken = ++phraseSessionId;
-        intensivePractice.phase = courseReadSequence ? 'reading' : 'listening';
+        intensivePractice.phase = courseReadSequence || memorization ? 'reading' : 'listening';
         resetIntensiveFeedback();
         displayIntensivePhrase(parsedRows[currentIndex], false);
+        if (memorization) {
+          beginMemorizationPhrase(nextToken);
+          return;
+        }
         if (courseReadSequence) {
           await playSpeakingSound('transition', speakingSoundSelections.transition, 0, true);
           if (!intensivePractice.active || intensivePractice.phase !== 'reading' ||
@@ -7360,6 +7590,10 @@
         intensivePractice.phase = 'idle';
         intensivePractice.forcedRetryCount = 0;
         intensivePractice.forcedRetryAfterRead = false;
+        clearMemorizationStepTimer();
+        intensivePractice.memoStage = 'memorize';
+        intensivePractice.memoRep = 0;
+        updateMemorizationIndicator();
         clearIntensiveSilenceTimers();
         if (intensivePractice.restartTimer) {
           clearTimeout(intensivePractice.restartTimer);
@@ -7376,7 +7610,7 @@
           try { speechSynthesis.cancel(); } catch {}
         }
         resetIntensiveFeedback();
-        if (els.modeSelect.value === 'Intensive Challenge' && parsedRows[currentIndex]) {
+        if (isIntensiveMode() && parsedRows[currentIndex]) {
           displayIntensivePhrase(parsedRows[currentIndex], false);
         }
         if (intensivePractice.statusEl) intensivePractice.statusEl.textContent = 'Stopped';
@@ -7460,29 +7694,15 @@
         const slots = [{ pos: 1, code: l1 }, { pos: 2, code: l2 }];
         for (const s of slots) {
           const sel = els.voices[s.pos];
-          const prev = sel.value;
           sel.innerHTML = '';
           const k = s.code;
-          const guessList = (langMeta[k] && Array.isArray(langMeta[k].localeGuess)) ? langMeta[k].localeGuess : [k];
-          let matching = voices.filter(v => v.lang && guessList.some(gl => v.lang.startsWith(gl)));
-          if (matching.length === 0) matching = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(k));
-
-          // If still no matching voices by language, fall back to showing all available voices
-          let showedFallbackNotice = false;
-          if (matching.length === 0 && voices.length > 0) {
-            matching = voices.slice();
-            showedFallbackNotice = true;
-          }
+          // Strict: only voices that belong to the language (no fallback to all voices).
+          const matching = voices.filter(v => voiceMatchesLang(v, k));
 
           if (matching.length > 0) {
-            if (showedFallbackNotice) {
-              const note = document.createElement('option');
-              note.value = '';
-              note.disabled = true;
-              note.selected = true;
-              note.textContent = `(no language-specific voices found for ${k}; showing all voices)`;
-              sel.appendChild(note);
-            }
+            sel.classList.remove('voice-missing');
+            sel.removeAttribute('aria-invalid');
+            sel.removeAttribute('title');
             for (const v of matching) {
               const opt = document.createElement('option');
               // prefer voiceURI when available (more likely unique), fall back to name
@@ -7490,14 +7710,14 @@
               opt.textContent = `${v.name || '(unknown)'} (${v.lang || '??'})`;
               sel.appendChild(opt);
             }
-            const guess = matching.find(v => langMeta[k] && langMeta[k].localeGuess && langMeta[k].localeGuess.some(gl => v.lang && v.lang.startsWith(gl)));
-            if (guess) sel.value = guess.voiceURI || guess.name;
+            // Selection order: stored preference for this language > preferred locale > first option.
+            const options = [...sel.options];
+            const want = voicePreferences[k];
+            const preferredLocales = (langMeta[k] && Array.isArray(langMeta[k].localeGuess)) ? langMeta[k].localeGuess : [k];
+            const guess = matching.find(v => preferredLocales.some(gl => v.lang && v.lang.startsWith(gl)));
+            if (want && options.some(o => o.value === want)) sel.value = want;
+            else if (guess) sel.value = guess.voiceURI || guess.name || '';
             if (!sel.value && sel.options.length) sel.selectedIndex = 0;
-            if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
-            if (savedConfig && savedConfig.voices && savedConfig.voices[k]) {
-              const want = savedConfig.voices[k];
-              if ([...sel.options].some(o => o.value === want)) sel.value = want;
-            }
           } else {
             const opt = document.createElement('option');
             opt.value = '';
@@ -7505,8 +7725,25 @@
             opt.selected = true;
             opt.textContent = '(no voices available)';
             sel.appendChild(opt);
+            // Visible warning: the language will not be spoken until a voice is installed.
+            sel.classList.add('voice-missing');
+            sel.setAttribute('aria-invalid', 'true');
+            sel.title = `No voices installed for "${k}". This language will not be read aloud.`;
           }
         }
+      }
+
+      function voiceMatchesLang(v, k) {
+        if (!v || !v.lang || !k) return false;
+        const lang = String(v.lang).toLowerCase().replace('_', '-');
+        const guessList = (langMeta[k] && Array.isArray(langMeta[k].localeGuess)) ? langMeta[k].localeGuess : [k];
+        return guessList.some(gl => lang.startsWith(String(gl).toLowerCase())) || lang.startsWith(String(k).toLowerCase());
+      }
+
+      // Keep language labels and voice combos consistent with the selected language pair.
+      function syncLanguagesAndVoices() {
+        try { updateLangLabels(); } catch (e) { console.warn('updateLangLabels failed', e); }
+        try { populateVoices(); } catch (e) { console.warn('populateVoices failed', e); }
       }
 
       // Viewer scroll sync: keep overlay and textarea aligned
@@ -7628,7 +7865,7 @@
           if (!res.ok) throw new Error(`Could not load ${name} (${res.status}).`);
           const text = await res.text();
           deactivateCourseSession();
-          if (els.modeSelect.value === 'Intensive Challenge') stopIntensivePractice();
+          if (isIntensiveMode()) stopIntensivePractice();
           // Update textarea value and ensure all viewers/parsers are refreshed
           els.csvBox.value = text.trim();
           // Apply wrap settings to textarea/viewer
@@ -7646,7 +7883,7 @@
           // Persist selection and CSV content
           try { saveConfig(); } catch (e) { /* ignore */ }
 
-          if (els.modeSelect.value === 'Intensive Challenge') {
+          if (isIntensiveMode()) {
             enterIntensiveChallengeMode();
           } else if (parsedRows.length) {
             await selectAndShowNextRow({ speak: false });
@@ -7765,6 +8002,14 @@
           if (stored.dailyPracticeGoal !== undefined && dailyPracticeGoal !== stored.dailyPracticeGoal) {
             console.warn('Invalid saved daily practice goal; the default was restored.');
           }
+          const readMemorizationReps = (value, label) => {
+            if (value === undefined) return DEFAULT_MEMORIZATION_REPS;
+            if (Number.isInteger(value) && value >= 0) return value;
+            console.warn(`Invalid saved Intensive Memorization ${label}; the default was restored.`);
+            return DEFAULT_MEMORIZATION_REPS;
+          };
+          const memorizationFullReps = readMemorizationReps(stored.memorizationFullReps, 'full phrase repetitions');
+          const memorizationNativeReps = readMemorizationReps(stored.memorizationNativeReps, 'native-only repetitions');
           const restoredCourseState = { ...stored };
           delete restoredCourseState.intensiveChallengeRetries;
           delete restoredCourseState.forcedIntensiveChallengeRetries;
@@ -7792,11 +8037,15 @@
             sessions: stored.sessions && typeof stored.sessions === 'object' ? stored.sessions : {},
             thresholds,
             forcedIntensiveChallengeRetries,
+            memorizationFullReps,
+            memorizationNativeReps,
           };
           for (const [key, input] of Object.entries(els.courseThresholds)) {
             input.value = String(courseState.thresholds[key]);
           }
           els.intensiveChallengeForcedRetries.value = String(courseState.forcedIntensiveChallengeRetries);
+          if (els.memorizationFullReps) els.memorizationFullReps.value = String(courseState.memorizationFullReps);
+          if (els.memorizationNativeReps) els.memorizationNativeReps.value = String(courseState.memorizationNativeReps);
           if (els.dailyPracticeGoal) els.dailyPracticeGoal.value = String(courseState.dailyPracticeGoal);
         } catch (error) {
           console.error('Unable to restore course state:', error);
@@ -8598,7 +8847,7 @@
 
       function refreshDailyPracticeCountIndicators() {
         const count = String(getDailyPracticeCount(getPracticeDateKey()));
-        ['sp-practiced-today', 'ic-practiced-today'].forEach(id => {
+        ['sp-practiced-today', 'ic-practiced-today', 'im-practiced-today'].forEach(id => {
           const indicator = document.getElementById(id);
           if (indicator && indicator.textContent !== count) indicator.textContent = count;
         });
@@ -9380,6 +9629,8 @@
           input.value = String(courseState.thresholds[key]);
         }
         els.intensiveChallengeForcedRetries.value = String(courseState.forcedIntensiveChallengeRetries);
+        if (els.memorizationFullReps) els.memorizationFullReps.value = String(courseState.memorizationFullReps);
+        if (els.memorizationNativeReps) els.memorizationNativeReps.value = String(courseState.memorizationNativeReps);
       }
 
       function escapeCourseCsvField(value) {
@@ -9574,7 +9825,7 @@
         activeCourseSession.currentIndex = Number.isInteger(session.currentIndex) ? session.currentIndex : 0;
         els.lang1Select.value = session.languageNative;
         els.lang2Select.value = session.languageTarget;
-        updateLangLabels();
+        syncLanguagesAndVoices();
         els.csvBox.value = session.csv;
         ensureParsed();
         if (!parsedRows.length || parsedRows.length !== session.metadata.length) {
@@ -9588,7 +9839,7 @@
         intensiveRandomEnabled = false;
         syncRandomToggleVisualState();
         renderCsvViewer();
-        if (els.modeSelect.value === 'Intensive Challenge') {
+        if (isIntensiveMode()) {
           displayIntensivePhrase(parsedRows[currentIndex], false);
         } else {
           setPhraseTexts(parsedRows[currentIndex]);
@@ -9619,7 +9870,7 @@
           currentIndex = 0;
           els.lang1Select.value = session.languageNative;
           els.lang2Select.value = session.languageTarget;
-          updateLangLabels();
+          syncLanguagesAndVoices();
           els.csvBox.value = session.csv;
           ensureParsed();
           if (!parsedRows.length || parsedRows.length !== session.metadata.length) {
@@ -9630,7 +9881,7 @@
           if (els.randomToggle) els.randomToggle.disabled = true;
           intensiveRandomEnabled = false;
           syncRandomToggleVisualState();
-          if (els.modeSelect.value === 'Intensive Challenge') {
+          if (isIntensiveMode()) {
             enterIntensiveChallengeMode();
           } else {
             setPhraseTexts(parsedRows[0]);
@@ -9789,6 +10040,39 @@
         renderStatistics();
       }
 
+      function saveMemorizationReps(field, input, label) {
+        const status = els.memorizationSettingsStatus;
+        const setStatus = (message, isError = false) => {
+          if (!status) return;
+          status.className = isError ? 'course-error' : 'status';
+          status.textContent = message;
+        };
+        const rawValue = input.value.trim();
+        const next = Number(rawValue);
+        if (!rawValue || !Number.isInteger(next) || next < 0) {
+          input.value = String(courseState[field]);
+          setStatus(`Enter a non-negative whole number for ${label}.`, true);
+          return;
+        }
+        const previous = courseState[field];
+        courseState[field] = next;
+        if (!saveCourseState()) {
+          courseState[field] = previous;
+          input.value = String(previous);
+          setStatus(`${label} could not be saved in this browser.`, true);
+          return;
+        }
+        setStatus(`${label} saved.`);
+      }
+
+      function saveMemorizationFullReps() {
+        saveMemorizationReps('memorizationFullReps', els.memorizationFullReps, 'Full phrase repetitions');
+      }
+
+      function saveMemorizationNativeReps() {
+        saveMemorizationReps('memorizationNativeReps', els.memorizationNativeReps, 'Native-only repetitions');
+      }
+
       function saveForcedIntensiveChallengeRetries() {
         const rawValue = els.intensiveChallengeForcedRetries.value.trim();
         const next = Number(rawValue);
@@ -9867,7 +10151,7 @@
           const content = await callOpenAI(token, prompt);
           // Put response into csvBox
           deactivateCourseSession();
-          if (els.modeSelect.value === 'Intensive Challenge') stopIntensivePractice();
+          if (isIntensiveMode()) stopIntensivePractice();
           els.csvBox.value = (content || '').trim();
           try { applyCsvWrap(); } catch (e) { /* ignore */ }
           ensureParsed();
@@ -9879,7 +10163,7 @@
             }
           } catch (e) { /* ignore */ }
           // Show first item silently so UI updates
-          if (els.modeSelect.value === 'Intensive Challenge') enterIntensiveChallengeMode();
+          if (isIntensiveMode()) enterIntensiveChallengeMode();
           else if (parsedRows.length) await selectAndShowNextRow({ speak: false });
           els.aiStatus.textContent = 'Loaded';
         } catch (err) {
@@ -9901,7 +10185,7 @@
               ? speakingPractice.active
               : mode === 'Writing Practice Mode'
                 ? writingPractice.active
-                : mode === 'Intensive Challenge' && intensivePractice.active;
+                : isIntensiveMode(mode) && intensivePractice.active;
         document.body.classList.toggle('practice-focus-mode', active);
         if (active) window._trainer?.closeSheet?.();
       }
@@ -9914,7 +10198,7 @@
           syncPracticeFocusMode();
           return;
         }
-        if (mode === 'Intensive Challenge') {
+        if (isIntensiveMode(mode)) {
           stopManualPlaybackLoop();
           startIntensivePractice();
           syncPracticeFocusMode();
@@ -9945,7 +10229,7 @@
           stopSpeakingPractice();
           return;
         }
-        if (mode === 'Intensive Challenge') {
+        if (isIntensiveMode(mode)) {
           stopManualPlaybackLoop();
           stopIntensivePractice();
           return;
@@ -10420,12 +10704,14 @@
         Object.values(els.courseThresholds).forEach(input => input.addEventListener('change', saveCourseThresholds));
         els.dailyPracticeGoal?.addEventListener('change', saveDailyPracticeGoal);
         els.intensiveChallengeForcedRetries.addEventListener('change', saveForcedIntensiveChallengeRetries);
+        els.memorizationFullReps?.addEventListener('change', saveMemorizationFullReps);
+        els.memorizationNativeReps?.addEventListener('change', saveMemorizationNativeReps);
 
         if (sheetBackdrop) sheetBackdrop.onclick = closeSheet;
 
         // Random button (global)
         if (els.btnRandom) els.btnRandom.onclick = async () => {
-          if (els.modeSelect.value === 'Intensive Challenge') {
+          if (isIntensiveMode()) {
             if (intensivePractice.active) return;
             ensureParsed();
             if (!parsedRows.length) return;
@@ -10439,7 +10725,7 @@
           await selectAndShowNextRow({ speak: true });
         };
         if (els.btnFirst) els.btnFirst.onclick = async () => {
-          if (els.modeSelect.value === 'Intensive Challenge') {
+          if (isIntensiveMode()) {
             if (intensivePractice.active) return;
             ensureParsed();
             if (!parsedRows.length) return;
@@ -10456,7 +10742,7 @@
           stopSelectedMode();
         };
         document.getElementById('btnPrevPhrase').onclick = async () => {
-          if (els.modeSelect.value === 'Intensive Challenge') {
+          if (isIntensiveMode()) {
             if (intensivePractice.active) return;
             ensureParsed();
             if (!parsedRows.length) return;
@@ -10472,7 +10758,7 @@
           await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);
         };
         document.getElementById('btnNextPhrase').onclick = async () => {
-          if (els.modeSelect.value === 'Intensive Challenge') {
+          if (isIntensiveMode()) {
             if (intensivePractice.active) return;
             ensureParsed();
             if (!parsedRows.length) return;
@@ -10488,7 +10774,7 @@
           await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);
         };
         document.getElementById('randomToggle').onchange = () => {
-          if (els.modeSelect.value === 'Intensive Challenge') {
+          if (isIntensiveMode()) {
             intensiveRandomEnabled = !!els.randomToggle.checked;
           } else {
             sharedRandomEnabled = !!els.randomToggle.checked;
@@ -10532,12 +10818,12 @@
 
         // Show/Hide slots
         els.show[1].onchange = () => {
-          if (els.modeSelect.value === 'Intensive Challenge') applyIntensivePhraseVisibility(intensivePractice.revealed);
+          if (isIntensiveMode()) applyIntensivePhraseVisibility(intensivePractice.revealed);
           else applyShowVisibility();
           saveConfig();
         };
         els.show[2].onchange = () => {
-          if (els.modeSelect.value === 'Intensive Challenge') applyIntensivePhraseVisibility(intensivePractice.revealed);
+          if (isIntensiveMode()) applyIntensivePhraseVisibility(intensivePractice.revealed);
           else applyShowVisibility();
           saveConfig();
         };
@@ -10637,9 +10923,9 @@
         // CSV changes
         els.csvBox.oninput = () => {
           deactivateCourseSession();
-          if (els.modeSelect.value === 'Intensive Challenge') stopIntensivePractice();
+          if (isIntensiveMode()) stopIntensivePractice();
           ensureParsed();
-          if (els.modeSelect.value === 'Intensive Challenge') enterIntensiveChallengeMode();
+          if (isIntensiveMode()) enterIntensiveChallengeMode();
           saveConfig();
         };
 
@@ -10666,7 +10952,7 @@
                 els.csvBoxViewerDisplay.scrollLeft = els.csvBox.scrollLeft;
               }
             } catch (e) { /* ignore */ }
-            if (els.modeSelect.value === 'Intensive Challenge') {
+            if (isIntensiveMode()) {
               stopIntensivePractice();
               enterIntensiveChallengeMode();
             } else {
@@ -10686,18 +10972,22 @@
         };
 
         // Voices ready
-        els.voices[1].onchange = () => saveConfig();
-        els.voices[2].onchange = () => saveConfig();
+        const onVoiceChange = (pos) => {
+          const lang = getSelectedLangCodes()[pos - 1];
+          if (lang && els.voices[pos].value) voicePreferences[lang] = els.voices[pos].value;
+          saveConfig();
+        };
+        els.voices[1].onchange = () => onVoiceChange(1);
+        els.voices[2].onchange = () => onVoiceChange(2);
         const refreshBtn = document.getElementById('refreshVoices');
         if (refreshBtn) refreshBtn.onclick = () => { refreshVoices(); };
         // Language selectors: update labels and voices when changed
         const onLanguagePairChange = () => {
-          if (els.modeSelect.value === 'Intensive Challenge') stopIntensivePractice();
-          updateLangLabels();
-          populateVoices();
+          if (isIntensiveMode()) stopIntensivePractice();
+          syncLanguagesAndVoices();
           ensureParsed();
           renderModePanel();
-          if (els.modeSelect.value === 'Intensive Challenge') enterIntensiveChallengeMode();
+          if (isIntensiveMode()) enterIntensiveChallengeMode();
           else selectAndShowNextRow({ speak: false });
           saveConfig();
         };
@@ -10759,7 +11049,7 @@
         restoreSavedCourseSession();
 
         // Initial phrase display (silent) so UI isn't empty
-        if (els.modeSelect.value === 'Intensive Challenge') enterIntensiveChallengeMode();
+        if (isIntensiveMode()) enterIntensiveChallengeMode();
         else selectAndShowNextRow({ speak: false });
 
         // Defaults only when no saved configuration
