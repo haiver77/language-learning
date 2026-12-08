@@ -4427,6 +4427,7 @@
       const COURSE_FILES_DB_NAME = 'language-practice-course-files';
       const COURSE_FILES_DB_VERSION = 2;
       const COURSE_REVISION_STORAGE_KEY = 'course-version';
+      const COURSE_INDEX_STORAGE_KEY = 'course-index';
       const COURSE_REVISION_CHECK_INTERVAL = 24 * 60 * 60 * 1000;
       const DEFAULT_COURSE_THRESHOLDS = { known: 1, learning: 2, learned: 6, mastered: 8 };
       const DEFAULT_INTENSIVE_CHALLENGE_FORCED_RETRIES = 2;
@@ -4452,6 +4453,7 @@
       let courseFilesDatabasePromise = null;
       let courseRevision = null;
       let courseRevisionCheckPromise = null;
+      let courseUpdateAvailable = false;
       let courseFreshnessMessage = '';
       let courseFreshnessError = false;
       let courseStatusBaseMessage = '';
@@ -8151,32 +8153,91 @@
         });
       }
 
+      function validateCourseIndex(index) {
+        if (!index || index.schemaVersion !== 1 || typeof index.revision !== 'string' ||
+            !index.revision || !Array.isArray(index.courses)) {
+          throw new Error('The published course index has an invalid format.');
+        }
+        const courseIds = new Set();
+        for (const course of index.courses) {
+          if (!course || typeof course.id !== 'string' ||
+              !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(course.id) ||
+              !Array.isArray(course.units) ||
+              !course.units.every(unit => typeof unit === 'string' && /^Unit_\d+$/i.test(unit)) ||
+              courseIds.has(course.id)) {
+            throw new Error('The published course index contains an invalid course entry.');
+          }
+          courseIds.add(course.id);
+        }
+        return index;
+      }
+
+      async function fetchCourseIndex() {
+        const response = await fetch('./courses/course-index.json', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`Could not load the published course index (${response.status}).`);
+        }
+        return validateCourseIndex(await response.json());
+      }
+
+      async function readStoredCourseIndex() {
+        const stored = await readCourseStorage('metadata', COURSE_INDEX_STORAGE_KEY);
+        if (!stored) return null;
+        try {
+          return validateCourseIndex(stored);
+        } catch (error) {
+          console.error('The saved course index is invalid:', error);
+          return null;
+        }
+      }
+
+      async function storeCourseIndex(index) {
+        await writeCourseStorage('metadata', {
+          path: COURSE_INDEX_STORAGE_KEY,
+          schemaVersion: index.schemaVersion,
+          revision: index.revision,
+          courses: index.courses,
+        });
+      }
+
+      function courseIndexHasCachedDirectories() {
+        return readCourseStorage('directories', 'courses').then(Boolean);
+      }
+
       async function checkCourseRevision({ force = false, appVersion = null } = {}) {
         if (courseRevisionCheckPromise) return courseRevisionCheckPromise;
         courseRevisionCheckPromise = (async () => {
           let previous = null;
+          let storedIndex = null;
           try {
             previous = await readCourseStorage('metadata', COURSE_REVISION_STORAGE_KEY);
             courseRevision = typeof previous?.revision === 'string' ? previous.revision : null;
+            courseUpdateAvailable = typeof previous?.availableRevision === 'string';
+            storedIndex = await readStoredCourseIndex();
             const versionNeedsSync = !!appVersion && previous?.lastAppVersionSync !== appVersion;
             const checkedRecently = Number.isFinite(previous?.checkedAt) &&
               Date.now() >= previous.checkedAt &&
               Date.now() - previous.checkedAt < COURSE_REVISION_CHECK_INTERVAL;
             if (!force && !versionNeedsSync && checkedRecently &&
-                (previous.revision || previous.checkFailed || previous.checkPending)) {
+                (previous.revision || previous.availableRevision || previous.checkFailed || previous.checkPending)) {
               if (previous.checkFailed) {
                 courseFreshnessError = true;
                 courseFreshnessMessage = 'No se pudo verificar la vigencia de los cursos; se conservan los datos locales disponibles.';
               } else if (previous.checkPending) {
                 courseFreshnessError = true;
                 courseFreshnessMessage = 'La verificación de vigencia de los cursos sigue pendiente; se conservan los datos locales disponibles.';
+              } else if (previous.availableRevision) {
+                courseFreshnessError = false;
+                courseFreshnessMessage = 'Hay una actualización de cursos disponible. Pulsa «Sincronizar cursos» para volver a decidir.';
               } else {
                 courseFreshnessError = false;
                 courseFreshnessMessage = '';
               }
               return {
                 revision: courseRevision,
-                status: previous.checkFailed || previous.checkPending ? 'unavailable' : 'current',
+                status: previous.checkFailed || previous.checkPending
+                  ? 'unavailable'
+                  : previous.availableRevision ? 'declined' : 'current',
                 changed: false,
                 skipped: true,
               };
@@ -8186,10 +8247,16 @@
           }
 
           const attemptedAt = Date.now();
+          const cachedDirectories = await courseIndexHasCachedDirectories().catch(error => {
+            console.error('Could not inspect cached course directories:', error);
+            return false;
+          });
           try {
             await writeCourseStorage('metadata', {
               path: COURSE_REVISION_STORAGE_KEY,
               revision: courseRevision,
+              ...(previous?.availableRevision ? { availableRevision: previous.availableRevision } : {}),
+              ...(previous?.declinedRevision ? { declinedRevision: previous.declinedRevision } : {}),
               checkedAt: attemptedAt,
               checkFailed: false,
               checkPending: true,
@@ -8201,27 +8268,63 @@
           }
 
           try {
-            const response = await fetch(
-              'https://api.github.com/repos/haiver77/language_learning/commits?path=courses&per_page=1&sha=main',
-              { cache: 'no-store' },
-            );
-            if (!response.ok) throw new Error(`GitHub returned ${response.status} while checking course updates.`);
-            const commits = await response.json();
-            const latestRevision = Array.isArray(commits) && typeof commits[0]?.sha === 'string'
-              ? commits[0].sha
-              : null;
-            if (!latestRevision) throw new Error('GitHub returned no latest commit for courses/.');
+            const latestIndex = await fetchCourseIndex();
+            const latestRevision = latestIndex.revision;
+            const hasCachedCourses = Boolean(storedIndex || cachedDirectories);
+            const changed = previous?.revision
+              ? previous.revision !== latestRevision
+              : hasCachedCourses;
+            const alreadyDeclined = previous?.declinedRevision === latestRevision;
+            if (changed && (!alreadyDeclined || force)) {
+              const accepted = window.confirm(
+                'Hay una actualización disponible para los cursos. ¿Deseas sincronizar ahora? Si eliges No, se conservarán los cursos descargados.',
+              );
+              if (!accepted) {
+                courseUpdateAvailable = true;
+                courseFreshnessError = false;
+                courseFreshnessMessage = 'Hay una actualización de cursos disponible. Pulsa «Sincronizar cursos» para sincronizarla cuando quieras.';
+                await writeCourseStorage('metadata', {
+                  path: COURSE_REVISION_STORAGE_KEY,
+                  revision: courseRevision,
+                  availableRevision: latestRevision,
+                  declinedRevision: latestRevision,
+                  checkedAt: attemptedAt,
+                  checkFailed: false,
+                  checkPending: false,
+                  ...(previous?.lastAppVersionSync ? { lastAppVersionSync: previous.lastAppVersionSync } : {}),
+                  ...(appVersion ? { lastAppVersionSync: appVersion } : {}),
+                });
+                return { revision: courseRevision, status: 'declined', changed: false, available: true };
+              }
+            } else if (changed && alreadyDeclined) {
+              courseUpdateAvailable = true;
+              courseFreshnessError = false;
+              courseFreshnessMessage = 'Hay una actualización de cursos disponible. Pulsa «Sincronizar cursos» para sincronizarla cuando quieras.';
+              await writeCourseStorage('metadata', {
+                path: COURSE_REVISION_STORAGE_KEY,
+                revision: courseRevision,
+                availableRevision: latestRevision,
+                declinedRevision: latestRevision,
+                checkedAt: attemptedAt,
+                checkFailed: false,
+                checkPending: false,
+                ...(previous?.lastAppVersionSync ? { lastAppVersionSync: previous.lastAppVersionSync } : {}),
+                ...(appVersion ? { lastAppVersionSync: appVersion } : {}),
+              });
+              return { revision: courseRevision, status: 'declined', changed: false, available: true };
+            }
 
-            const changed = !previous?.revision || previous.revision !== latestRevision;
             if (changed) await invalidateCourseStorage();
+            await storeCourseIndex(latestIndex);
             courseRevision = latestRevision;
+            courseUpdateAvailable = false;
             courseFreshnessError = false;
-            courseFreshnessMessage = changed
-              ? 'Se detectaron cambios en los cursos; se actualizaron sus recursos locales.'
-              : '';
+            courseFreshnessMessage = '';
             await writeCourseStorage('metadata', {
               path: COURSE_REVISION_STORAGE_KEY,
               revision: latestRevision,
+              availableRevision: null,
+              declinedRevision: null,
               checkedAt: attemptedAt,
               checkFailed: false,
               checkPending: false,
@@ -8231,12 +8334,15 @@
             return { revision: courseRevision, status: changed ? 'changed' : 'current', changed };
           } catch (error) {
             console.error('Course freshness check failed:', error);
+            courseUpdateAvailable = typeof previous?.availableRevision === 'string';
             courseFreshnessError = true;
             courseFreshnessMessage = 'No se pudo verificar la vigencia de los cursos; se conservan los datos locales disponibles.';
             try {
               await writeCourseStorage('metadata', {
                 path: COURSE_REVISION_STORAGE_KEY,
                 revision: courseRevision,
+                ...(previous?.availableRevision ? { availableRevision: previous.availableRevision } : {}),
+                ...(previous?.declinedRevision ? { declinedRevision: previous.declinedRevision } : {}),
                 checkedAt: attemptedAt,
                 checkFailed: true,
                 checkPending: false,
@@ -8288,6 +8394,9 @@
             courseFreshnessMessage = '';
             courseFreshnessError = false;
             await renderCourseCatalog();
+          } else if (result.status === 'declined') {
+            courseSyncStatusMessage = 'Sincronización cancelada; se conservan los cursos descargados.';
+            setCourseStatus(courseStatusBaseMessage, courseStatusBaseError);
           } else if (result.status === 'unavailable') {
             courseSyncStatusMessage = 'No se pudo verificar la vigencia; se conservan los datos locales disponibles.';
             setCourseStatus(courseStatusBaseMessage, courseStatusBaseError);
@@ -8355,35 +8464,19 @@
           return cachedListing.names.filter(name => matcher.test(name));
         }
 
-        let githubError;
-        try {
-          const apiUrl = `https://api.github.com/repos/haiver77/language_learning/contents/${path}?ref=main`;
-          const response = await fetch(apiUrl, { cache: 'no-store' });
-          if (!response.ok) throw new Error(`GitHub Contents API returned ${response.status} for ${path}.`);
-          const entries = await response.json();
-          if (!Array.isArray(entries)) throw new Error(`GitHub Contents API returned an invalid listing for ${path}.`);
-          const names = entries
-            .filter(entry => entry && entry.type === 'dir' && typeof entry.name === 'string' && matcher.test(entry.name))
-            .map(entry => entry.name);
-          const sortedNames = [...new Set(names)].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-          await writeCourseStorage('directories', { path, names: sortedNames });
-          return sortedNames;
-        } catch (error) {
-          githubError = error;
-          console.warn('Course GitHub listing unavailable:', error);
-        }
-
-        try {
-          const response = await fetch(`./${path}/`, { cache: 'no-store' });
-          if (!response.ok) throw new Error(`Server directory listing returned ${response.status} for ${path}.`);
-          const names = parseDirectoryListing(await response.text(), response.url)
-            .filter(name => matcher.test(name));
-          const sortedNames = [...new Set(names)].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-          await writeCourseStorage('directories', { path, names: sortedNames });
-          return sortedNames;
-        } catch (directoryError) {
-          throw new Error(`Could not list ${path}. GitHub: ${githubError.message} Server: ${directoryError.message}`);
-        }
+        const index = await readStoredCourseIndex();
+        if (!index) throw new Error('The published course index is unavailable and no local course listing is cached.');
+        const courseMatch = path.match(/^courses\/([^/]+)\/Units$/);
+        const names = path === 'courses'
+          ? index.courses.map(course => course.id)
+          : courseMatch
+            ? index.courses.find(course => course.id === courseMatch[1])?.units || []
+            : [];
+        const sortedNames = [...new Set(names)]
+          .filter(name => matcher.test(name))
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        await writeCourseStorage('directories', { path, names: sortedNames });
+        return sortedNames;
       }
 
       async function fetchCourseJson(courseId, relativePath) {
@@ -8395,6 +8488,9 @@
           } catch (error) {
             throw new Error(`Invalid JSON in local course file ${storagePath}: ${error.message}`);
           }
+        }
+        if (courseUpdateAvailable) {
+          throw new Error('A course update is pending. Choose “Sincronizar cursos” before downloading uncached course content.');
         }
         const url = courseResourceUrl(courseId, relativePath);
         const response = await fetch(url, { cache: 'no-store' });
@@ -8419,6 +8515,9 @@
         const storagePath = courseStoragePath(courseId, relativePath);
         const storedContent = await readStoredCourseFile(storagePath);
         if (storedContent !== null) return storedContent;
+        if (courseUpdateAvailable) {
+          throw new Error('A course update is pending. Choose “Sincronizar cursos” before downloading uncached course content.');
+        }
         const url = courseResourceUrl(courseId, relativePath);
         const response = await fetch(url, { cache: 'no-store' });
         if (!response.ok) {
@@ -8468,6 +8567,9 @@
         const storagePath = courseStoragePath(courseId, relativePath);
         const storedContent = await readStoredCourseFile(storagePath);
         if (storedContent !== null) return storedContent;
+        if (courseUpdateAvailable) {
+          throw new Error('A course update is pending. Choose “Sincronizar cursos” before downloading uncached course content.');
+        }
 
         const storeFetchedCsv = async response => {
           if (!response.ok) {
@@ -11178,6 +11280,8 @@
             if (result.changed && courseScreen === 'catalog') {
               courseSyncStatusMessage = 'Los cursos cambiaron; catálogo actualizado.';
               await renderCourseCatalog();
+            } else if (result.status === 'declined' && courseScreen === 'catalog') {
+              setCourseStatus(courseStatusBaseMessage, courseStatusBaseError);
             }
           }
           if (reloadAfterSync) window.location.reload();
