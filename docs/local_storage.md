@@ -9,7 +9,7 @@ Guarda preferencias generales de práctica y la sesión de frases que se está u
 | Campo | Qué representa |
 |---|---|
 | `lang1`, `lang2` | Códigos de los idiomas seleccionados para las dos columnas. |
-| `show`, `read`, `voices` | Objetos indexados por código de idioma. Guardan, respectivamente, si se muestra cada columna, si se lee en voz alta y la voz de síntesis seleccionada. Las preferencias de `read` se conservan por idioma; con un curso y unidad seleccionados, cambiar el par de idiomas restaura las preferencias existentes, y deshabilitar una casilla no cambia su valor guardado. |
+| `show`, `read`, `voices` | Objetos indexados por código de idioma. Guardan, respectivamente, si se muestra cada columna, si se lee en voz alta y la voz de síntesis seleccionada. Las preferencias de `read` se conservan por idioma; cambiar el par de idiomas con un curso seleccionado restaura las preferencias existentes. Ambas casillas de lectura permanecen habilitadas y sus cambios siguen guardándose por idioma. |
 | `rate`, `pitch` | Velocidad y tono de la voz. |
 | `font` | Tamaño de fuente de las frases. |
 | `themeDark`, `visualTheme` | Tema claro/oscuro y tema visual seleccionado. |

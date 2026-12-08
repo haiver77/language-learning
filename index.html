@@ -4935,7 +4935,7 @@
         els.showLabel[2].textContent = (langMeta[l2] && langMeta[l2].label) || l2.toUpperCase();
         syncTargetLanguage();
         restoreCourseReadAloudPreferences();
-        syncReadAloudCourseControls();
+        syncReadAloudControls();
       }
 
       function restoreCourseReadAloudPreferences() {
@@ -5399,7 +5399,10 @@
 
       async function speakCurrentRowSequence(sessionToken, row, onSpeechError = null, courseReadSequenceOverride = null) {
         // Gather settings per slot
-        const courseReadSequence = courseReadSequenceOverride || getCourseNativeTargetReadSequence();
+        const mode = els.modeSelect?.value;
+        const usesReadAloudPreferences = mode === 'Speaking Practice Mode' || mode === 'Writing Practice Mode';
+        const courseReadSequence = courseReadSequenceOverride ||
+          (usesReadAloudPreferences ? null : getCourseNativeTargetReadSequence());
         const readSlots = courseReadSequence?.readSlots || {
           1: !!els.read[1].checked,
           2: !!els.read[2].checked,
@@ -9533,7 +9536,7 @@
         const hasPair = hasValidCourseUnitPair(courseId, unitId);
         courseState.selectedCourseId = hasPair ? courseId : null;
         courseState.selectedUnitId = hasPair ? unitId : null;
-        syncReadAloudCourseControls();
+        syncReadAloudControls();
       }
 
       function hasValidCourseUnitPair(courseId, unitId) {
@@ -9542,21 +9545,9 @@
           !!getCourseUnit(findCourse(courseId), unitId);
       }
 
-      function syncReadAloudCourseControls() {
-        const course = hasValidCourseUnitPair(courseState.selectedCourseId, courseState.selectedUnitId)
-          ? findCourse(courseState.selectedCourseId)
-          : null;
+      function syncReadAloudControls() {
         els.read[1].disabled = false;
         els.read[2].disabled = false;
-        if (!course) return;
-
-        const languages = getSelectedLangCodes();
-        const nativeIndex = languages.indexOf(course.idioma_nativo);
-        const targetIndex = languages.indexOf(course.idioma_destino);
-        const nativeSlot = nativeIndex >= 0 ? nativeIndex + 1 : targetIndex === 0 ? 2 : 1;
-        const targetSlot = targetIndex >= 0 ? targetIndex + 1 : nativeIndex === 0 ? 2 : 1;
-        els.read[nativeSlot].disabled = false;
-        els.read[targetSlot].disabled = true;
       }
 
       function isCurrentCourse(courseId) {
@@ -9569,7 +9560,7 @@
       }
 
       function updateCourseContext() {
-        syncReadAloudCourseControls();
+        syncReadAloudControls();
         const course = findCourse(courseState.selectedCourseId);
         const unit = getCourseUnit(course, courseState.selectedUnitId);
         const visible = !!(course && unit);

@@ -3,13 +3,13 @@
 ## Starting and stopping
 
 - Speaking Practice uses the browser Speech Recognition API (`SpeechRecognition` or `webkitSpeechRecognition`). If neither API is available, the practice stops and reports that speech recognition is unsupported.
-- Starting practice speaks the current phrase, then listens for the language configured as **Target Language** in **Settings > Languages**.
-- In a course session, if native-language reading is enabled, each newly presented phrase is read only in the native language; recognition starts as soon as that utterance ends. The saved target-language reading preference does not add a target-language cue.
+- Starting practice reads the current phrase in the languages enabled in **Read Aloud Languages**, in the configured reading order, then listens for the language configured as **Target Language** in **Settings > Languages**. Turning both languages off skips phrase reading; enabling both reads both before listening.
+- The same reading choices apply to each newly presented phrase in a course session. Reading follows the selected languages and order, and recognition starts after the selected utterances end.
 - Stopping practice cancels speech synthesis, aborts recognition, clears practice timers, and marks the practice as stopped.
 - A recognition result is ignored if practice is no longer active or if it belongs to an older phrase session.
 - Recognition uses continuous listening, interim results, and one recognition alternative.
 - The target language is always **Target Language** from **Settings > Languages** and is mapped to the first configured locale for that language. Speaking and Writing Practice have no separate language selector.
-- When a valid course and unit are selected, the shared **Read Aloud Languages** controls keep the native-language checkbox adjustable and disable the target-language checkbox without changing either saved preference. See [Course functionality](./cursos.md).
+- Both **Read Aloud Languages** checkboxes remain enabled with or without a course selection. They independently control which phrase languages Speaking Practice reads, including in course sessions; changing them keeps the existing per-language saved preferences. See [Course functionality](./cursos.md).
 
 ## Phrase selection
 
