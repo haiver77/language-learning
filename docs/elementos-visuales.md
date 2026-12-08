@@ -83,19 +83,20 @@ La vista `[data-panel="csv"]` contiene el editor `#csvBox` y su presentación su
 
 ## 9. Ajustes
 
-La vista `[data-panel="settings"]` contiene `#settingsPanel`. El menú `[data-settings-view="menu"]` ofrece botones `data-settings-open` para `appearance`, `languages`, `speaking`, `course`, `memorization` y `goal`. Las vistas de detalle usan `[data-settings-view]`, botones de retorno `[data-settings-back]` y, antes de seleccionarse, `aria-hidden="true"` e `inert`.
+La vista `[data-panel="settings"]` contiene `#settingsPanel`. El menú `[data-settings-view="menu"]` ofrece botones `data-settings-open` para `appearance`, `languages`, `speaking`, `course`, `memorization` y `goal`. Las vistas de detalle usan `[data-settings-view]`, un botón de retorno (`[data-settings-back]` o el control específico del selector) y, antes de seleccionarse, `aria-hidden="true"` e `inert`.
 
 9.1. **Appearance** (`[data-settings-view="appearance"]`): nombre de tema (`#activeThemeName`), opciones de tema (`#visualThemeChoices`, `label[data-theme]` con radios `name="visualTheme"`) y estado (`#themeSaveStatus`).
 
 9.2. **Languages** (`[data-settings-view="languages"]`): idioma nativo (`#lang1Select`) y objetivo (`#lang2Select`).
 
-9.3. **Speaking** (`[data-settings-view="speaking"]`): controles de similitud y tiempos (`#sp-min-settings`, `#sp-wait-settings`, `#sp-after-min-settings`, `#sp-celebration-settings`) con botones de incremento/decremento `data-step-target`; sección compacta de sonidos con una cinta introductoria, tres grupos numerados y diferenciados por color (`fieldset[data-speaking-sound-group]`), opciones tipo cápsula con radio y botón de vista previa `data-sound-preview`, y estado `#speaking-sound-status`.
+9.3. **Speaking** (`[data-settings-view="speaking"]`): controles de similitud y tiempos (`#sp-min-settings`, `#sp-wait-settings`, `#sp-after-min-settings`, `#sp-celebration-settings`) con botones de incremento/decremento `data-step-target`; resumen de los cuatro eventos de sonido (`#speakingSoundSummary`) que muestra la selección actual y un botón **Change** por evento, y estado accesible `#speaking-sound-status`.
+9.4. **Selector de sonidos Speaking** (`[data-settings-view="speaking-sound-picker"]`): vista de selección asociada al evento (`#speaking-sound-picker-event`), botón de retorno accesible (`[data-speaking-sound-picker-back]`), sonidos agrupados por sus categorías actuales y por las colecciones independientes (`#speakingSoundPickerCatalog`), botones **Preview** y **Use**, y estado accesible `#speaking-sound-picker-status`. La selección se guarda y vuelve a Speaking; el botón Back y el botón Atrás del dispositivo regresan a los ajustes de Speaking.
 
-9.4. **Course** (`[data-settings-view="course"]`): umbrales de progreso (`#courseKnownThreshold`, `#courseLearningThreshold`, `#courseLearnedThreshold`, `#courseMasteredThreshold`), reintentos de Intensive Challenge (`#courseIntensiveChallengeForcedRetries`) y estado (`#courseSettingsStatus`). Los controles numéricos con pasos tienen botones `data-step-target`.
+9.5. **Course** (`[data-settings-view="course"]`): umbrales de progreso (`#courseKnownThreshold`, `#courseLearningThreshold`, `#courseLearnedThreshold`, `#courseMasteredThreshold`), reintentos de Intensive Challenge (`#courseIntensiveChallengeForcedRetries`) y estado (`#courseSettingsStatus`). Los controles numéricos con pasos tienen botones `data-step-target`.
 
-9.5. **Intensive Memorization** (`[data-settings-view="memorization"]`): repeticiones de memorización (`#memorizationFullReps`) y de recuerdo (`#memorizationNativeReps`), cada una con botones de incremento/decremento `data-step-target`, y estado (`#memorizationSettingsStatus`).
+9.6. **Intensive Memorization** (`[data-settings-view="memorization"]`): repeticiones de memorización (`#memorizationFullReps`) y de recuerdo (`#memorizationNativeReps`), cada una con botones de incremento/decremento `data-step-target`, y estado (`#memorizationSettingsStatus`).
 
-9.6. **Goal** (`[data-settings-view="goal"]`): meta diaria (`#dailyPracticeGoal`), botones de incremento/decremento `data-step-target` y estado (`#dailyPracticeGoalStatus`).
+9.7. **Goal** (`[data-settings-view="goal"]`): meta diaria (`#dailyPracticeGoal`), botones de incremento/decremento `data-step-target` y estado (`#dailyPracticeGoalStatus`).
 
 ## 10. Aviso global y diagnóstico auxiliar
 

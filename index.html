@@ -2508,9 +2508,18 @@
     .speaking-sound-catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
     .speaking-sound-catalog-item { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
     .speaking-sound-catalog-item span { min-width: 0; color: var(--ink); font: 700 12px/16px Arial, sans-serif; }
+    .speaking-sound-catalog-actions { display: flex; flex: 0 0 auto; gap: 6px; }
     .speaking-sound-catalog-item button { flex: 0 0 auto; min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-soft); color: var(--ink); font: 700 11px/16px Arial, sans-serif; cursor: pointer; }
     .speaking-sound-catalog-item button:hover { border-color: var(--primary); background: var(--primary-soft); }
     .speaking-sound-catalog-item button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .speaking-sound-catalog-item.is-selected { border-color: var(--primary); background: var(--primary-soft); }
+    .speaking-sound-summary { display: grid; gap: 8px; }
+    .speaking-sound-summary-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); }
+    .speaking-sound-summary-label { color: var(--muted); font: 700 11px/15px Arial, sans-serif; }
+    .speaking-sound-summary-value { display: block; margin-top: 2px; color: var(--ink); font: 700 13px/18px Arial, sans-serif; overflow-wrap: anywhere; }
+    .speaking-sound-summary-row button { min-height: 36px; padding: 0 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--ink); font: 700 12px Arial, sans-serif; cursor: pointer; }
+    .speaking-sound-summary-row button:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .speaking-sound-none { margin-bottom: 14px; }
     @media (min-width: 700px) {
       .speaking-sound-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .speaking-sound-choice { grid-template-columns: minmax(0, 1fr) auto; min-height: 42px; padding: 5px 8px; }
@@ -3775,52 +3784,26 @@
                 </div>
                 <div class="speaking-option-card speaking-sounds-card">
                   <div class="speaking-option-heading"><span class="speaking-option-heading-label">Pronunciation sounds</span><svg class="speaking-sounds-mark" viewBox="0 0 40 22" aria-hidden="true" focusable="false"><path d="M1 11h5l4-7 5 14 5-18 5 20 5-12 4 3h5" /></svg></div>
-                  <p class="speaking-option-description">Choose a cue, then preview it. Changes save automatically.</p>
-                  <div class="speaking-sound-ribbon" aria-hidden="true"><span>3 moments in your speaking flow</span><svg viewBox="0 0 40 14" focusable="false"><path d="M1 7h5l3-3 4 6 4-9 4 11 4-6 4 2h10" /></svg></div>
-                  <fieldset class="speaking-sound-group" data-speaking-sound-group="success">
-                    <legend><span class="speaking-sound-step" aria-hidden="true">1</span><span>Word pronounced correctly</span><svg class="speaking-sound-wave" viewBox="0 0 40 14" aria-hidden="true" focusable="false"><path d="M1 7h5l3-3 4 6 4-9 4 11 4-6 4 2h10" /></svg></legend>
-                    <div class="speaking-sound-grid">
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-success" value="0" /><span>None<small>Do not play a sound for a correct word</small></span></label></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-success" value="1" checked /><span>Crystal burst<small>A full, brilliant chord with a sparkling finish</small></span></label><button type="button" data-sound-preview="success" data-sound-variant="1" data-sound-name="Crystal burst">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-success" value="2" /><span>Brass triumph<small>A bold, rich fanfare that opens into a major chord</small></span></label><button type="button" data-sound-preview="success" data-sound-variant="2" data-sound-name="Brass triumph">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-success" value="3" /><span>Starlight cascade<small>A bright, rapid cascade with a strong high note</small></span></label><button type="button" data-sound-preview="success" data-sound-variant="3" data-sound-name="Starlight cascade">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-success" value="4" /><span>Power fanfare<small>A louder, bright three-note flourish</small></span></label><button type="button" data-sound-preview="success" data-sound-variant="4" data-sound-name="Power fanfare">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-success" value="5" /><span>Victory chord<small>A bold, rich chord with a strong finish</small></span></label><button type="button" data-sound-preview="success" data-sound-variant="5" data-sound-name="Victory chord">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-success" value="6" /><span>Arcade burst<small>A punchy rising sweep with a bright accent</small></span></label><button type="button" data-sound-preview="success" data-sound-variant="6" data-sound-name="Arcade burst">▶ Preview</button></div>
-                    </div>
-                  </fieldset>
-                  <fieldset class="speaking-sound-group" data-speaking-sound-group="incorrect">
-                    <legend><span class="speaking-sound-step" aria-hidden="true">2</span><span>Word pronounced incorrectly</span><svg class="speaking-sound-wave" viewBox="0 0 40 14" aria-hidden="true" focusable="false"><path d="M1 7h5l3-3 4 6 4-9 4 11 4-6 4 2h10" /></svg></legend>
-                    <div class="speaking-sound-grid">
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-incorrect" value="0" /><span>None<small>Do not play a sound for an incorrect word</small></span></label></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-incorrect" value="1" checked /><span>Boss alert<small>A bold, low warning with a gritty descending edge</small></span></label><button type="button" data-sound-preview="incorrect" data-sound-variant="1" data-sound-name="Boss alert">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-incorrect" value="2" /><span>Electric strike<small>A sharp, dissonant double hit with strong presence</small></span></label><button type="button" data-sound-preview="incorrect" data-sound-variant="2" data-sound-name="Electric strike">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-incorrect" value="3" /><span>Deep thunder<small>A resonant low impact followed by a heavy echo</small></span></label><button type="button" data-sound-preview="incorrect" data-sound-variant="3" data-sound-name="Deep thunder">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-incorrect" value="4" /><span>Strong buzzer<small>A louder, rough double warning</small></span></label><button type="button" data-sound-preview="incorrect" data-sound-variant="4" data-sound-name="Strong buzzer">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-incorrect" value="5" /><span>Descending alert<small>A bold falling tone with a sharp edge</small></span></label><button type="button" data-sound-preview="incorrect" data-sound-variant="5" data-sound-name="Descending alert">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-incorrect" value="6" /><span>Low impact<small>A deeper, punchy two-part signal</small></span></label><button type="button" data-sound-preview="incorrect" data-sound-variant="6" data-sound-name="Low impact">▶ Preview</button></div>
-                    </div>
-                  </fieldset>
-                  <fieldset class="speaking-sound-group" data-speaking-sound-group="transition">
-                    <legend><span class="speaking-sound-step" aria-hidden="true">3</span><span>Moving to the next word or phrase</span><svg class="speaking-sound-wave" viewBox="0 0 40 14" aria-hidden="true" focusable="false"><path d="M1 7h5l3-3 4 6 4-9 4 11 4-6 4 2h10" /></svg></legend>
-                    <div class="speaking-sound-grid">
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-transition" value="0" /><span>None<small>Do not play a sound when moving to the next phrase</small></span></label></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-transition" value="1" checked /><span>Launch flare<small>A forceful upward fanfare with a bright landing note</small></span></label><button type="button" data-sound-preview="transition" data-sound-variant="1" data-sound-name="Launch flare">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-transition" value="2" /><span>Portal chord<small>A deep pulse opening into a wide, soaring chord</small></span></label><button type="button" data-sound-preview="transition" data-sound-variant="2" data-sound-name="Portal chord">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-transition" value="3" /><span>Neon ricochet<small>A punchy arcade jump with a crisp, high finish</small></span></label><button type="button" data-sound-preview="transition" data-sound-variant="3" data-sound-name="Neon ricochet">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-transition" value="4" /><span>Bold fanfare<small>A louder rising sequence to announce the next phrase</small></span></label><button type="button" data-sound-preview="transition" data-sound-variant="4" data-sound-name="Bold fanfare">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-transition" value="5" /><span>Impact launch<small>A punchy low hit followed by a bright lift</small></span></label><button type="button" data-sound-preview="transition" data-sound-variant="5" data-sound-name="Impact launch">▶ Preview</button></div>
-                      <div class="speaking-sound-choice"><label><input type="radio" name="speaking-sound-transition" value="6" /><span>Arcade jump<small>A strong, quick upward sweep with a high chime</small></span></label><button type="button" data-sound-preview="transition" data-sound-variant="6" data-sound-name="Arcade jump">▶ Preview</button></div>
-                    </div>
-                  </fieldset>
+                  <p class="speaking-option-description">Choose a sound for each moment in speaking practice. Changes save automatically.</p>
+                  <div class="speaking-sound-ribbon" aria-hidden="true"><span>4 moments in your speaking flow</span><svg viewBox="0 0 40 14" focusable="false"><path d="M1 7h5l3-3 4 6 4-9 4 11 4-6 4 2h10" /></svg></div>
+                  <div class="speaking-sound-summary" id="speakingSoundSummary"></div>
                   <p class="speaking-sound-status" id="speaking-sound-status" role="status" aria-live="polite"></p>
                 </div>
-                <section class="speaking-option-card speaking-sound-catalog" aria-labelledby="allAvailableSoundsTitle">
-                  <div class="speaking-option-heading"><h3 class="speaking-option-heading-label" id="allAvailableSoundsTitle">All Available Sounds</h3></div>
-                  <p class="speaking-option-description">Temporary listening library: current practice cues plus independent sound experiments. Trumpets and the piano, violin, flute, saxophone, and harp collections are synthesized approximations, not recordings. Previews never change your practice selections.</p>
-                  <div class="speaking-sound-catalog-list" id="allAvailableSoundsCatalog"></div>
-                </section>
-                <p class="settings-detail-description">Changes apply to speaking practice.</p>
+                <p class="settings-detail-description">Changes apply to Speaking Practice, Intensive Challenge, and Intensive Memorization.</p>
+              </div>
+            </section>
+
+            <section class="settings-page-view" data-settings-view="speaking-sound-picker" aria-labelledby="speaking-sound-picker-title" aria-hidden="true" inert>
+              <header class="settings-detail-header">
+                <button class="settings-back-button" type="button" data-speaking-sound-picker-back aria-label="Back to Speaking Recognition Options">‹</button>
+                <div><h2 class="settings-detail-heading" id="speaking-sound-picker-title">Choose a pronunciation sound</h2><p class="settings-detail-description" id="speaking-sound-picker-event"></p></div>
+              </header>
+              <div class="settings-detail-content speaking-option-list">
+                <div class="speaking-option-card speaking-sound-catalog" aria-label="Available pronunciation sounds">
+                  <p class="speaking-option-description">Preview a sound, then choose it for this event. All sounds are synthesized approximations, not recordings.</p>
+                  <div class="speaking-sound-catalog-list" id="speakingSoundPickerCatalog"></div>
+                  <p class="speaking-sound-status" id="speaking-sound-picker-status" role="status" aria-live="polite"></p>
+                </div>
               </div>
             </section>
 
@@ -4065,6 +4048,17 @@
           { wave: 'square', volume: 0.075, notes: [{ frequency: 440, offset: 0, duration: 0.07 }, { frequency: 660, offset: 0.08, duration: 0.07 }, { frequency: 880, offset: 0.16, duration: 0.1 }, { frequency: 1320, offset: 0.28, duration: 0.18 }] },
         ],
       };
+      const SPEAKING_SOUND_NAMES = {
+        success: ['Crystal burst', 'Brass triumph', 'Starlight cascade', 'Power fanfare', 'Victory chord', 'Arcade burst'],
+        incorrect: ['Boss alert', 'Electric strike', 'Deep thunder', 'Strong buzzer', 'Descending alert', 'Low impact'],
+        transition: ['Launch flare', 'Portal chord', 'Neon ricochet', 'Bold fanfare', 'Impact launch', 'Arcade jump'],
+      };
+      const SPEAKING_SOUND_EVENTS = [
+        { type: 'success', label: 'Word pronounced correctly' },
+        { type: 'incorrect', label: 'Word pronounced incorrectly' },
+        { type: 'transition', label: 'Moving to the next word or phrase' },
+        { type: 'listening', label: 'Mic starts listening' },
+      ];
       const independentSoundTone = (frequency, offset, duration, endFrequency = frequency, wave, volume) => ({
         frequency, endFrequency, offset, duration, wave, volume,
       });
@@ -4378,7 +4372,12 @@
       const INDEPENDENT_SOUND_LOOKUP = new Map(
         INDEPENDENT_SOUND_CATALOG.flatMap(category => category.sounds.map(sound => [sound.id, sound])),
       );
-      let speakingSoundSelections = { success: 1, incorrect: 1, transition: 1 };
+      let speakingSoundSelections = {
+        success: { kind: 'prototype', category: 'success', variant: 1 },
+        incorrect: { kind: 'prototype', category: 'incorrect', variant: 1 },
+        transition: { kind: 'prototype', category: 'transition', variant: 1 },
+        listening: 0,
+      };
       let speakingAudioContext = null;
       let sharedRandomEnabled = !!els.randomToggle?.checked;
       let intensiveRandomEnabled = false;
@@ -5330,7 +5329,9 @@
           }
           if (cfg.speakingSoundSelections && typeof cfg.speakingSoundSelections === 'object') {
             for (const type of Object.keys(speakingSoundSelections)) {
-              speakingSoundSelections[type] = normalizeSpeakingSoundVariant(cfg.speakingSoundSelections[type]);
+              if (Object.prototype.hasOwnProperty.call(cfg.speakingSoundSelections, type)) {
+                speakingSoundSelections[type] = normalizeSpeakingSoundSelection(cfg.speakingSoundSelections[type], type);
+              }
             }
           }
           syncSpeakingSoundControls();
@@ -6219,85 +6220,172 @@
         return Number.isInteger(variant) && variant >= 0 && variant <= 6 ? variant : 1;
       }
 
-      function syncSpeakingSoundControls() {
-        document.querySelectorAll('[data-speaking-sound-group]').forEach((group) => {
-          const type = group.dataset.speakingSoundGroup;
-          group.querySelectorAll('.speaking-sound-choice').forEach((choice) => {
-            const input = choice.querySelector('input[type="radio"]');
-            choice.classList.toggle('is-selected', !!input && Number(input.value) === speakingSoundSelections[type]);
-          });
-        });
+      function normalizeSpeakingSoundSelection(value, eventType) {
+        const defaultSelection = eventType === 'listening'
+          ? 0
+          : { kind: 'prototype', category: eventType, variant: 1 };
+        if (typeof value === 'number' || (typeof value === 'string' && /^\d+$/.test(value))) {
+          const variant = Number(value);
+          if (variant === 0) return 0;
+          if (Number.isInteger(variant) && variant >= 1 && variant <= 6 &&
+              Object.prototype.hasOwnProperty.call(SPEAKING_SOUND_PROTOTYPES, eventType)) {
+            return { kind: 'prototype', category: eventType, variant };
+          }
+          return defaultSelection;
+        }
+        if (typeof value === 'string' && INDEPENDENT_SOUND_LOOKUP.has(value)) {
+          return { kind: 'independent', id: value };
+        }
+        if (value && typeof value === 'object') {
+          if (value.kind === 'independent' && INDEPENDENT_SOUND_LOOKUP.has(value.id)) {
+            return { kind: 'independent', id: value.id };
+          }
+          if (value.kind === 'prototype' &&
+              Object.prototype.hasOwnProperty.call(SPEAKING_SOUND_PROTOTYPES, value.category)) {
+            const variant = Number(value.variant);
+            if (variant === 0) return 0;
+            if (Number.isInteger(variant) && variant >= 1 && variant <= 6) {
+              return { kind: 'prototype', category: value.category, variant };
+            }
+          }
+        }
+        return defaultSelection;
       }
 
-      function renderAllAvailableSounds() {
-        const catalog = document.getElementById('allAvailableSoundsCatalog');
-        if (!catalog) return;
-        const categories = [
+      function getSpeakingSoundName(selection) {
+        if (selection === 0) return 'None';
+        if (selection?.kind === 'independent') {
+          return INDEPENDENT_SOUND_LOOKUP.get(selection.id)?.name || 'None';
+        }
+        return SPEAKING_SOUND_NAMES[selection?.category]?.[selection.variant - 1] || 'None';
+      }
+
+      function getSpeakingSoundSelectionKey(selection) {
+        if (selection === 0) return 'none';
+        if (selection?.kind === 'independent') return `independent:${selection.id}`;
+        return `prototype:${selection?.category}:${selection?.variant}`;
+      }
+
+      function syncSpeakingSoundControls() {
+        const summary = document.getElementById('speakingSoundSummary');
+        if (!summary) return;
+        summary.replaceChildren();
+        for (const event of SPEAKING_SOUND_EVENTS) {
+          const row = document.createElement('div');
+          row.className = 'speaking-sound-summary-row';
+          const copy = document.createElement('div');
+          const label = document.createElement('span');
+          label.className = 'speaking-sound-summary-label';
+          label.textContent = event.label;
+          const value = document.createElement('span');
+          value.className = 'speaking-sound-summary-value';
+          value.textContent = getSpeakingSoundName(speakingSoundSelections[event.type]);
+          copy.append(label, value);
+          const change = document.createElement('button');
+          change.type = 'button';
+          change.dataset.speakingSoundChange = event.type;
+          change.textContent = 'Change';
+          change.setAttribute('aria-label', `Change sound for ${event.label}`);
+          row.append(copy, change);
+          summary.appendChild(row);
+        }
+      }
+
+      function renderSpeakingSoundPicker(eventType) {
+        const catalog = document.getElementById('speakingSoundPickerCatalog');
+        const event = SPEAKING_SOUND_EVENTS.find(item => item.type === eventType);
+        if (!catalog || !event) return;
+        const currentSelectionKey = getSpeakingSoundSelectionKey(speakingSoundSelections[eventType]);
+        const heading = document.getElementById('speaking-sound-picker-event');
+        if (heading) heading.textContent = `For: ${event.label}`;
+        catalog.replaceChildren();
+
+        const appendGroup = (title, categoryKey, sounds) => {
+          const group = document.createElement('section');
+          group.className = 'speaking-sound-catalog-group';
+          if (categoryKey) group.dataset.soundCatalogCategory = categoryKey;
+          const groupHeading = document.createElement('h4');
+          groupHeading.className = 'speaking-sound-catalog-heading';
+          groupHeading.textContent = title;
+          const grid = document.createElement('div');
+          grid.className = 'speaking-sound-catalog-grid';
+          for (const sound of sounds) {
+            const item = document.createElement('div');
+            item.className = 'speaking-sound-catalog-item';
+            const selectionKey = getSpeakingSoundSelectionKey(sound.selection);
+            item.classList.toggle('is-selected', selectionKey === currentSelectionKey);
+            const label = document.createElement('span');
+            label.textContent = sound.name;
+            const actions = document.createElement('div');
+            actions.className = 'speaking-sound-catalog-actions';
+            const preview = document.createElement('button');
+            preview.type = 'button';
+            if (sound.selection.kind === 'independent') {
+              preview.dataset.independentSoundPreview = sound.selection.id;
+            } else {
+              preview.dataset.soundPreview = sound.selection.category;
+              preview.dataset.soundVariant = String(sound.selection.variant);
+              preview.dataset.soundName = sound.name;
+            }
+            preview.setAttribute('aria-label', `Preview ${sound.name}`);
+            preview.textContent = 'Preview';
+            const choose = document.createElement('button');
+            choose.type = 'button';
+            choose.dataset.speakingSoundAssign = eventType;
+            choose.dataset.speakingSoundCategory = sound.selection.category || '';
+            choose.dataset.speakingSoundVariant = sound.selection.variant ? String(sound.selection.variant) : '';
+            choose.dataset.speakingSoundId = sound.selection.id || '';
+            choose.setAttribute('aria-label', `Use ${sound.name} for ${event.label}`);
+            choose.setAttribute('aria-pressed', String(selectionKey === currentSelectionKey));
+            choose.textContent = selectionKey === currentSelectionKey ? 'Selected' : 'Use';
+            actions.append(preview, choose);
+            item.append(label, actions);
+            grid.appendChild(item);
+          }
+          group.append(groupHeading, grid);
+          catalog.appendChild(group);
+        };
+
+        const noneGroup = document.createElement('div');
+        noneGroup.className = 'speaking-sound-catalog-item speaking-sound-none';
+        noneGroup.classList.toggle('is-selected', currentSelectionKey === 'none');
+        const noneLabel = document.createElement('span');
+        noneLabel.textContent = 'None';
+        const noneButton = document.createElement('button');
+        noneButton.type = 'button';
+        noneButton.dataset.speakingSoundAssign = eventType;
+        noneButton.dataset.speakingSoundNone = 'true';
+        noneButton.setAttribute('aria-pressed', String(currentSelectionKey === 'none'));
+        noneButton.textContent = currentSelectionKey === 'none' ? 'Selected' : 'Use';
+        noneButton.setAttribute('aria-label', `Use no sound for ${event.label}`);
+        noneGroup.append(noneLabel, noneButton);
+        catalog.appendChild(noneGroup);
+
+        const standardCategories = [
           { type: 'success', title: 'Correct pronunciation' },
           { type: 'incorrect', title: 'Incorrect pronunciation' },
           { type: 'transition', title: 'Phrase transitions' },
         ];
-        catalog.replaceChildren();
-        for (const category of categories) {
-          const sourceButtons = document.querySelectorAll(
-            `[data-sound-preview="${category.type}"][data-sound-variant]`,
-          );
-          const group = document.createElement('section');
-          group.className = 'speaking-sound-catalog-group';
-          group.dataset.soundCatalogCategory = category.type;
-          const heading = document.createElement('h4');
-          heading.className = 'speaking-sound-catalog-heading';
-          heading.textContent = category.title;
-          const grid = document.createElement('div');
-          grid.className = 'speaking-sound-catalog-grid';
-          for (const source of sourceButtons) {
-            const name = source.dataset.soundName || 'Sound prototype';
-            const item = document.createElement('div');
-            item.className = 'speaking-sound-catalog-item';
-            const label = document.createElement('span');
-            label.textContent = name;
-            const preview = document.createElement('button');
-            preview.type = 'button';
-            preview.dataset.soundPreview = category.type;
-            preview.dataset.soundVariant = source.dataset.soundVariant;
-            preview.dataset.soundName = name;
-            preview.setAttribute('aria-label', `Preview ${name}`);
-            preview.textContent = '▶ Preview';
-            item.append(label, preview);
-            grid.appendChild(item);
-          }
-          group.append(heading, grid);
-          catalog.appendChild(group);
+        for (const category of standardCategories) {
+          const sounds = SPEAKING_SOUND_NAMES[category.type].map((name, index) => ({
+            name,
+            selection: { kind: 'prototype', category: category.type, variant: index + 1 },
+          }));
+          appendGroup(category.title, category.type, sounds);
         }
         for (const category of INDEPENDENT_SOUND_CATALOG) {
-          const group = document.createElement('section');
-          group.className = 'speaking-sound-catalog-group';
-          const heading = document.createElement('h4');
-          heading.className = 'speaking-sound-catalog-heading';
-          heading.textContent = category.title;
-          const grid = document.createElement('div');
-          grid.className = 'speaking-sound-catalog-grid';
-          for (const sound of category.sounds) {
-            const item = document.createElement('div');
-            item.className = 'speaking-sound-catalog-item';
-            const label = document.createElement('span');
-            label.textContent = sound.name;
-            const preview = document.createElement('button');
-            preview.type = 'button';
-            preview.dataset.independentSoundPreview = sound.id;
-            preview.setAttribute('aria-label', `Preview ${sound.name}`);
-            preview.textContent = '▶ Preview';
-            item.append(label, preview);
-            grid.appendChild(item);
-          }
-          group.append(heading, grid);
-          catalog.appendChild(group);
+          appendGroup(category.title, '', category.sounds.map(sound => ({
+            name: sound.name,
+            selection: { kind: 'independent', id: sound.id },
+          })));
         }
       }
 
       function setSpeakingSoundStatus(message) {
         const status = document.getElementById('speaking-sound-status');
         if (status) status.textContent = message;
+        const pickerStatus = document.getElementById('speaking-sound-picker-status');
+        if (pickerStatus) pickerStatus.textContent = message;
       }
 
       function getSpeakingAudioContext() {
@@ -6323,12 +6411,23 @@
       }
 
       async function playSpeakingSound(type, variant = speakingSoundSelections[type], delayMs = 0, waitForPlayback = false) {
-        const selectedVariant = normalizeSpeakingSoundVariant(variant);
+        let selectedVariant;
+        if (variant && typeof variant === 'object') {
+          const selection = normalizeSpeakingSoundSelection(variant, type);
+          if (selection === 0) return true;
+          if (selection.kind === 'independent') {
+            return playIndependentSound(selection.id, delayMs, waitForPlayback);
+          }
+          type = selection.category;
+          selectedVariant = selection.variant;
+        } else {
+          selectedVariant = normalizeSpeakingSoundVariant(variant);
+        }
+        if (selectedVariant === 0) return true;
         if (!Object.prototype.hasOwnProperty.call(SPEAKING_SOUND_PROTOTYPES, type)) {
           console.error(`Unknown pronunciation sound type: ${type}`);
           return false;
         }
-        if (selectedVariant === 0) return true;
         const prototype = SPEAKING_SOUND_PROTOTYPES[type][selectedVariant - 1];
         if (!prototype) {
           console.error(`Unknown pronunciation sound type: ${type}`);
@@ -6470,7 +6569,7 @@
         }
       }
 
-      async function playIndependentSound(soundId) {
+      async function playIndependentSound(soundId, delayMs = 0, waitForPlayback = true) {
         const sound = INDEPENDENT_SOUND_LOOKUP.get(soundId);
         if (!sound) {
           console.error(`Unknown independent sound prototype: ${soundId}`);
@@ -6479,7 +6578,7 @@
         try {
           const context = getSpeakingAudioContext();
           if (context.state === 'suspended') await context.resume();
-          const startAt = context.currentTime;
+          const startAt = context.currentTime + Math.max(0, delayMs) / 1000;
           let lastEndAt = startAt;
           for (const note of sound.tones) {
             const noteStart = startAt + note.offset;
@@ -6531,7 +6630,9 @@
             source.stop(noiseEnd + 0.01);
             lastEndAt = Math.max(lastEndAt, noiseEnd);
           }
-          await new Promise(resolve => setTimeout(resolve, Math.max(0, lastEndAt - startAt) * 1000 + 25));
+          if (waitForPlayback) {
+            await new Promise(resolve => setTimeout(resolve, Math.max(0, lastEndAt - startAt) * 1000 + 25));
+          }
           return true;
         } catch (error) {
           console.error('Could not play independent sound prototype:', error);
@@ -6716,6 +6817,9 @@
         // Use interim results (matches index.html behavior which works on phones)
         rec.interimResults = true;
         rec.maxAlternatives = 1;
+        rec.onstart = () => {
+          void playSpeakingSound('listening', speakingSoundSelections.listening);
+        };
         // Per-recognition silence timer state
         rec._silenceTimer = null;
         rec._silenceInterval = null;
@@ -10486,6 +10590,8 @@
         const settingsPanel = document.getElementById('settingsPanel');
         const settingsMenu = settingsPanel?.querySelector('[data-settings-view="menu"]');
         const settingsViews = settingsPanel ? [...settingsPanel.querySelectorAll('.settings-page-view')] : [];
+        let speakingSoundPickerHistoryActive = false;
+        let speakingSoundPickerEvent = null;
         const showSettingsMenu = () => {
           settingsPanel?.classList.remove('has-detail');
           if (settingsMenu) {
@@ -10512,7 +10618,28 @@
             view.setAttribute('aria-hidden', String(!isCurrent));
             view.inert = !isCurrent;
           });
-          activeView.querySelector('[data-settings-back]')?.focus({ preventScroll: true });
+          activeView.querySelector('[data-settings-back], [data-speaking-sound-picker-back]')?.focus({ preventScroll: true });
+        };
+        const openSpeakingSoundPicker = (eventType) => {
+          if (!SPEAKING_SOUND_EVENTS.some(event => event.type === eventType)) return;
+          const currentState = history.state;
+          const nextState = currentState && typeof currentState === 'object' ? { ...currentState } : {};
+          nextState.speakingSoundPicker = true;
+          nextState.speakingSoundPickerEvent = eventType;
+          history.pushState(nextState, '', location.href);
+          speakingSoundPickerHistoryActive = true;
+          speakingSoundPickerEvent = eventType;
+          renderSpeakingSoundPicker(eventType);
+          openSettingsView('speaking-sound-picker');
+        };
+        const returnFromSpeakingSoundPicker = () => {
+          const eventType = speakingSoundPickerEvent;
+          speakingSoundPickerHistoryActive = false;
+          speakingSoundPickerEvent = null;
+          openSettingsView('speaking');
+          if (eventType) {
+            settingsPanel?.querySelector(`[data-speaking-sound-change="${eventType}"]`)?.focus({ preventScroll: true });
+          }
         };
         showSettingsMenu();
         let loadHistoryEntryActive = false;
@@ -10567,6 +10694,8 @@
           }
           loadHistoryEntryActive = false;
           loadHistoryDepth = 0;
+          speakingSoundPickerHistoryActive = false;
+          speakingSoundPickerEvent = null;
           practiceFormatHistoryActive = false;
           practiceFormatContext = null;
           showSettingsMenu();
@@ -10662,6 +10791,17 @@
             ignoreLoadPopstate = false;
             return;
           }
+          if (speakingSoundPickerHistoryActive) {
+            returnFromSpeakingSoundPicker();
+            return;
+          }
+          if (event.state?.speakingSoundPicker) {
+            speakingSoundPickerHistoryActive = true;
+            speakingSoundPickerEvent = event.state.speakingSoundPickerEvent;
+            renderSpeakingSoundPicker(speakingSoundPickerEvent);
+            openSettingsView('speaking-sound-picker');
+            return;
+          }
           if (loadHistoryDepth > 0) loadHistoryDepth--;
           if (practiceFormatHistoryActive) {
             practiceFormatHistoryActive = false;
@@ -10746,6 +10886,61 @@
         }
 
         settingsPanel?.addEventListener('click', (event) => {
+          const soundPickerBack = event.target.closest('[data-speaking-sound-picker-back]');
+          if (soundPickerBack) {
+            if (speakingSoundPickerHistoryActive && history.state?.speakingSoundPicker) history.back();
+            else returnFromSpeakingSoundPicker();
+            return;
+          }
+          const soundChangeButton = event.target.closest('[data-speaking-sound-change]');
+          if (soundChangeButton) {
+            openSpeakingSoundPicker(soundChangeButton.dataset.speakingSoundChange);
+            return;
+          }
+          const soundPreviewButton = event.target.closest('[data-sound-preview]');
+          if (soundPreviewButton) {
+            const type = soundPreviewButton.dataset.soundPreview;
+            const variant = normalizeSpeakingSoundVariant(soundPreviewButton.dataset.soundVariant);
+            const name = soundPreviewButton.dataset.soundName || 'sound prototype';
+            setSpeakingSoundStatus(`Playing ${name}…`);
+            void playSpeakingSound(type, variant, 0, true).then(played => {
+              if (played) setSpeakingSoundStatus(`Played ${name}.`);
+            });
+            return;
+          }
+          const independentPreviewButton = event.target.closest('[data-independent-sound-preview]');
+          if (independentPreviewButton) {
+            const sound = INDEPENDENT_SOUND_LOOKUP.get(independentPreviewButton.dataset.independentSoundPreview);
+            if (!sound) return;
+            setSpeakingSoundStatus(`Playing ${sound.name}…`);
+            void playIndependentSound(sound.id).then(played => {
+              if (played) setSpeakingSoundStatus(`Played ${sound.name}.`);
+            });
+            return;
+          }
+          const assignSoundButton = event.target.closest('[data-speaking-sound-assign]');
+          if (assignSoundButton) {
+            const type = assignSoundButton.dataset.speakingSoundAssign;
+            let selection = 0;
+            if (assignSoundButton.dataset.speakingSoundNone !== 'true') {
+              selection = assignSoundButton.dataset.speakingSoundId
+                ? { kind: 'independent', id: assignSoundButton.dataset.speakingSoundId }
+                : {
+                    kind: 'prototype',
+                    category: assignSoundButton.dataset.speakingSoundCategory,
+                    variant: Number(assignSoundButton.dataset.speakingSoundVariant),
+                  };
+            }
+            if (!SPEAKING_SOUND_EVENTS.some(item => item.type === type)) return;
+            speakingSoundSelections[type] = normalizeSpeakingSoundSelection(selection, type);
+            syncSpeakingSoundControls();
+            saveConfig();
+            const eventLabel = SPEAKING_SOUND_EVENTS.find(item => item.type === type)?.label || 'Sound';
+            setSpeakingSoundStatus(`${eventLabel}: selection saved.`);
+            if (speakingSoundPickerHistoryActive && history.state?.speakingSoundPicker) history.back();
+            else returnFromSpeakingSoundPicker();
+            return;
+          }
           const openButton = event.target.closest('[data-settings-open]');
           if (openButton) {
             openSettingsView(openButton.dataset.settingsOpen);
@@ -11121,35 +11316,6 @@
           };
         }
         syncSpeakingSoundControls();
-        renderAllAvailableSounds();
-        document.querySelectorAll('input[name^="speaking-sound-"]').forEach((input) => {
-          input.addEventListener('change', () => {
-            const type = input.name.slice('speaking-sound-'.length);
-            if (!Object.prototype.hasOwnProperty.call(SPEAKING_SOUND_PROTOTYPES, type)) return;
-            speakingSoundSelections[type] = normalizeSpeakingSoundVariant(input.value);
-            syncSpeakingSoundControls();
-            saveConfig();
-            setSpeakingSoundStatus(`${input.closest('.speaking-sound-group')?.querySelector('legend')?.textContent || 'Sound'}: selection saved.`);
-          });
-        });
-        document.querySelectorAll('[data-sound-preview]').forEach((button) => {
-          button.addEventListener('click', async () => {
-            const type = button.dataset.soundPreview;
-            const variant = normalizeSpeakingSoundVariant(button.dataset.soundVariant);
-            setSpeakingSoundStatus(`Playing ${button.dataset.soundName || 'sound prototype'}…`);
-            const played = await playSpeakingSound(type, variant, 0, true);
-            if (played) setSpeakingSoundStatus(`Played ${button.dataset.soundName || 'sound prototype'}.`);
-          });
-        });
-        document.querySelectorAll('[data-independent-sound-preview]').forEach((button) => {
-          button.addEventListener('click', async () => {
-            const sound = INDEPENDENT_SOUND_LOOKUP.get(button.dataset.independentSoundPreview);
-            if (!sound) return;
-            setSpeakingSoundStatus(`Playing ${sound.name}…`);
-            const played = await playIndependentSound(sound.id);
-            if (played) setSpeakingSoundStatus(`Played ${sound.name}.`);
-          });
-        });
 
         // Font size
         const applyFont = () => {
