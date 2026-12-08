@@ -2973,6 +2973,34 @@
     }
     #coursesContent[data-course-screen="unit"] .course-word-list { gap: 6px; }
     #coursesContent[data-course-screen="unit"] .course-word-row { padding: 8px 10px; }
+    .course-focus-selection {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .course-focus-selection [data-focus-selection-count] {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .course-word-selection {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .course-word-selection input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--primary);
+    }
+    .course-word-selection:focus-within {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
     .course-description { color: var(--muted); line-height: 1.5; }
     .course-badge { padding: 6px 10px; border-radius: 10px; background: var(--primary-soft); font-weight: 800; }
     .course-badge.current { background: var(--success-soft); color: #267457; }
@@ -4435,6 +4463,7 @@
       let courseState = {
         selectedCourseId: null,
         selectedUnitId: null,
+        focusSelections: {},
         practiceTypes: {},
         progress: {},
         wordProgress: {},
@@ -4468,6 +4497,7 @@
       let loadHistoryDepth = 0;
       let courseTab = 'focus';
       let pendingCoursePracticeTypeId = null;
+      const pendingCourseFocusSelections = new Map();
       let activeCourseSession = null;
       let phrasePracticeVisit = 0;
       let lastRecordedPracticeVisit = -1;
@@ -8026,6 +8056,8 @@
             ...restoredCourseState,
             selectedCourseId: selectedUnitId ? selectedCourseId : null,
             selectedUnitId,
+            focusSelections: stored.focusSelections && typeof stored.focusSelections === 'object' &&
+              !Array.isArray(stored.focusSelections) ? stored.focusSelections : {},
             practiceTypes: stored.practiceTypes && typeof stored.practiceTypes === 'object' ? stored.practiceTypes : {},
             progress: stored.progress && typeof stored.progress === 'object' ? stored.progress : {},
             wordProgress: stored.wordProgress && typeof stored.wordProgress === 'object' ? stored.wordProgress : {},
@@ -8810,7 +8842,7 @@
               activeCourseSession.courseRevision !== courseRevision) {
             const activeCourse = findCourse(activeCourseSession.courseId);
             if (activeCourse && getCourseUnit(activeCourse, activeCourseSession.unitId)) {
-              await restoreCourseSession(activeCourseSession);
+              await startCourseUnit(activeCourseSession.courseId, activeCourseSession.unitId, false, null, null, false);
             } else {
               deactivateCourseSession();
               courseFreshnessError = true;
@@ -9304,6 +9336,57 @@
         return assignments[kind].filter(item => item.unitId === unitId);
       }
 
+      function getConfirmedFocusWords(courseId, unitId, availableWords) {
+        const selection = courseState.focusSelections?.[getCourseSessionKey(courseId, unitId)];
+        if (!Array.isArray(selection)) return [...availableWords];
+        const selected = new Set(selection);
+        return availableWords.filter(word => selected.has(word));
+      }
+
+      function getPendingFocusWords(courseId, unitId, availableWords) {
+        const key = getCourseSessionKey(courseId, unitId);
+        if (!pendingCourseFocusSelections.has(key)) {
+          pendingCourseFocusSelections.set(key, getConfirmedFocusWords(courseId, unitId, availableWords));
+        }
+        const selected = new Set(pendingCourseFocusSelections.get(key));
+        return availableWords.filter(word => selected.has(word));
+      }
+
+      function updateFocusSelectionControls() {
+        if (courseScreen !== 'unit') return;
+        const checkboxes = [...els.coursesContent.querySelectorAll('[data-focus-word-checkbox]')];
+        const selectedWords = new Set(checkboxes.filter(input => input.checked).map(input => input.value));
+        for (const checkbox of checkboxes) checkbox.checked = selectedWords.has(checkbox.value);
+        pendingCourseFocusSelections.set(
+          getCourseSessionKey(els.coursesContent.dataset.courseId, els.coursesContent.dataset.unitId),
+          [...selectedWords],
+        );
+        const status = els.coursesContent.querySelector('[data-focus-selection-count]');
+        if (status) status.textContent = `${selectedWords.size} of ${new Set(checkboxes.map(input => input.value)).size} focus words selected.`;
+      }
+
+      async function confirmUnitFocusSelection(courseId, unitId) {
+        const key = getCourseSessionKey(courseId, unitId);
+        const course = findCourse(courseId);
+        const assignments = await loadCourseAssignments(course);
+        const availableWords = getUnitWords(assignments, unitId, 'focus');
+        const checkboxes = [...els.coursesContent.querySelectorAll('[data-focus-word-checkbox]')];
+        const provisionalWords = checkboxes.length
+          ? checkboxes.filter(input => input.checked).map(input => input.value)
+          : pendingCourseFocusSelections.get(key);
+        const provisionalSet = provisionalWords ? new Set(provisionalWords) : null;
+        const selectedWords = provisionalWords
+          ? availableWords.filter(word => provisionalSet.has(word))
+          : getConfirmedFocusWords(courseId, unitId, availableWords);
+        const focusSelections = courseState.focusSelections || (courseState.focusSelections = {});
+        focusSelections[key] = selectedWords;
+        if (!saveCourseState()) {
+          throw new Error('The focus vocabulary selection could not be saved in this browser.');
+        }
+        pendingCourseFocusSelections.delete(key);
+        return focusSelections[key];
+      }
+
       function getSavedCourseSession(courseId, unitId) {
         return courseState.sessions?.[courseId]?.[unitId] || null;
       }
@@ -9619,30 +9702,44 @@
         const course = findCourse(courseId);
         const unit = getCourseUnit(course, unitId);
         if (!course || !unit) throw new Error(`Unit ${unitId} is not available.`);
+        setCourseStatus('');
         const assignments = await loadCourseAssignments(course);
         if (assignments.warnings.length) setCourseStatus(assignments.warnings.join(' '), true);
         const words = getUnitVocabularyAssignments(assignments, unitId, courseTab);
+        const focusWords = getUnitWords(assignments, unitId, 'focus');
+        const selectedFocusWords = new Set(getPendingFocusWords(courseId, unitId, focusWords));
         const title = courseTab === 'focus' ? 'Focus vocabulary' : 'Supplementary vocabulary';
         const rows = words.map((item, index) => {
           const progress = getCourseWordProgress(course.idioma_destino, item.word);
+          const number = String(index + 1).padStart(2, '0');
+          const wordNumber = courseTab === 'focus'
+            ? `<label class="course-word-selection"><input type="checkbox" data-focus-word-checkbox value="${escapeCourseHtml(item.word)}" aria-label="Select focus vocabulary word ${escapeCourseHtml(item.word)}"${selectedFocusWords.has(item.word) ? ' checked' : ''}><span class="course-badge">${number}</span></label>`
+            : `<span class="course-badge">${number}</span>`;
           return `<div class="course-word-row course-card-top">
-            <span class="course-badge">${String(index + 1).padStart(2, '0')}</span>
+            ${wordNumber}
             <strong>${escapeCourseHtml(item.word)}${item.native ? ` <small class="course-description">${escapeCourseHtml(item.native)}</small>` : ''}</strong>
             <span>${escapeCourseHtml(getVocabularyMastery(progress.practices))}</span>
             <span>${progress.practices} practices · ${progress.pronunciationCorrect} correct</span>
           </div>`;
         });
         setCourseScreen('unit');
+        els.coursesContent.dataset.courseId = course.id;
+        els.coursesContent.dataset.unitId = unit.id;
         els.coursesContent.innerHTML = `
           <section class="course-info-panel">
             <h2>${escapeCourseHtml(unit.title)}</h2>
             ${unit.category ? `<span class="course-badge">${escapeCourseHtml(unit.category)}</span>` : ''}
             <p class="course-description">${escapeCourseHtml(unit.description)}</p>
           </section>
-          <div class="course-tabs" role="tablist">
-            <button type="button" class="course-tab${courseTab === 'focus' ? ' active' : ''}" data-action="unit-tab" data-course-id="${escapeCourseHtml(course.id)}" data-unit-id="${escapeCourseHtml(unit.id)}" data-tab="focus">Focus vocabulary · ${getUnitWords(assignments, unitId, 'focus').length}</button>
-              <button type="button" class="course-tab${courseTab === 'complementary' ? ' active' : ''}" data-action="unit-tab" data-course-id="${escapeCourseHtml(course.id)}" data-unit-id="${escapeCourseHtml(unit.id)}" data-tab="complementary">Supplementary · ${getUnitWords(assignments, unitId, 'complementary').length}</button>
+          <div class="course-tabs">
+            <button type="button" class="course-tab${courseTab === 'focus' ? ' active' : ''}" data-action="unit-tab" data-course-id="${escapeCourseHtml(course.id)}" data-unit-id="${escapeCourseHtml(unit.id)}" data-tab="focus" aria-pressed="${courseTab === 'focus'}">Focus vocabulary · ${focusWords.length}</button>
+            <button type="button" class="course-tab${courseTab === 'complementary' ? ' active' : ''}" data-action="unit-tab" data-course-id="${escapeCourseHtml(course.id)}" data-unit-id="${escapeCourseHtml(unit.id)}" data-tab="complementary" aria-pressed="${courseTab === 'complementary'}">Supplementary · ${getUnitWords(assignments, unitId, 'complementary').length}</button>
           </div>
+          ${courseTab === 'focus' ? `<div class="course-focus-selection" role="group" aria-label="Choose focus vocabulary for this unit">
+            <button type="button" class="course-action" data-action="select-all-focus">Select All</button>
+            <button type="button" class="course-action" data-action="deselect-all-focus">Deselect All</button>
+            <span data-focus-selection-count aria-live="polite">${selectedFocusWords.size} of ${focusWords.length} focus words selected.</span>
+          </div>` : ''}
           <p class="course-empty">Words in course file order</p>
           ${rows.length ? `<div class="course-word-list">${rows.join('')}</div>` : `<p class="course-empty">${course.supplementaryVocabularyCount === 0 && courseTab === 'complementary' ? 'This course has no supplementary vocabulary.' : `No ${title.toLowerCase()} are assigned to this unit.`}</p>`}
           <button type="button" class="course-action primary" data-action="select-unit" data-course-id="${escapeCourseHtml(course.id)}" data-unit-id="${escapeCourseHtml(unit.id)}">Select unit and practice</button>`;
@@ -9697,8 +9794,7 @@
           setSelectedCourseUnit(courseId, activeSavedSession.unitId);
           saveCourseState();
           updateCourseContext();
-          await restoreCourseSession(activeSavedSession.session);
-          window._trainer?.closeSheet?.();
+          await startCourseUnit(courseId, activeSavedSession.unitId);
           return;
         }
         pushCourseNavigationState('details', courseId);
@@ -9749,11 +9845,16 @@
         return shuffled;
       }
 
-      async function buildCourseCombinedSession(course, unit, practiceType) {
-        const assignments = await loadCourseAssignments(course);
-        const focusWords = getUnitWords(assignments, unit.id, 'focus');
+      async function buildCourseCombinedSession(course, unit, practiceType, selectedFocusWords = null, loadedAssignments = null) {
+        const assignments = loadedAssignments || await loadCourseAssignments(course);
+        const availableFocusWords = getUnitWords(assignments, unit.id, 'focus');
+        const selectedSet = selectedFocusWords === null ? null : new Set(selectedFocusWords);
+        const focusWords = selectedFocusWords === null
+          ? getConfirmedFocusWords(course.id, unit.id, availableFocusWords)
+          : availableFocusWords.filter(word => selectedSet.has(word));
         const complementaryWords = getUnitWords(assignments, unit.id, 'complementary');
-        if (!focusWords.length) throw new Error(`${unit.id} has no focus vocabulary assigned.`);
+        if (!availableFocusWords.length) throw new Error(`${unit.id} has no focus vocabulary assigned.`);
+        if (!focusWords.length) throw new Error(`Select at least one focus vocabulary word for ${unit.title} before starting practice.`);
         const combinedRows = [];
         const metadata = [];
         const orderedWords = shuffleCourseWords(focusWords);
@@ -9903,7 +10004,11 @@
         if (courseRevision && session.courseRevision !== courseRevision) {
           const practiceType = getCoursePracticeType(course, session.practiceTypeId);
           if (!practiceType) throw new Error('The saved session practice type is no longer available in the updated course.');
-          session = await buildCourseCombinedSession(course, unit, practiceType);
+          const currentAssignments = await loadCourseAssignments(course);
+          const sessionFocusWords = Array.isArray(session.focusWords)
+            ? session.focusWords
+            : getUnitWords(currentAssignments, unit.id, 'focus');
+          session = await buildCourseCombinedSession(course, unit, practiceType, sessionFocusWords, currentAssignments);
           courseState.practiceTypes[course.id] = practiceType.id;
           courseFreshnessError = false;
           courseFreshnessMessage = 'Course content changed. The incomplete session was rebuilt from the beginning; saved word progress was kept.';
@@ -9912,7 +10017,9 @@
           throw new Error('The saved course session does not contain its combined CSV and source metadata.');
         }
         const assignments = await loadCourseAssignments(course);
-        session.focusWords = session.focusWords || getUnitWords(assignments, unit.id, 'focus');
+        session.focusWords = Array.isArray(session.focusWords)
+          ? session.focusWords.filter(word => getUnitWords(assignments, unit.id, 'focus').includes(word))
+          : getUnitWords(assignments, unit.id, 'focus');
         session.complementaryWords = session.complementaryWords || getUnitWords(assignments, unit.id, 'complementary');
         session.phraseVisitId = Number.isInteger(session.phraseVisitId) && session.phraseVisitId > 0
           ? session.phraseVisitId
@@ -9953,19 +10060,39 @@
         return true;
       }
 
-      async function startCourseUnit(courseId, unitId, forceNew = false, practiceTypeOverride = null) {
+      async function startCourseUnit(courseId, unitId, forceNew = false, practiceTypeOverride = null, focusSelectionOverride = null, closeAfterStart = true) {
         const course = findCourse(courseId);
         const unit = getCourseUnit(course, unitId);
         if (!course || !unit) throw new Error(`Course unit ${unitId} is not available.`);
         setSelectedCourseUnit(course.id, unit.id);
+        const assignments = await loadCourseAssignments(course);
+        const availableFocusWords = getUnitWords(assignments, unit.id, 'focus');
+        const selectionSet = Array.isArray(focusSelectionOverride) ? new Set(focusSelectionOverride) : null;
+        const selectedFocusWords = Array.isArray(focusSelectionOverride)
+          ? availableFocusWords.filter(word => selectionSet.has(word))
+          : getConfirmedFocusWords(course.id, unit.id, availableFocusWords);
         const saved = getSavedCourseSession(course.id, unit.id);
-        if (!forceNew && saved && !saved.completed) {
+        const savedFocusWords = Array.isArray(saved?.focusWords)
+          ? saved.focusWords.filter(word => availableFocusWords.includes(word))
+          : availableFocusWords;
+        const selectionMatchesSavedSession = savedFocusWords.length === selectedFocusWords.length &&
+          savedFocusWords.every(word => selectedFocusWords.includes(word));
+        if (saved && !saved.completed && !selectionMatchesSavedSession &&
+            activeCourseSession?.courseId === course.id && activeCourseSession.unitId === unit.id) {
+          stopSelectedMode();
+          deactivateCourseSession();
+        }
+        if (!availableFocusWords.length) throw new Error(`${unit.id} has no focus vocabulary assigned.`);
+        if (!selectedFocusWords.length) {
+          throw new Error(`Select at least one focus vocabulary word for ${unit.title} before starting practice.`);
+        }
+        if (!forceNew && saved && !saved.completed && selectionMatchesSavedSession) {
           courseState.practiceTypes[course.id] = saved.practiceTypeId;
           await restoreCourseSession(saved);
         } else {
           const type = practiceTypeOverride || getCoursePracticeType(course, courseState.practiceTypes[course.id]);
           if (!type) throw new Error(`Course ${course.id} has no active practice type.`);
-          const session = await buildCourseCombinedSession(course, unit, type);
+          const session = await buildCourseCombinedSession(course, unit, type, selectedFocusWords, assignments);
           stopSelectedMode();
           courseState.practiceTypes[course.id] = type.id;
           activeCourseSession = session;
@@ -9994,7 +10121,7 @@
           saveConfig();
         }
         updateCourseContext();
-        window._trainer?.closeSheet?.();
+        if (closeAfterStart) window._trainer?.closeSheet?.();
       }
 
       async function applyCoursePracticeType(courseId, unitId) {
@@ -10084,7 +10211,7 @@
         }
         try {
           await discoverCourses();
-          await restoreCourseSession(session);
+          await startCourseUnit(courseId, unitId, false, null, null, false);
         } catch (error) {
           console.error('Unable to resume the saved course session:', error);
           setCourseStatus(`Could not resume the saved course session: ${error.message}`, true);
@@ -10693,6 +10820,11 @@
           courseTab = 'focus';
           return renderUnitDetails(courseId, unitId);
         };
+        els.coursesContent.addEventListener('change', event => {
+          const checkbox = event.target.closest('[data-focus-word-checkbox]');
+          if (!checkbox) return;
+          updateFocusSelectionControls();
+        });
         els.coursesBack.onclick = () => {
           if (courseScreen === 'catalog') {
             backCourseRoute(() => {
@@ -10766,11 +10898,24 @@
             if (action === 'course-details') await openCourseDetails(courseId);
             else if (action === 'select-course') await openCourseDetails(courseId, true);
             else if (action === 'deselect-course') deselectCourse(courseId);
-            else if (action === 'select-unit') await startCourseUnit(courseId, unitId);
+            else if (action === 'select-unit') {
+              const isUnitDetailsAction = courseScreen === 'unit' &&
+                els.coursesContent.dataset.courseId === courseId &&
+                els.coursesContent.dataset.unitId === unitId;
+              const selectedFocusWords = isUnitDetailsAction
+                ? await confirmUnitFocusSelection(courseId, unitId)
+                : null;
+              await startCourseUnit(courseId, unitId, false, null, selectedFocusWords);
+            }
             else if (action === 'unit-details') await openUnitDetails(courseId, unitId);
             else if (action === 'unit-tab') {
               courseTab = actionButton.dataset.tab;
               await renderUnitDetails(courseId || courseState.selectedCourseId, unitId || courseState.selectedUnitId);
+            } else if (action === 'select-all-focus' || action === 'deselect-all-focus') {
+              const shouldSelect = action === 'select-all-focus';
+              els.coursesContent.querySelectorAll('[data-focus-word-checkbox]')
+                .forEach(checkbox => { checkbox.checked = shouldSelect; });
+              updateFocusSelectionControls();
             } else if (action === 'choose-practice-type') {
               pendingCoursePracticeTypeId = actionButton.dataset.typeId;
               renderPracticeTypeSelection(courseState.selectedCourseId, courseState.selectedUnitId);
