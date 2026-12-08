@@ -12,11 +12,11 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 
 ## 2. Área de práctica
 
-2.1. **Frases** (`main.main-view`, `#row-phrases`, `#phrasesView`): dos líneas reutilizables (`.phrase-line[data-pos="1"]` y `[data-pos="2"]`), cada una con etiqueta de idioma (`#lang-tag-1`, `#lang-tag-2`), texto (`#text-1`, `#text-2`) y botón de reproducción individual (`#replay-1`, `#replay-2`).
+2.1. **Frases** (`main.main-view`, `#row-phrases`, `#phrasesView`): dos líneas reutilizables (`.phrase-line[data-pos="1"]` y `[data-pos="2"]`), cada una con etiqueta de idioma (`#lang-tag-1`, `#lang-tag-2`), texto (`#text-1`, `#text-2`) y botón de reproducción individual (`#replay-1`, `#replay-2`). Durante una sesión activa de Escritura/dictado, ambas líneas se muestran compactas encima de la tarjeta de respuesta, incluso si su visibilidad general está desactivada; al detener la sesión o cambiar de modo se restaura la visibilidad configurada.
 
 2.2. **Paneles de práctica condicionales**:
 - Speaking: `#speakingPracticePanel` (`.speaking-practice-panel`), con tarjeta generada al activar el modo; muestra la cantidad de frases practicadas hoy, progreso, transcripción, estado, contador de silencio y aviso de celebración.
-- Escritura/dictado: `#writingPracticePanel` (`.writing-practice-panel`), con tarjeta generada al activar el modo; muestra progreso, puntuación, estado, avance y campo de respuesta (`#wr-input-host`).
+- Escritura/dictado: `#writingPracticePanel` (`.writing-practice-panel`), con tarjeta generada al activar el modo; muestra progreso, puntuación, estado, avance y campo de respuesta (`#wr-input-host`). Mientras la práctica está activa, las dos frases actuales ocupan el espacio superior y la vista se ajusta al área visible al abrirse el teclado del teléfono (usa VisualViewport cuando está disponible y el alto de ventana como alternativa); el campo y los controles de transporte permanecen accesibles.
 - Ambos contenedores están vacíos hasta que se representa el modo correspondiente y utilizan la clase `visible` cuando se muestran.
 
 2.3. **Controles de frase** (`.transport-bar`): orden aleatorio (`#randomToggle`), primera frase (`#btnFirst`), detener (`#btnStopAuto`), iniciar (`#btnStartAuto`), anterior (`#btnPrevPhrase`) y siguiente (`#btnNextPhrase`). Los botones de inicio y detención cambian de propósito según el modo.

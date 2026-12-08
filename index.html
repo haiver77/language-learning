@@ -3243,6 +3243,70 @@
     body.practice-focus-mode .transport-bar {
       bottom: calc(18px + env(safe-area-inset-bottom));
     }
+    body.writing-practice-active #row-phrases .phrase-line {
+      display: grid !important;
+    }
+    body.practice-focus-mode.writing-practice-active .app-shell {
+      height: var(--writing-visible-height, 100vh);
+      height: var(--writing-visible-height, 100dvh);
+      min-height: 0;
+    }
+    body.practice-focus-mode.writing-practice-active .phone-frame {
+      height: 100%;
+      min-height: 0;
+    }
+    body.practice-focus-mode.writing-practice-active .main-view {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      padding: 8px 14px calc(66px + env(safe-area-inset-bottom));
+    }
+    body.practice-focus-mode.writing-practice-active #row-phrases {
+      flex: 0 0 auto;
+    }
+    body.practice-focus-mode.writing-practice-active .phrases {
+      gap: 8px;
+    }
+    body.practice-focus-mode.writing-practice-active #row-phrases .phrase-line {
+      min-height: 68px;
+      padding: 8px 12px;
+      border-radius: 16px;
+    }
+    body.practice-focus-mode.writing-practice-active #row-phrases .phrase-text {
+      font-size: clamp(16px, 4.5vw, 21px);
+      line-height: 1.15;
+    }
+    body.practice-focus-mode.writing-practice-active .writing-practice-panel.visible {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    body.practice-focus-mode.writing-practice-active .writing-practice-card {
+      margin-bottom: 0;
+      padding: 10px 12px;
+      border-radius: 18px;
+    }
+    body.practice-focus-mode.writing-practice-active .writing-practice-card .panel-title {
+      min-height: 0;
+      padding: 0 0 6px;
+    }
+    body.practice-focus-mode.writing-practice-active.writing-keyboard-open .main-view {
+      padding-top: 4px;
+      padding-bottom: 58px;
+    }
+    body.practice-focus-mode.writing-practice-active.writing-keyboard-open #row-phrases .phrase-line {
+      min-height: 56px;
+      padding: 6px 10px;
+    }
+    body.practice-focus-mode.writing-practice-active.writing-keyboard-open .phrases {
+      gap: 5px;
+    }
+    body.practice-focus-mode.writing-practice-active.writing-keyboard-open .writing-practice-card {
+      padding: 7px 10px;
+    }
+    body.practice-focus-mode.writing-practice-active.writing-keyboard-open .transport-bar {
+      bottom: calc(8px + var(--writing-keyboard-inset, 0px) + env(safe-area-inset-bottom));
+    }
     @media (display-mode: standalone) {
       html, body {
         height: 100%;
@@ -6133,7 +6197,7 @@
               <span id="wr-remaining-host" class="status">0 / 0</span>
             </div>
             <div style="margin-top:10px;">
-              <input id="wr-input-host" type="text" placeholder="Type here…" style="width:100%; min-height:48px;" />
+              <input id="wr-input-host" type="text" name="dictate-practice-response" autocomplete="off" inputmode="text" autocapitalize="off" placeholder="Type here…" style="width:100%; min-height:48px;" />
             </div>
           `;
           if (writingHost) {
@@ -6143,6 +6207,8 @@
           }
 
           writingPractice.inputEl = hostPanel.querySelector('#wr-input-host');
+          writingPractice.inputEl.addEventListener('focus', updateWritingPracticeViewport);
+          writingPractice.inputEl.addEventListener('blur', updateWritingPracticeViewport);
           writingPractice.statusEl = hostPanel.querySelector('#wr-status-host');
           writingPractice.scoreEl = hostPanel.querySelector('#wr-score-host');
           writingPractice.remainingEl = hostPanel.querySelector('#wr-remaining-host');
@@ -7760,6 +7826,7 @@
       async function startWritingPractice() {
         if (writingPractice.active) return;
         writingPractice.active = true;
+        syncPracticeFocusMode();
         if (writingPractice.statusEl) writingPractice.statusEl.textContent = 'Starting…';
         writingPractice.lang = getPracticeLanguage();
 
@@ -10499,6 +10566,29 @@
         }
       }
 
+      function updateWritingPracticeViewport() {
+        const active = els.modeSelect?.value === 'Writing Practice Mode' && writingPractice.active;
+        const inputFocused = active && document.activeElement === writingPractice.inputEl;
+        const visualViewport = window.visualViewport;
+        document.body.classList.toggle('writing-practice-active', active);
+        document.body.classList.toggle('writing-keyboard-open', !!inputFocused);
+
+        if (!active) {
+          document.documentElement.style.removeProperty('--writing-visible-height');
+          document.documentElement.style.removeProperty('--writing-keyboard-inset');
+          return;
+        }
+
+        const visibleHeight = visualViewport && Number.isFinite(visualViewport.height)
+          ? visualViewport.height
+          : window.innerHeight;
+        document.documentElement.style.setProperty('--writing-visible-height', `${Math.round(visibleHeight)}px`);
+        const keyboardInset = inputFocused && visualViewport
+          ? Math.max(0, window.innerHeight - visualViewport.offsetTop - visualViewport.height)
+          : 0;
+        document.documentElement.style.setProperty('--writing-keyboard-inset', `${Math.round(keyboardInset)}px`);
+      }
+
       function syncPracticeFocusMode() {
         const mode = els.modeSelect?.value || 'Manual Mode';
         const active = mode === 'Manual Mode'
@@ -10511,6 +10601,7 @@
                 ? writingPractice.active
                 : isIntensiveMode(mode) && intensivePractice.active;
         document.body.classList.toggle('practice-focus-mode', active);
+        updateWritingPracticeViewport();
         if (active) window._trainer?.closeSheet?.();
       }
 
@@ -11445,6 +11536,11 @@
         renderedMode = els.modeSelect.value;
         initCollapsiblePanels();
         bindEvents();
+        window.addEventListener('resize', updateWritingPracticeViewport);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', updateWritingPracticeViewport);
+          window.visualViewport.addEventListener('scroll', updateWritingPracticeViewport);
+        }
         // ensure language labels are in-sync before populating voices
         updateLangLabels();
         applyShowVisibility();
