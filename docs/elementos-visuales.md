@@ -12,7 +12,7 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 
 ## 2. Área de práctica
 
-2.1. **Frases** (`main.main-view`, `#row-phrases`, `#phrasesView`): dos líneas reutilizables (`.phrase-line[data-pos="1"]` y `[data-pos="2"]`), cada una con etiqueta de idioma (`#lang-tag-1`, `#lang-tag-2`), texto (`#text-1`, `#text-2`) y botón de reproducción individual (`#replay-1`, `#replay-2`). Durante una sesión activa de Escritura/dictado, ambas líneas se muestran compactas encima de la tarjeta de respuesta, incluso si su visibilidad general está desactivada; al detener la sesión o cambiar de modo se restaura la visibilidad configurada.
+2.1. **Frases** (`main.main-view`, `#row-phrases`, `#phrasesView`): dos líneas reutilizables (`.phrase-line[data-pos="1"]` y `[data-pos="2"]`), cada una con etiqueta de idioma (`#lang-tag-1`, `#lang-tag-2`), texto (`#text-1`, `#text-2`) y botón de reproducción individual (`#replay-1`, `#replay-2`). En Manual Mode, un clic/toque en el espacio vacío de `main.main-view` alterna temporalmente la visibilidad de la línea 2 (Target Language); no cambia las preferencias `#show-1`/`#show-2`. Al mostrar otra frase, se restablece la visibilidad elegida en esas preferencias. Un arrastre horizontal de derecha a izquierda iniciado en ese espacio avanza como `#btnNextPhrase` y no alterna la tarjeta. Durante una sesión activa de Escritura/dictado, ambas líneas se muestran compactas encima de la tarjeta de respuesta, incluso si su visibilidad general está desactivada; al detener la sesión o cambiar de modo se restaura la visibilidad configurada.
 
 2.2. **Paneles de práctica condicionales**:
 - Speaking: `#speakingPracticePanel` (`.speaking-practice-panel`), con tarjeta generada al activar el modo; muestra la cantidad de frases practicadas hoy, progreso, transcripción, estado, contador de silencio y aviso de celebración.
@@ -32,7 +32,7 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 4.1. **Vista Practice** (`[data-panel="practice"]`): selector de modo oculto visualmente (`#modeSelect`) y lista de botones (`.mode-option[data-mode]`) para Manual Mode, Speaking Practice Mode, Intensive Challenge, Intensive Memorization y Writing Practice Mode. El modo seleccionado se indica con `active`. El selector también contiene la opción Auto Mode.
 
 4.2. **Contenido del modo** (`#modeContent`): se reemplaza según el modo:
-- Manual: no añade controles propios al contenedor; siguen disponibles los controles de frase de 2.3.
+- Manual: no añade controles propios al contenedor; siguen disponibles los controles de frase de 2.3 y los gestos del espacio vacío descritos en 2.1.
 - Auto: intervalo (`#autoInterval`), aleatorio (`#auto-random`), inicio (`#autoStart`), detención (`#autoStop`) y estado (`#autoStatus`).
 - Speaking: panel de transcripción y puntuación (`#sp-live`, `#sp-progress`, `#sp-score`, `#sp-silence-counter`), opción aleatoria (`#sp-random`), similitud mínima (`#sp-min`), esperas (`#sp-wait`, `#sp-after-min`), inicio y detención (`#sp-start`, `#sp-stop`) y estado (`#sp-status`). La tarjeta de práctica complementaria descrita en 2.2 muestra el contador diario (`#sp-practiced-today`) y los indicadores de práctica.
 - Intensive Challenge: la tarjeta condicional de `#speakingPracticePanel` muestra la cantidad de frases practicadas hoy (`#ic-practiced-today`), transcripción, progreso, estado, contador y celebración (`#ic-live`, `#ic-progress`, `#ic-score`, `#ic-status`, `#ic-silence-counter`, `#ic-celebration`).

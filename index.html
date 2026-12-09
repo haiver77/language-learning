@@ -3985,6 +3985,7 @@
           2: document.getElementById('show-2'),
         },
         brand: document.querySelector('.brand'),
+        mainView: document.querySelector('.main-view'),
         modeSelect: document.getElementById('modeSelect'),
         btnRandom: document.getElementById('btnRandom'),
         btnFirst: document.getElementById('btnFirst'),
@@ -5071,6 +5072,49 @@
           const el = document.querySelector(`.phrase-line[data-pos="${pos}"]`);
           if (el) el.style.display = show ? 'grid' : 'none';
         }
+      }
+
+      function bindManualPhraseGestures() {
+        const mainView = els.mainView;
+        if (!mainView) return;
+
+        let gestureStart = null;
+        const isEmptyArea = target => target instanceof Element &&
+          !target.closest('.phrase-line, #speakingPracticePanel, #writingPracticePanel, .transport-bar, button, input, select, textarea, label, a, [role="button"], [role="tab"], [contenteditable="true"]');
+
+        mainView.style.touchAction = els.modeSelect?.value === 'Manual Mode' ? 'pan-y' : '';
+        mainView.addEventListener('pointerdown', event => {
+          if (els.modeSelect?.value !== 'Manual Mode' || !isEmptyArea(event.target)) {
+            gestureStart = null;
+            return;
+          }
+          gestureStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+          mainView.setPointerCapture?.(event.pointerId);
+        });
+        mainView.addEventListener('pointerup', event => {
+          if (!gestureStart) return;
+          const start = gestureStart;
+          gestureStart = null;
+          if (els.modeSelect?.value !== 'Manual Mode' || event.pointerId !== start.pointerId) return;
+
+          const deltaX = event.clientX - start.x;
+          const deltaY = event.clientY - start.y;
+          if (Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+            if (deltaX < 0) {
+              event.preventDefault();
+              document.getElementById('btnNextPhrase')?.click();
+            }
+            return;
+          }
+          if (Math.abs(deltaX) >= 10 || Math.abs(deltaY) >= 10) return;
+
+          const targetLine = document.querySelector('.phrase-line[data-pos="2"]');
+          if (!targetLine) return;
+          targetLine.style.display = getComputedStyle(targetLine).display === 'none' ? 'grid' : 'none';
+        });
+        mainView.addEventListener('pointercancel', () => {
+          gestureStart = null;
+        });
       }
 
       function setPhraseTexts(row) {
@@ -6231,6 +6275,9 @@
         stopIntensivePractice();
 
         els.modeSelect.value = modeValue;
+        if (els.mainView) {
+          els.mainView.style.touchAction = modeValue === 'Manual Mode' ? 'pan-y' : '';
+        }
         if (isIntensiveMode(modeValue)) {
           intensiveRandomEnabled = false;
         } else if (els.randomToggle) {
@@ -10668,6 +10715,7 @@
         const sheet = document.getElementById('bottomSheet');
         const sheetBackdrop = document.getElementById('sheetBackdrop');
         const navItems = document.querySelectorAll('.nav-item');
+        bindManualPhraseGestures();
         const fullPageSheets = new Set(['practice', 'statistics', 'settings', 'load', 'csv']);
         const settingsPanel = document.getElementById('settingsPanel');
         const settingsMenu = settingsPanel?.querySelector('[data-settings-view="menu"]');
