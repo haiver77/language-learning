@@ -5074,6 +5074,12 @@
         }
       }
 
+      function supportsPhraseGestures(mode) {
+        return mode === 'Manual Mode' ||
+          mode === 'Speaking Practice Mode' ||
+          mode === 'Writing Practice Mode';
+      }
+
       function bindManualPhraseGestures() {
         const mainView = els.mainView;
         if (!mainView) return;
@@ -5082,9 +5088,9 @@
         const isEmptyArea = target => target instanceof Element &&
           !target.closest('.phrase-line, #speakingPracticePanel, #writingPracticePanel, .transport-bar, button, input, select, textarea, label, a, [role="button"], [role="tab"], [contenteditable="true"]');
 
-        mainView.style.touchAction = els.modeSelect?.value === 'Manual Mode' ? 'pan-y' : '';
+        mainView.style.touchAction = supportsPhraseGestures(els.modeSelect?.value) ? 'pan-y' : '';
         mainView.addEventListener('pointerdown', event => {
-          if (els.modeSelect?.value !== 'Manual Mode' || !isEmptyArea(event.target)) {
+          if (!supportsPhraseGestures(els.modeSelect?.value) || !isEmptyArea(event.target)) {
             gestureStart = null;
             return;
           }
@@ -5095,7 +5101,7 @@
           if (!gestureStart) return;
           const start = gestureStart;
           gestureStart = null;
-          if (els.modeSelect?.value !== 'Manual Mode' || event.pointerId !== start.pointerId) return;
+          if (!supportsPhraseGestures(els.modeSelect?.value) || event.pointerId !== start.pointerId) return;
 
           const deltaX = event.clientX - start.x;
           const deltaY = event.clientY - start.y;
@@ -6278,7 +6284,7 @@
 
         els.modeSelect.value = modeValue;
         if (els.mainView) {
-          els.mainView.style.touchAction = modeValue === 'Manual Mode' ? 'pan-y' : '';
+          els.mainView.style.touchAction = supportsPhraseGestures(modeValue) ? 'pan-y' : '';
         }
         if (isIntensiveMode(modeValue)) {
           intensiveRandomEnabled = false;

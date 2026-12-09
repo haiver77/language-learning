@@ -6,6 +6,12 @@
 
 Al pulsar **Start**, comienza con la frase que ya está seleccionada, la lee y activa el campo de respuesta. Después de una respuesta exacta, avanza automáticamente a otra frase y la lee. **Stop** termina la práctica activa.
 
+## Gestos
+
+- En Writing Practice Mode (Dictate Practice), tocar un área vacía de la vista principal alterna la visibilidad de la segunda línea de frase. Esto no modifica la preferencia guardada de **Show Language**.
+- Un deslizamiento horizontal en un área vacía navega con los controles de frase existentes: hacia la izquierda avanza a la frase siguiente y hacia la derecha vuelve a la anterior. Debe recorrer al menos 48 px horizontalmente, y la distancia horizontal debe superar 1,25 veces la distancia vertical.
+- Se reconoce un toque si el movimiento es menor de 10 px en ambos ejes. Se ignoran gestos sobre las líneas de frase, los paneles de Speaking y Dictate Practice, la barra de transporte, botones, controles de formulario, etiquetas, enlaces, elementos con rol de botón o pestaña y contenido editable. En particular, tocar o escribir en el campo de respuesta o en el panel de Dictate no activa un gesto.
+
 ## Idioma y lectura en voz alta
 
 - El idioma que se debe escribir es **Target Language**, el segundo idioma elegido en **Settings > Languages**. En una sesión de curso se aplican los idiomas del curso, con el idioma objetivo en esa posición.

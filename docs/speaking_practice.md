@@ -11,6 +11,12 @@
 - The target language is always **Target Language** from **Settings > Languages** and is mapped to the first configured locale for that language. Speaking and Writing Practice have no separate language selector.
 - Both **Read Aloud Languages** checkboxes remain enabled with or without a course selection. They independently control which phrase languages Speaking Practice reads, including in course sessions; changing them keeps the existing per-language saved preferences. See [Course functionality](./cursos.md).
 
+## Gestures
+
+- In Speaking Practice Mode, tapping an empty area of the main view toggles the visibility of the second phrase line. This does not change the saved **Show Language** preference.
+- A horizontal swipe in an empty area navigates with the existing phrase controls: left advances to the next phrase and right returns to the previous phrase. A swipe must travel at least 48 px horizontally and its horizontal distance must be greater than 1.25 times its vertical distance.
+- A tap is recognized when movement is less than 10 px on both axes. Gestures are ignored on phrase lines, the Speaking or Dictate practice panels, the transport bar, buttons, form controls, labels, links, button/tab-role elements, and editable content. In particular, touching the Speaking Practice panel does not trigger a gesture.
+
 ## Phrase selection
 
 - After a successful phrase, the next phrase is selected randomly when Random is enabled.
