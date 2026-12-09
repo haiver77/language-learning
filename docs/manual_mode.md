@@ -1,0 +1,40 @@
+# Manual Mode: descripción funcional
+
+## Propósito
+
+**Manual Mode** permite consultar una frase y escucharla cuando se elige: el usuario puede avanzar por las frases manualmente, leer la fila con **Start** para reproducir una secuencia continua, o volver a oír una de las dos traducciones con su botón de reproducción. No evalúa pronunciación ni genera resultados de reconocimiento.
+
+## Presentación y lectura
+
+- Los textos de cada fila usan los idiomas seleccionados en **Settings > Languages**. Los rótulos de idioma de las frases, los ajustes de visibilidad y los botones de reproducción se actualizan con ese par.
+- **Visualization Options > Show Language** controla por separado si se muestra cada idioma. Esta preferencia visual no determina qué idioma se lee: la visibilidad y **Read Aloud Languages** son ajustes independientes.
+- El tamaño del texto y el tema visual se ajustan en las opciones de visualización. Esos ajustes afectan a la presentación de las frases, no a su orden ni a su lectura.
+- En **Voices > Read Aloud Languages**, se marca qué idiomas se leen al reproducir una frase. Si ambos están marcados, se leen primero el idioma de la primera columna y después el de la segunda; si ninguno está marcado, la lectura de la fila no produce audio.
+- La voz elegida para cada idioma, junto con **Rate** y **Pitch**, se usa tanto para leer una fila como para los controles de repetición. Las preferencias de lectura y presentación se guardan en la configuración del navegador.
+- Al tocar una palabra de una frase se lee esa palabra en el idioma de su fila. Esta lectura individual no equivale a reproducir la frase completa.
+
+## Controles
+
+- **Start** reproduce la fila seleccionada conforme a las preferencias de lectura y continúa automáticamente por las demás filas. Al terminar cada lectura, pasa a la siguiente sin una pausa configurable; al terminar la última, vuelve a la primera. Si no hay idiomas marcados para lectura, no hay audio y el avance es inmediato. Si ya hay reproducción continua activa, otro Start no inicia un segundo ciclo.
+- **Stop** detiene la reproducción continua para que no avance a otra fila al terminar la lectura actual. No interrumpe por sí mismo el audio que ya se está leyendo.
+- El botón de reproducción junto a cada idioma vuelve a leer ese idioma de la fila seleccionada, aunque esté oculto o no esté marcado en **Read Aloud Languages**. La repetición usa la voz, velocidad y tono configurados y no cancela una lectura en curso.
+- **First**, **Previous** y **Next** muestran la fila correspondiente y leen sus idiomas seleccionados en **Read Aloud Languages**. El recorrido manual es secuencial y vuelve al extremo opuesto al pasar del inicio o del final.
+- El control **Random** cambia el orden de las filas que siguen en la reproducción continua: activado, selecciona una fila al azar después de cada lectura; desactivado, continúa en el orden de la lista. La selección aleatoria puede repetir la misma fila. El ajuste se comparte con otros modos que usan Random y se conserva en la configuración.
+
+## Gestos en el área principal
+
+- Un toque en un área vacía de la vista principal alterna la visibilidad de la segunda frase. No cambia la preferencia **Show Language** guardada; al mostrar otra fila, se vuelve a aplicar esa preferencia.
+- Un deslizamiento horizontal hacia la izquierda, iniciado en un área vacía, avanza a la frase siguiente y ejecuta la misma acción que **Next**. El gesto requiere un recorrido horizontal de al menos 48 píxeles y claramente mayor que el vertical.
+- Un deslizamiento hacia la derecha no navega. Los gestos sobre las frases, botones, controles y paneles no activan estas acciones.
+
+## Sesiones de curso
+
+- Durante una sesión de curso, Random queda desactivado y no se puede activar; la reproducción continua sigue el orden secuencial de la sesión.
+- Si está marcada la lectura del idioma nativo del curso, la reproducción de la fila lee únicamente ese idioma. Si no está marcada, se aplican las preferencias generales de **Read Aloud Languages**.
+- Al avanzar con **Next** o al pasar automáticamente a la fila siguiente después de reproducirla, la aplicación registra la frase completada: suma la actividad diaria y, si la frase tiene vocabulario asociado, una práctica para esa palabra del curso. Repetir audio, ir a **First** o **Previous** no completa por sí solo la frase actual.
+
+## Límites de la sesión
+
+- La reproducción continua se inicia desde la fila seleccionada. Stop impide los avances posteriores, pero la lectura que ya comenzó puede finalizar.
+- Si no hay filas de frases válidas, Start y los controles de navegación no tienen una fila que reproducir o mostrar.
+- Manual Mode no ofrece reconocimiento de voz, evaluación de pronunciación ni un estado de error propio para problemas de síntesis de voz.
