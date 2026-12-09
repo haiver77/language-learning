@@ -4124,6 +4124,12 @@
         { type: 'transition', label: 'Moving to the next word or phrase' },
         { type: 'listening', label: 'Mic starts listening' },
       ];
+      const SPEAKING_SOUND_DEFAULTS = {
+        success: { kind: 'independent', id: 'piano-party-comet' },
+        incorrect: { kind: 'independent', id: 'glass-pour' },
+        transition: { kind: 'independent', id: 'piano-lantern-dance' },
+        listening: { kind: 'prototype', category: 'success', variant: 1 },
+      };
       const independentSoundTone = (frequency, offset, duration, endFrequency = frequency, wave, volume) => ({
         frequency, endFrequency, offset, duration, wave, volume,
       });
@@ -4438,10 +4444,7 @@
         INDEPENDENT_SOUND_CATALOG.flatMap(category => category.sounds.map(sound => [sound.id, sound])),
       );
       let speakingSoundSelections = {
-        success: { kind: 'prototype', category: 'success', variant: 1 },
-        incorrect: { kind: 'prototype', category: 'incorrect', variant: 1 },
-        transition: { kind: 'prototype', category: 'transition', variant: 1 },
-        listening: 0,
+        ...SPEAKING_SOUND_DEFAULTS,
       };
       let speakingAudioContext = null;
       let sharedRandomEnabled = !!els.randomToggle?.checked;
@@ -6337,9 +6340,8 @@
       }
 
       function normalizeSpeakingSoundSelection(value, eventType) {
-        const defaultSelection = eventType === 'listening'
-          ? 0
-          : { kind: 'prototype', category: eventType, variant: 1 };
+        const defaultSelection = SPEAKING_SOUND_DEFAULTS[eventType] ||
+          { kind: 'prototype', category: eventType, variant: 1 };
         if (typeof value === 'number' || (typeof value === 'string' && /^\d+$/.test(value))) {
           const variant = Number(value);
           if (variant === 0) return 0;
