@@ -24,8 +24,8 @@
 ## Gestos en el área principal
 
 - Un toque en un área vacía de la vista principal alterna la visibilidad de la segunda frase. No cambia la preferencia **Show Language** guardada; al mostrar otra fila, se vuelve a aplicar esa preferencia.
-- Un deslizamiento horizontal hacia la izquierda, iniciado en un área vacía, avanza a la frase siguiente y ejecuta la misma acción que **Next**. El gesto requiere un recorrido horizontal de al menos 48 píxeles y claramente mayor que el vertical.
-- Un deslizamiento hacia la derecha no navega. Los gestos sobre las frases, botones, controles y paneles no activan estas acciones.
+- Un deslizamiento horizontal hacia la izquierda, iniciado en un área vacía, avanza a la frase siguiente y ejecuta la misma acción que **Next**. Hacia la derecha, vuelve a la frase anterior y ejecuta la misma acción que **Previous**. En ambos sentidos, el recorrido horizontal debe ser de al menos 48 píxeles y superar el recorrido vertical por un factor mayor que 1,25.
+- Los gestos sobre las frases, botones, controles y paneles no activan estas acciones.
 
 ## Sesiones de curso
 

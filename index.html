@@ -5100,9 +5100,11 @@
           const deltaX = event.clientX - start.x;
           const deltaY = event.clientY - start.y;
           if (Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+            event.preventDefault();
             if (deltaX < 0) {
-              event.preventDefault();
               document.getElementById('btnNextPhrase')?.click();
+            } else {
+              document.getElementById('btnPrevPhrase')?.click();
             }
             return;
           }
