@@ -1,0 +1,46 @@
+# Glosario
+
+Definiciones breves de los términos que aparecen en la aplicación. Los rótulos de interfaz se conservan en inglés cuando así se muestran.
+
+- **Activity**: pestaña de Statistics que resume las frases registradas por día en un calendario y las compara con la meta diaria.
+- **Almacenamiento local**: datos guardados en el navegador para este origen; no se sincronizan entre dispositivos. Las preferencias generales, el progreso de cursos y la actividad usan `localStorage`; los recursos de cursos descargados se guardan en IndexedDB. Véase [Almacenamiento local](./local_storage.md).
+- **Auto Mode**: modo que reproduce frases automáticamente con un intervalo configurable y puede elegirlas al azar.
+- **Categoría de unidad**: dato opcional de una unidad de curso que se muestra en sus tarjetas y detalles. Véase [Funcionalidad de cursos](./cursos.md).
+- **Course Settings**: ajustes de cursos para los umbrales de dominio del vocabulario y los reintentos forzados de Intensive Challenge. Véase [Funcionalidad de cursos](./cursos.md).
+- **CSV**: archivo de texto con las frases cargadas en la aplicación. En cursos, los CSV de lecciones contienen dos columnas —idioma nativo y destino— separadas por punto y coma y sin encabezado. Véase [Funcionalidad de cursos](./cursos.md).
+- **Current**: indicador de la tarjeta del curso y la unidad del par seleccionado actualmente; no indica por sí solo qué sesión quedó guardada.
+- **Curso**: conjunto publicado de unidades, idiomas, vocabulario y formatos de práctica, disponible en el catálogo Courses. Véase [Funcionalidad de cursos](./cursos.md).
+- **Dictate Practice**: rótulo de la interfaz para Writing Practice Mode; permite escribir en Target Language la frase que se escucha. No usa reconocimiento de voz. Véase [Dictate Practice](./dictate_practice.md).
+- **Focus vocabulary**: palabras foco asignadas a una unidad; la selección confirmada determina qué vocabulario entra en la sesión de curso y en sus porcentajes de progreso. Véase [Funcionalidad de cursos](./cursos.md).
+- **Frase**: fila con las dos versiones lingüísticas que se muestra, reproduce o practica. En una sesión de curso puede estar asociada a una palabra de vocabulario.
+- **Full Phrase Repetitions**: ajuste de Intensive Memorization que determina cuántas veces se muestran, leen y repiten ambas frases.
+- **Idioma nativo**: primer idioma del par de práctica. En cursos es el idioma de la primera columna y suele servir de estímulo para recordar la frase objetivo.
+- **IndexedDB**: almacenamiento del navegador usado para guardar recursos descargados de cursos, separado de `localStorage`. Véase [Almacenamiento local](./local_storage.md).
+- **Intensive Challenge**: modo oral por intentos; se escucha la frase nativa, se intenta decir la traducción en Target Language y se revela la respuesta al cerrar el intento. Puede repetir una frase tras un fallo por silencio. Véase [Intensive Challenge](./intensive_challenge.md).
+- **Intensive Memorization**: modo oral que alterna repeticiones de memorización con repeticiones de recuerdo antes de completar una frase. Véase [Intensive Memorization](./intensive_memorization.md).
+- **Load Phrases**: panel para cargar frases desde un archivo, un conjunto predefinido, una generación con IA o un curso.
+- **Manual Mode**: modo para consultar y recorrer frases, reproducirlas manual o continuamente y volver a escuchar cada idioma por separado. No evalúa pronunciación. Véase [Manual Mode](./manual_mode.md).
+- **Mastered**: nivel de dominio más alto del vocabulario de curso; sus umbrales se configuran en Course Settings. Véase [Funcionalidad de cursos](./cursos.md).
+- **Min. Similarity (%)**: umbral de similitud que deben alcanzar los resultados finales de voz para considerarse correctos en Speaking Practice e Intensive Challenge; también se usa en Intensive Memorization.
+- **Native-Only Repetitions**: ajuste de Intensive Memorization que determina cuántos intentos de recuerdo se hacen mostrando solo la frase en idioma nativo.
+- **Nivel de dominio**: estado calculado a partir de las prácticas de una palabra: Sin practicar, Conocida, En aprendizaje, Aprendida o Mastered. Véase [Funcionalidad de cursos](./cursos.md).
+- **Phrases per day**: meta diaria de frases completadas, configurable en Settings y utilizada por las vistas de actividad.
+- **Practice Format**: formato de curso que especifica qué filas de las lecciones forman la sesión; no es lo mismo que el modo de práctica, que define cómo se ejercitan las frases. Véase [Funcionalidad de cursos](./cursos.md).
+- **Practice mode**: forma de practicar las frases, como Manual Mode, Speaking Practice, Intensive Challenge, Intensive Memorization, Dictate Practice o Auto Mode.
+- **Progreso de curso**: recuento global por idioma y palabra de prácticas completadas y pronunciaciones correctas; se comparte entre cursos y unidades en el mismo navegador. Véase [Funcionalidad de cursos](./cursos.md).
+- **Random**: opción que cambia cómo se elige la siguiente frase en los modos que la admiten; una elección aleatoria puede repetir una frase. En sesiones de curso el avance es secuencial.
+- **Read Aloud Languages**: ajustes que determinan qué idiomas se leen en voz alta y en qué orden. Son independientes de la visibilidad de las frases.
+- **Sesión de curso**: conjunto de frases generado con el vocabulario foco seleccionado y el Practice Format de la unidad; una sesión incompleta puede reanudarse. Véase [Funcionalidad de cursos](./cursos.md).
+- **Settings**: panel de configuración con opciones de apariencia, idiomas, lectura, práctica, cursos, memorización y meta diaria.
+- **Show Language**: preferencia visual independiente para mostrar u ocultar cada línea de idioma; no determina qué idiomas se leen.
+- **Silence Wait (sec)**: tiempo sin actividad de voz antes de que el intento se cierre o se reinicie, según el modo.
+- **Speaking Practice**: modo oral que escucha la pronunciación en Target Language, muestra transcripción y puntuación, y avanza según las reglas de similitud y espera configuradas. Véase [Speaking Practice](./speaking_practice.md).
+- **Statistics**: vista con las pestañas **Activity**, **Year Effort** y **Words**, que presenta actividad diaria, esfuerzo anual y recuentos de palabras practicadas. Véanse [elementos visuales](./elementos-visuales.md) y [Almacenamiento local](./local_storage.md).
+- **Supplementary vocabulary**: vocabulario complementario de una unidad; se muestra separado del vocabulario foco y no determina los porcentajes ni el dominio de la unidad o del curso. Véase [Funcionalidad de cursos](./cursos.md).
+- **Target Language**: segundo idioma del par y objetivo para escribir o pronunciar la traducción. En cursos corresponde al idioma destino y a la segunda columna.
+- **Unidad**: sección de un curso con sus propios vocabularios y filas de práctica; las unidades se muestran en orden numérico. Véase [Funcionalidad de cursos](./cursos.md).
+- **Vocabulario complementario**: traducción y términos adicionales asignados a una unidad; se consultan, pero no se seleccionan para la sesión como el vocabulario foco. Véase [Funcionalidad de cursos](./cursos.md).
+- **Vocabulario foco**: términos de la unidad que se pueden seleccionar para practicar y que se usan para calcular el progreso del curso y la unidad. Véase [Funcionalidad de cursos](./cursos.md).
+- **Words**: pestaña de Statistics que permite consultar palabras practicadas por idioma.
+- **Writing Practice Mode**: nombre de modo que aparece como **Dictate Practice** en la interfaz; practica escribiendo la frase escuchada. Véase [Dictate Practice](./dictate_practice.md).
+- **Year Effort**: pestaña de Statistics que presenta la actividad registrada a lo largo del año.

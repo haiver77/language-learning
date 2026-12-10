@@ -55,7 +55,7 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 
 ## 6. Voces y visualización
 
-6.1. **Voces** (`[data-panel="voices"]`, `#row-tts`): selectores de voz (`#voice-1`, `#voice-2`), actualización (`#refreshVoices`), idiomas leídos (`#read-1`, `#read-2`) y opciones plegables de velocidad, tono e intervalo (`#rate`, `#pitch`, `#autoInterval`).
+6.1. **Voces** (`[data-panel="voices"]`, `#row-tts`): primero, idiomas leídos (`#read-1`, `#read-2`); después, selectores de voz (`#voice-1`, `#voice-2`) y actualización (`#refreshVoices`); por último, opciones plegables de velocidad, tono e intervalo (`#rate`, `#pitch`, `#autoInterval`).
 
 6.2. **Visualización** (`[data-panel="visualization"]`, `#row-show-panel`): tamaño de texto (`#fontRange`, valor `#fontValue`), tema claro/oscuro (`#themeToggle`) y visibilidad de cada idioma (`#show-1`, `#show-2`).
 

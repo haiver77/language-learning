@@ -11,6 +11,7 @@ applyTo:
 
 - Cuando un cambio afecte una funcionalidad documentada, actualiza en el mismo cambio todos los documentos de `docs/` que describan ese comportamiento.
 - Siempre que se cree, modifique o elimine funcionalidad de almacenamiento local del lado del cliente, actualiza `docs/local_storage.md` en el mismo cambio para que refleje con precisión la implementación real.
+- Cuando se agreguen, modifiquen o eliminen conceptos de la aplicación que deban reflejarse en el glosario —incluidos términos, modos, funciones o comportamientos—, revisa y actualiza `docs/glossary.md` en el mismo cambio. Usa la implementación actual como fuente de verdad: agrega definiciones nuevas, corrige las afectadas y retira las obsoletas; mantén el glosario conciso y enlaza documentación relacionada cuando convenga.
 - Usa el código y el comportamiento implementado como fuente de verdad. No documentes propuestas que aún no estén implementadas ni cambies el código para ajustarlo a documentación desactualizada, salvo que la tarea lo solicite.
 - Revisa los documentos relacionados según el alcance:
   - `docs/cursos.md`: catálogo, selección de cursos y unidades, formatos, sesiones, progreso y configuración de cursos.
