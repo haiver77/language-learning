@@ -3627,9 +3627,9 @@
                   <label class="badge"><span>Quantity</span><input type="number" id="aiQuantity" min="1" max="500" value="40" style="width:50px; min-width:50px; max-width:50px;" /></label>
                   <label class="badge"><span>Min words</span><input type="number" id="aiMinWords" min="1" max="500" value="15" style="width:50px; min-width:50px; max-width:50px;" /></label>
                 </div>
-                <div class="inline-controls" style="margin-top:10px; gap:10px;">
+                <form class="inline-controls" style="margin-top:10px; gap:10px;">
                   <label class="badge" style="width:100%; justify-content:flex-start;"><span>OPEN_AI_TOKEN</span><input type="password" id="openaiToken" placeholder="sk-..." style="width:100%; min-width:160px; font-size:12px;" /></label>
-                </div>
+                </form>
                 <button id="btnLoadAI" class="tiny-button" style="margin-top:12px; width:100%;">Load from AI</button>
                 <div id="aiStatus" class="status" style="margin-top:8px;" role="status" aria-live="polite">Idle</div>
               </div>
@@ -6248,9 +6248,9 @@
               <span id="wr-status-host" class="status">Waiting…</span>
               <span id="wr-remaining-host" class="status">0 / 0</span>
             </div>
-            <div style="margin-top:10px;">
+            <form autocomplete="off" style="margin-top:10px;">
               <input id="wr-input-host" type="text" name="dictate-practice-response" autocomplete="off" inputmode="text" autocapitalize="off" placeholder="Type here…" style="width:100%; min-height:48px;" />
-            </div>
+            </form>
           `;
           if (writingHost) {
             writingHost.appendChild(hostPanel);
@@ -6259,6 +6259,7 @@
           }
 
           writingPractice.inputEl = hostPanel.querySelector('#wr-input-host');
+          writingPractice.inputEl.form.addEventListener('submit', event => event.preventDefault());
           writingPractice.inputEl.addEventListener('focus', updateWritingPracticeViewport);
           writingPractice.inputEl.addEventListener('blur', updateWritingPracticeViewport);
           writingPractice.statusEl = hostPanel.querySelector('#wr-status-host');
@@ -11550,6 +11551,7 @@
         els.rate.onchange = () => saveConfig();
         els.pitch.onchange = () => saveConfig();
         // AI button
+        els.openaiToken.form.addEventListener('submit', event => event.preventDefault());
         els.btnLoadAI.onclick = loadFromAI;
         els.aiLevel.onchange = () => saveConfig();
         els.aiTopic.oninput = () => saveConfig();

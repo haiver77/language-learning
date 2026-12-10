@@ -22,6 +22,7 @@ Al pulsar **Start**, comienza con la frase que ya está seleccionada, la lee y a
 ## Respuesta y puntuación
 
 - Escribe en el campo de respuesta lo que escuchaste. La comparación normaliza tanto la respuesta como la frase: pasa a minúsculas, elimina diacríticos y puntuación, reduce espacios consecutivos a uno y recorta los extremos.
+- El campo de texto pertenece a un formulario independiente del token OpenAI y solicita desactivar el autocompletado, para reducir asociaciones de credenciales. El navegador o Android pueden ignorar esa solicitud; se requiere validar el aviso de contraseñas en un dispositivo con una credencial guardada. Pulsar Enter no envía el formulario ni recarga la página.
 - Mientras se escribe, la puntuación representa el porcentaje de caracteres de la respuesta normalizada que coinciden con el prefijo de la frase normalizada. Se redondea al entero más cercano; una respuesta vacía o que no empieza como la frase obtiene 0%.
 - La práctica solo considera completa la frase cuando la respuesta normalizada coincide exactamente con la frase normalizada. Una respuesta parcial puede mostrar progreso, pero no completa ni cambia la frase.
 - Al coincidir exactamente, la aplicación lee la siguiente frase, vacía el campo y continúa la práctica automáticamente.
