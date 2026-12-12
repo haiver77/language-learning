@@ -4081,6 +4081,7 @@
       let autoTimer = null;              // Auto mode interval
       let autoPracticeActive = false;
       let manualPlaybackLoop = { active: false };
+      let manualPracticeActive = false;
       const DEFAULT_SPEAKING_CELEBRATION_SECONDS = 1.2;
       const MIN_SPEAKING_CELEBRATION_SECONDS = 0.5;
       const MAX_SPEAKING_CELEBRATION_SECONDS = 10;
@@ -6278,6 +6279,7 @@
         if (!modeValue || modeValue === renderedMode) return;
         if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
         autoPracticeActive = false;
+        manualPracticeActive = false;
         stopManualPlaybackLoop();
         stopSpeakingPractice();
         stopWritingPractice();
@@ -10647,7 +10649,7 @@
       function syncPracticeFocusMode() {
         const mode = els.modeSelect?.value || 'Manual Mode';
         const active = mode === 'Manual Mode'
-          ? manualPlaybackLoop.active
+          ? manualPracticeActive
           : mode === 'Auto Mode'
             ? autoPracticeActive
             : mode === 'Speaking Practice Mode'
@@ -10688,7 +10690,16 @@
           return;
         }
         stopManualPlaybackLoop();
-        startManualPlaybackLoop();
+        ensureParsed();
+        if (!parsedRows.length) return;
+        manualPracticeActive = true;
+        if (els.read[1].checked || els.read[2].checked) {
+          startManualPlaybackLoop();
+        } else {
+          if (currentIndex < 0) currentIndex = 0;
+          setPhraseTexts(parsedRows[currentIndex]);
+          applyShowVisibility();
+        }
         syncPracticeFocusMode();
       }
 
@@ -10715,7 +10726,9 @@
           if (stopBtn) stopBtn.click();
           return;
         }
+        manualPracticeActive = false;
         stopManualPlaybackLoop();
+        syncPracticeFocusMode();
       }
 
       // --- Event wiring ---
