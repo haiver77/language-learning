@@ -2838,6 +2838,23 @@
     }
     #courseContextHeader { z-index: 100; }
     .course-context-header.visible { display: flex; }
+    .course-context-labels {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .course-context-labels .course-context-pill {
+      display: block;
+      padding: 0 8px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+    button.course-context-pill[data-course-context="practice"] {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 42%;
+    }
     .courses-sticky-header {
       position: sticky;
       top: 0;
@@ -3379,8 +3396,10 @@
   <div class="app-shell">
     <div class="phone-frame">
       <div class="course-context-header" id="courseContextHeader" aria-live="polite">
-        <span class="course-context-pill" data-course-context="course"></span>
-        <span class="course-context-pill" data-course-context="unit"></span>
+        <div class="course-context-labels">
+          <span class="course-context-pill" data-course-context="course"></span>
+          <span class="course-context-pill" data-course-context="unit"></span>
+        </div>
         <button type="button" class="course-context-pill" data-course-context="practice" aria-label="Change course practice type"></button>
       </div>
       <header class="topbar">
@@ -3658,8 +3677,10 @@
           <section class="load-method-page courses-app" id="coursesApp" data-load-screen="courses" hidden>
             <div class="courses-sticky-header">
               <div class="course-context-header visible" id="courseContextHeaderInSheet" aria-live="polite">
-                <span class="course-context-pill" data-course-context="course"></span>
-                <span class="course-context-pill" data-course-context="unit"></span>
+                <div class="course-context-labels">
+                  <span class="course-context-pill" data-course-context="course"></span>
+                  <span class="course-context-pill" data-course-context="unit"></span>
+                </div>
                 <button type="button" class="course-context-pill" data-course-context="practice" aria-label="Change course practice type"></button>
               </div>
               <div class="courses-page-header">
