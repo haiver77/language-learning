@@ -11332,7 +11332,10 @@
           }
           ensureParsed();
           if (!parsedRows.length) return;
-          setCoursePhraseIndex(currentIndex <= 0 ? parsedRows.length - 1 : currentIndex - 1);
+          const previousIndex = els.modeSelect?.value === 'Manual Mode' && getRandomSelectionEnabled()
+            ? pickRandomIndex(parsedRows.length)
+            : (currentIndex <= 0 ? parsedRows.length - 1 : currentIndex - 1);
+          setCoursePhraseIndex(previousIndex);
           setPhraseTexts(parsedRows[currentIndex]);
           applyShowVisibility();
           await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);
@@ -11348,7 +11351,10 @@
           }
           ensureParsed();
           if (!parsedRows.length) return;
-          setCoursePhraseIndex((currentIndex + 1) % parsedRows.length, true);
+          const nextIndex = els.modeSelect?.value === 'Manual Mode' && getRandomSelectionEnabled()
+            ? pickRandomIndex(parsedRows.length)
+            : (currentIndex + 1) % parsedRows.length;
+          setCoursePhraseIndex(nextIndex, true);
           setPhraseTexts(parsedRows[currentIndex]);
           applyShowVisibility();
           await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);

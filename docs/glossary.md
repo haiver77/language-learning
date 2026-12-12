@@ -28,7 +28,7 @@ Definiciones breves de los términos que aparecen en la aplicación. Los rótulo
 - **Practice Format**: formato de curso que especifica qué filas de las lecciones forman la sesión; no es lo mismo que el modo de práctica, que define cómo se ejercitan las frases. Véase [Funcionalidad de cursos](./cursos.md).
 - **Practice mode**: forma de practicar las frases, como Manual Mode, Speaking Practice, Intensive Challenge, Intensive Memorization, Dictate Practice o Auto Mode.
 - **Progreso de curso**: recuento global por idioma y palabra de prácticas completadas y pronunciaciones correctas; se comparte entre cursos y unidades en el mismo navegador. Véase [Funcionalidad de cursos](./cursos.md).
-- **Random**: opción que cambia cómo se elige la siguiente frase en los modos que la admiten; una elección aleatoria puede repetir una frase. En sesiones de curso el avance es secuencial.
+- **Random**: opción que cambia la selección de frases en los modos que la admiten; en Manual Mode afecta a Play y a Next/Previous, y una elección aleatoria puede repetir la frase actual. Desactivado, la navegación manual es secuencial. En sesiones de curso Random queda desactivado y el avance es secuencial.
 - **Read Aloud Languages**: ajustes que determinan qué idiomas se leen en voz alta y en qué orden. Son independientes de la visibilidad de las frases.
 - **Sesión de curso**: conjunto de frases generado con el vocabulario foco seleccionado y el Practice Format de la unidad; una sesión incompleta puede reanudarse. Véase [Funcionalidad de cursos](./cursos.md).
 - **Settings**: panel de configuración con opciones de apariencia, idiomas, lectura, práctica, cursos, memorización y meta diaria.

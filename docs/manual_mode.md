@@ -18,18 +18,18 @@
 - **Start** reproduce la fila seleccionada conforme a las preferencias de lectura y continúa automáticamente por las demás filas. Al terminar cada lectura, pasa a la siguiente sin una pausa configurable; al terminar la última, vuelve a la primera. Si no hay idiomas marcados para lectura, no hay audio y el avance es inmediato. Si ya hay reproducción continua activa, otro Start no inicia un segundo ciclo.
 - **Stop** detiene la reproducción continua para que no avance a otra fila al terminar la lectura actual. No interrumpe por sí mismo el audio que ya se está leyendo.
 - El botón de reproducción junto a cada idioma vuelve a leer ese idioma de la fila seleccionada, aunque esté oculto o no esté marcado en **Read Aloud Languages**. La repetición usa la voz, velocidad y tono configurados y no cancela una lectura en curso.
-- **First**, **Previous** y **Next** muestran la fila correspondiente y leen sus idiomas seleccionados en **Read Aloud Languages**. El recorrido manual es secuencial y vuelve al extremo opuesto al pasar del inicio o del final.
-- El control **Random** cambia el orden de las filas que siguen en la reproducción continua: activado, selecciona una fila al azar después de cada lectura; desactivado, continúa en el orden de la lista. La selección aleatoria puede repetir la misma fila. El ajuste se comparte con otros modos que usan Random y se conserva en la configuración.
+- **First**, **Previous** y **Next** muestran la fila correspondiente y leen sus idiomas seleccionados en **Read Aloud Languages**. Con **Random** desactivado, Previous y Next recorren las filas secuencialmente y vuelven al extremo opuesto al pasar del inicio o del final. Con **Random** activado, Previous y Next seleccionan una fila al azar; la selección puede repetir la fila actual. **First** siempre muestra la primera fila.
+- **Start** (Play) comienza por la fila seleccionada y, al terminar cada lectura, elige la siguiente fila al azar si **Random** está activo; de lo contrario, sigue el orden de la lista. La selección aleatoria puede repetir la misma fila. El ajuste se comparte con otros modos que usan Random y se conserva en la configuración.
 
 ## Gestos en el área principal
 
 - Un toque en un área vacía de la vista principal alterna la visibilidad de la segunda frase. No cambia la preferencia **Show Language** guardada; al mostrar otra fila, se vuelve a aplicar esa preferencia.
-- Un deslizamiento horizontal hacia la izquierda, iniciado en un área vacía, avanza a la frase siguiente y ejecuta la misma acción que **Next**. Hacia la derecha, vuelve a la frase anterior y ejecuta la misma acción que **Previous**. En ambos sentidos, el recorrido horizontal debe ser de al menos 48 píxeles y superar el recorrido vertical por un factor mayor que 1,25.
+- Un deslizamiento horizontal hacia la izquierda, iniciado en un área vacía, ejecuta la misma acción que **Next**; hacia la derecha, ejecuta **Previous**. Por tanto, con **Random** activo los gestos también seleccionan una fila al azar, y con Random desactivado avanzan o retroceden secuencialmente. En ambos sentidos, el recorrido horizontal debe ser de al menos 48 píxeles y superar el recorrido vertical por un factor mayor que 1,25.
 - Los gestos sobre las frases, botones, controles y paneles no activan estas acciones.
 
 ## Sesiones de curso
 
-- Durante una sesión de curso, Random queda desactivado y no se puede activar; la reproducción continua sigue el orden secuencial de la sesión.
+- Durante una sesión de curso, Random queda desactivado y no se puede activar; la reproducción continua y la navegación con Previous/Next siguen el orden secuencial de la sesión.
 - Si está marcada la lectura del idioma nativo del curso, la reproducción de la fila lee únicamente ese idioma. Si no está marcada, se aplican las preferencias generales de **Read Aloud Languages**.
 - Al avanzar con **Next** o al pasar automáticamente a la fila siguiente después de reproducirla, la aplicación registra la frase completada: suma la actividad diaria y, si la frase tiene vocabulario asociado, una práctica para esa palabra del curso. Repetir audio, ir a **First** o **Previous** no completa por sí solo la frase actual.
 
