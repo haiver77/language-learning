@@ -7274,6 +7274,30 @@
         startRecognitionWhenReady(rec, myToken);
       }
 
+      async function restartSpeakingPracticeAfterManualNavigation(row) {
+        const newToken = ++phraseSessionId;
+        if (speakingPractice.rec) {
+          try {
+            clearRecognitionTimers(speakingPractice.rec);
+            try { speakingPractice.rec._suppressRestart = true; } catch (e) {}
+            speakingPractice.rec.abort();
+          } catch { }
+          speakingPractice.rec = null;
+        }
+        setPracticeCardListening(speakingPractice.cardEl, false);
+        if (speakingPractice.liveTextEl) speakingPractice.liveTextEl.textContent = '';
+        if (speakingPractice.progressEl) speakingPractice.progressEl.value = 0;
+        if (speakingPractice.scoreEl) speakingPractice.scoreEl.textContent = '0%';
+        clearSpeakingCelebration();
+        setSilenceCounterText('');
+        if (speakingPractice.statusEl) speakingPractice.statusEl.textContent = 'Reading…';
+        try { speechSynthesis.cancel(); } catch { }
+
+        await speakCurrentRowSequence(newToken, row);
+        if (!speakingPractice.active || phraseSessionId !== newToken) return;
+        await startSpeakingPracticeCycleOnly(true);
+      }
+
       function scheduleSilenceReset(rec) {
         try {
           if (!rec) return;
@@ -11419,7 +11443,11 @@
           setCoursePhraseIndex(previousIndex);
           setPhraseTexts(parsedRows[currentIndex]);
           applyShowVisibility();
-          await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);
+          if (speakingPractice.active && els.modeSelect?.value === 'Speaking Practice Mode') {
+            await restartSpeakingPracticeAfterManualNavigation(parsedRows[currentIndex]);
+          } else {
+            await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);
+          }
         };
         document.getElementById('btnNextPhrase').onclick = async () => {
           if (isIntensiveMode()) {
@@ -11438,7 +11466,11 @@
           setCoursePhraseIndex(nextIndex, true);
           setPhraseTexts(parsedRows[currentIndex]);
           applyShowVisibility();
-          await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);
+          if (speakingPractice.active && els.modeSelect?.value === 'Speaking Practice Mode') {
+            await restartSpeakingPracticeAfterManualNavigation(parsedRows[currentIndex]);
+          } else {
+            await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);
+          }
         };
         document.getElementById('randomToggle').onchange = () => {
           setRandomEnabled(els.randomToggle.checked);

@@ -22,6 +22,7 @@
 - After a successful phrase, the next phrase is selected randomly when Random is enabled. The mode's Random checkbox and the global transport-bar toggle stay synchronized through the shared setting, which is persisted in the app configuration.
 - Otherwise, the next phrase is the following row in CSV order, wrapping to the first row after the last row.
 - Each phrase transition cancels the current recognition session and starts recognition for the new phrase.
+- While Speaking Practice is active, manually using **Next** or **Previous** (including the matching swipe gestures) aborts the current recognition and its timers, invalidates the old phrase session, reads the selected phrase, clears its prior transcript and validation display, and starts recognition for that phrase. When Speaking Practice is inactive, manual navigation only updates and reads the phrase as usual; it does not start recognition.
 - A phrase transition is guarded by the active recognition object and phrase-session token so an old recognition event cannot advance the wrong phrase.
 
 ## Speech comparison and scoring
