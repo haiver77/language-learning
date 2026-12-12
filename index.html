@@ -8803,7 +8803,7 @@
 
       function normalizeCourseCsvName(name) {
         return name.replace(/\.csv$/i, '')
-          .replace(/^l['’]/i, '')
+          .replace(/^l['’](?=.)/i, '')
           .normalize('NFD')
           .replace(/[\u0300-\u036f]/g, '')
           .toLocaleLowerCase()
