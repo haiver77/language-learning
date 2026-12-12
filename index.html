@@ -2844,6 +2844,21 @@
       flex-direction: column;
       min-width: 0;
     }
+    button.course-context-labels-button {
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      box-shadow: none;
+    }
+    button.course-context-labels-button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
     .course-context-labels .course-context-pill {
       display: block;
       padding: 0 8px;
@@ -3396,10 +3411,10 @@
   <div class="app-shell">
     <div class="phone-frame">
       <div class="course-context-header" id="courseContextHeader" aria-live="polite">
-        <div class="course-context-labels">
+        <button type="button" class="course-context-labels course-context-labels-button">
           <span class="course-context-pill" data-course-context="course"></span>
           <span class="course-context-pill" data-course-context="unit"></span>
-        </div>
+        </button>
         <button type="button" class="course-context-pill" data-course-context="practice" aria-label="Change course practice type"></button>
       </div>
       <header class="topbar">
@@ -3677,10 +3692,10 @@
           <section class="load-method-page courses-app" id="coursesApp" data-load-screen="courses" hidden>
             <div class="courses-sticky-header">
               <div class="course-context-header visible" id="courseContextHeaderInSheet" aria-live="polite">
-                <div class="course-context-labels">
+                <button type="button" class="course-context-labels course-context-labels-button">
                   <span class="course-context-pill" data-course-context="course"></span>
                   <span class="course-context-pill" data-course-context="unit"></span>
-                </div>
+                </button>
                 <button type="button" class="course-context-pill" data-course-context="practice" aria-label="Change course practice type"></button>
               </div>
               <div class="courses-page-header">
@@ -9735,6 +9750,8 @@
           const practiceType = getCoursePracticeType(course, typeId);
           header.querySelector('[data-course-context="course"]').textContent = course.title;
           header.querySelector('[data-course-context="unit"]').textContent = unit.title;
+          header.querySelector('.course-context-labels-button')
+            .setAttribute('aria-label', `Open Unit details: ${course.title}, ${unit.title}`);
           const practiceButton = header.querySelector('[data-course-context="practice"]');
           practiceButton.textContent = `${practiceType?.name || 'Practice type'}⌄`;
           practiceButton.dataset.action = 'open-practice-types';
@@ -11195,6 +11212,21 @@
           courseTab = 'focus';
           return renderUnitDetails(courseId, unitId);
         };
+        const openSelectedUnitDetails = async () => {
+          const courseId = courseState.selectedCourseId;
+          const unitId = courseState.selectedUnitId;
+          if (!hasValidCourseUnitPair(courseId, unitId)) {
+            throw new Error('The selected course and unit are not available.');
+          }
+          const loadSheetOpen = sheet?.classList.contains('open') &&
+            document.querySelector('.sheet-panel.active')?.dataset.panel === 'load';
+          if (!loadSheetOpen) {
+            openSheet('load');
+            await openCourseApp();
+          }
+          await openUnitDetails(courseId, unitId);
+          requestAnimationFrame(() => els.coursesPageTitle?.focus({ preventScroll: true }));
+        };
         els.coursesContent.addEventListener('change', event => {
           const checkbox = event.target.closest('[data-focus-word-checkbox]');
           if (!checkbox) return;
@@ -11320,6 +11352,13 @@
           header.addEventListener('click', event => {
             if (event.target.closest('[data-course-context="practice"]')) {
               openPracticeTypePicker().catch(error => setCourseStatus(error.message, true));
+              return;
+            }
+            if (event.target.closest('.course-context-labels-button')) {
+              openSelectedUnitDetails().catch(error => {
+                console.error('Course action failed:', error);
+                setCourseStatus(error.message, true);
+              });
             }
           });
         });

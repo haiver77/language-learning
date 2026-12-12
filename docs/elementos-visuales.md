@@ -8,7 +8,7 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 
 1.2. **Cabecera** (`.topbar`): nombre de la aplicación (`.brand`) e indicador del par de idiomas (`#languagePairIndicator`).
 
-1.3. **Contexto del curso** (`#courseContextHeader`, repetido como `#courseContextHeaderInSheet` dentro de Cursos): las etiquetas de curso y unidad (`[data-course-context="course"]`, `[data-course-context="unit"]`) se muestran compactas en dos líneas, con el curso primero y la unidad debajo; el botón de formato de práctica (`button[data-course-context="practice"]`) queda a su lado. En pantallas estrechas, los textos largos se recortan con puntos suspensivos. Los textos se completan según el contexto activo y la reorganización no aumenta la altura de la cabecera.
+1.3. **Contexto del curso** (`#courseContextHeader`, repetido como `#courseContextHeaderInSheet` dentro de Cursos): las etiquetas de curso y unidad (`[data-course-context="course"]`, `[data-course-context="unit"]`) se muestran compactas en dos líneas dentro de un botón accesible (`button.course-context-labels-button`); activarlo abre Unit details para el par seleccionado. El botón de formato de práctica (`button[data-course-context="practice"]`) queda a su lado y conserva su acción independiente. En pantallas estrechas, los textos largos se recortan con puntos suspensivos. Los textos se completan según el contexto activo y la reorganización no aumenta la altura de la cabecera.
 
 ## 2. Área de práctica
 
