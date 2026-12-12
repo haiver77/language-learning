@@ -19,7 +19,7 @@
 - **Stop** detiene la reproducción continua para que no avance a otra fila al terminar la lectura actual y sale de la vista de práctica enfocada. No interrumpe por sí mismo el audio que ya se está leyendo.
 - El botón de reproducción junto a cada idioma vuelve a leer ese idioma de la fila seleccionada, aunque esté oculto o no esté marcado en **Read Aloud Languages**. La repetición usa la voz, velocidad y tono configurados y no cancela una lectura en curso.
 - **First**, **Previous** y **Next** muestran la fila correspondiente y leen sus idiomas seleccionados en **Read Aloud Languages**. Con **Random** desactivado, Previous y Next recorren las filas secuencialmente y vuelven al extremo opuesto al pasar del inicio o del final. Con **Random** activado, Previous y Next seleccionan una fila al azar; la selección puede repetir la fila actual. **First** siempre muestra la primera fila.
-- **Start** (Play) comienza por la fila seleccionada y, al terminar cada lectura, elige la siguiente fila al azar si **Random** está activo; de lo contrario, sigue el orden de la lista. La selección aleatoria puede repetir la misma fila. El ajuste se comparte con otros modos que usan Random y se conserva en la configuración.
+- **Start** (Play) comienza por la fila seleccionada y, al terminar cada lectura, elige la siguiente fila al azar si **Random** está activo; de lo contrario, sigue el orden de la lista. La selección aleatoria puede repetir la misma fila. El control **Random** global de la barra de transporte se sincroniza con los controles de los modos que comparten este ajuste y su valor se conserva en la configuración.
 
 ## Gestos en el área principal
 

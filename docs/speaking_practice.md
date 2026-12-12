@@ -19,7 +19,7 @@
 
 ## Phrase selection
 
-- After a successful phrase, the next phrase is selected randomly when Random is enabled.
+- After a successful phrase, the next phrase is selected randomly when Random is enabled. The mode's Random checkbox and the global transport-bar toggle stay synchronized through the shared setting, which is persisted in the app configuration.
 - Otherwise, the next phrase is the following row in CSV order, wrapping to the first row after the last row.
 - Each phrase transition cancels the current recognition session and starts recognition for the new phrase.
 - A phrase transition is guarded by the active recognition object and phrase-session token so an old recognition event cannot advance the wrong phrase.

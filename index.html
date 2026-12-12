@@ -2669,7 +2669,7 @@
       box-shadow: 0 4px 0 var(--clay-lip), var(--clay-shadow);
       transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
     }
-    .transport-bar .toggle-pill { cursor: pointer; }
+    .transport-bar .toggle-pill { cursor: pointer; touch-action: manipulation; }
     .transport-bar .action-btn::before,
     .transport-bar .action-btn::after,
     .transport-bar .toggle-pill::before,
@@ -5722,17 +5722,25 @@
         });
       }
 
+      function setRandomEnabled(enabled) {
+        const isEnabled = !!enabled;
+        if (isIntensiveMode()) {
+          intensiveRandomEnabled = isEnabled;
+        } else {
+          sharedRandomEnabled = isEnabled;
+        }
+        if (els.randomToggle) els.randomToggle.checked = isEnabled;
+        syncRandomToggleVisualState();
+        syncRandomModeCheckboxes();
+        saveConfig();
+      }
+
       function bindRandomModeCheckboxes() {
         const selectors = ['#auto-random', '#sp-random', '#wr-random'];
         selectors.forEach((selector) => {
           const input = els.modeContent?.querySelector(selector);
           if (!input) return;
-          input.onchange = () => {
-            sharedRandomEnabled = !!input.checked;
-            if (els.randomToggle) els.randomToggle.checked = sharedRandomEnabled;
-            syncRandomToggleVisualState();
-            saveConfig();
-          };
+          input.onchange = () => setRandomEnabled(input.checked);
         });
       }
 
@@ -11373,14 +11381,7 @@
           await speakCurrentRowSequence(++phraseSessionId, parsedRows[currentIndex]);
         };
         document.getElementById('randomToggle').onchange = () => {
-          if (isIntensiveMode()) {
-            intensiveRandomEnabled = !!els.randomToggle.checked;
-          } else {
-            sharedRandomEnabled = !!els.randomToggle.checked;
-          }
-          syncRandomToggleVisualState();
-          syncRandomModeCheckboxes();
-          saveConfig();
+          setRandomEnabled(els.randomToggle.checked);
         };
 
         // Mode switching
