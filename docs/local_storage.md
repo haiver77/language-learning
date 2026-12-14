@@ -1,6 +1,6 @@
 # Almacenamiento local del cliente
 
-La aplicación persiste datos en el `localStorage` del navegador bajo tres claves. Los valores JSON se serializan con `JSON.stringify`; por lo tanto, cada clave contiene una cadena que se debe parsear para obtener su objeto. Los datos pertenecen al navegador y al origen desde el que se abre la aplicación: no se sincronizan con otros navegadores o dispositivos.
+La aplicación persiste datos en el `localStorage` del navegador bajo cuatro claves. Los valores JSON se serializan con `JSON.stringify`; por lo tanto, cada clave contiene una cadena que se debe parsear para obtener su objeto. Los datos pertenecen al navegador y al origen desde el que se abre la aplicación: no se sincronizan entre dispositivos.
 
 ## `lang_trainer_config_v1`
 
@@ -17,12 +17,17 @@ Guarda preferencias generales de práctica y la sesión de frases que se está u
 | `aiLevel`, `aiTopic`, `aiQuantity`, `aiMinWords` | Parámetros de generación de frases con IA (nivel, tema, cantidad y mínimo de palabras). `aiMinWords` puede no estar presente en datos antiguos o cuando no se proporciona. |
 | `predefined` | Conjunto de frases predefinidas seleccionado. |
 | `csv` | Texto CSV de las frases cargadas o editadas; permite restaurarlas al volver a abrir la aplicación. |
+| `independentSession` | Indica que la sesión cargada desde Marked to reinforce es independiente: al restaurarla no se reactiva la sesión ni la selección de curso anterior. Al seleccionar un curso se desactiva el indicador. |
 | `wrapCsv` | Si el texto CSV se ajusta visualmente en el área de edición. |
 | `color1`, `color2` | Colores usados para resaltar las dos columnas del CSV. |
 | `speakingMin`, `speakingWait`, `speakingAfterMin`, `speakingCelebrationSeconds` | Umbral de similitud, espera por silencio, espera adicional y duración de la celebración de Speaking Practice. |
 | `speakingSoundSelections` | Selección de sonido para los eventos `success`, `incorrect`, `transition` y `listening`, compartidos por las tres prácticas orales. Las selecciones actuales usan `0` para **None**, `{ "kind": "prototype", "category": ..., "variant": 1–6 }` para los 18 cues de práctica, o `{ "kind": "independent", "id": ... }` para un sonido independiente. Los valores numéricos heredados `0–6` siguen aceptándose y se interpretan con la categoría asociada al evento antiguo. Los valores iniciales (Party Comet, Glass Pour, Lantern Dance y Crystal burst, respectivamente) se usan cuando falta una selección o esta es inválida; una selección guardada explícitamente, incluida **None**, se conserva. Si falta `listening` en datos existentes se usa **Crystal burst**. |
 
 Las preferencias se guardan al cambiar los controles relacionados. La selección de un conjunto predefinido también guarda su identificador y el CSV cargado. El contenido CSV, incluidas frases generadas con IA, queda persistido cuando se ejecuta un guardado de configuración; la carga de IA por sí sola no guarda inmediatamente ese contenido.
+
+## `language_reinforce_v1`
+
+Lista JSON de objetos `native`, `target`, `nativeText` y `targetText`. Cada combinación exacta de par ordenado y frases sin espacios exteriores se guarda una sola vez. Marcar, desmarcar, añadir y eliminar escriben inmediatamente; un fallo de lectura o escritura se muestra y no reemplaza los datos existentes. Véase [Mark to reinforce](./mark_to_reinforce.md).
 
 ## `language_courses_state_v1`
 

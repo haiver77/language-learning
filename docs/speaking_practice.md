@@ -19,6 +19,7 @@
 
 ## Phrase selection
 
+- **Mark to reinforce**, below the live transcription heading, saves or removes the current phrase for the ordered native/target language pair. The checkbox follows phrase and data changes. Manage and load saved phrases via [Marked to reinforce](./mark_to_reinforce.md).
 - After a successful phrase, the next phrase is selected randomly when Random is enabled. The mode's Random checkbox and the global transport-bar toggle stay synchronized through the shared setting, which is persisted in the app configuration.
 - Otherwise, the next phrase is the following row in CSV order, wrapping to the first row after the last row.
 - Each phrase transition cancels the current recognition session and starts recognition for the new phrase.

@@ -2393,6 +2393,14 @@
     .load-source-card--ai { --settings-accent: #a26ad1; }
     .load-source-card--predefined { --settings-accent: #52a877; }
     .load-source-card--courses { --settings-accent: #e29a42; }
+    .load-source-card--reinforce { --settings-accent: #c16a9f; }
+    .reinforce-list { display: grid; gap: 8px; margin: 12px 0; }
+    .reinforce-item { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); }
+    .reinforce-item label { flex: 1; min-width: 0; display: flex; gap: 8px; align-items: flex-start; overflow-wrap: anywhere; }
+    .reinforce-item small { display: block; color: var(--muted); }
+    .reinforce-form { display: grid; gap: 8px; margin-top: 16px; }
+    .reinforce-form textarea { width: 100%; min-height: 54px; }
+    .reinforce-mark { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
     .settings-section-arrow {
       display: grid;
       width: 30px;
@@ -3637,6 +3645,11 @@
                 <span class="load-source-copy"><strong>Predefined Sets</strong><span>Browse the available phrase library.</span></span>
                 <span class="load-card-arrow" aria-hidden="true">→</span>
               </button>
+              <button type="button" class="load-source-card load-source-card--reinforce" data-load-target="reinforce" aria-controls="loadReinforcePage">
+                <span class="load-source-icon" aria-hidden="true">★</span>
+                <span class="load-source-copy"><strong>Marked to reinforce</strong><span>Review and practice saved phrases.</span></span>
+                <span class="load-card-arrow" aria-hidden="true">→</span>
+              </button>
               <button type="button" id="openCourses" class="load-source-card load-source-card--courses" data-load-target="courses" aria-controls="coursesApp">
                 <span class="load-source-icon" aria-hidden="true">▦</span>
                 <span class="load-source-copy"><strong>Courses</strong><span>Study structured courses, units, and lessons.</span></span>
@@ -3668,6 +3681,35 @@
                 <div id="aiStatus" class="status" style="margin-top:8px;" role="status" aria-live="polite">Idle</div>
               </div>
             </section>
+          </section>
+
+          <section class="load-method-page" id="loadReinforcePage" data-load-screen="reinforce" aria-labelledby="loadReinforceHeading" hidden>
+            <header class="load-page-header">
+              <button type="button" class="load-back-button" data-load-back>‹ Load Phrases</button>
+              <h2 id="loadReinforceHeading" tabindex="-1">Marked to reinforce</h2>
+              <p>Choose phrases to replace the current practice session.</p>
+            </header>
+            <div class="panel">
+              <div class="inline-controls">
+                <label class="badge">Native <select id="reinforceNative"></select></label>
+                <label class="badge">Target <select id="reinforceTarget"></select></label>
+              </div>
+              <p id="reinforceStatus" class="status" role="status" aria-live="polite"></p>
+              <div class="inline-controls">
+                <button type="button" class="secondary tiny-button" id="reinforceSelectAll">Select all</button>
+                <button type="button" class="secondary tiny-button" id="reinforceDeselectAll">Deselect all</button>
+              </div>
+              <div id="reinforceList" class="reinforce-list"></div>
+              <button type="button" class="tiny-button" id="reinforceLoad">Load phrases</button>
+              <form id="reinforceForm" class="reinforce-form">
+                <div class="panel-title">Add a phrase</div>
+                <label for="reinforceNativeText">Native phrase</label>
+                <textarea class="textarea" id="reinforceNativeText" rows="2"></textarea>
+                <label for="reinforceTargetText">Target phrase</label>
+                <textarea class="textarea" id="reinforceTargetText" rows="2"></textarea>
+                <button type="submit" class="secondary tiny-button">Add phrase</button>
+              </form>
+            </div>
           </section>
 
           <section class="load-method-page" id="loadFilePage" data-load-screen="file" aria-labelledby="loadFileHeading" hidden>
@@ -4549,6 +4591,7 @@
         currentWriteTarget: '',
       };
       let savedConfig = null;
+      let independentSession = false;
       let readAloudPreferences = {};
       // Preferred voice per language code ({ es: voiceURI, ... }); persisted via saveConfig()/loadConfig().
       let voicePreferences = {};
@@ -5166,6 +5209,7 @@
         const [l1, l2] = getSelectedLangCodes();
         renderPhraseText(1, row?.[l1] || '');
         renderPhraseText(2, row?.[l2] || '');
+        syncReinforceMark();
         trackCoursePhrasePosition(currentIndex);
       }
 
@@ -5386,6 +5430,182 @@
       // --- Local Storage: save / load UI configuration ---
       const STORAGE_KEY = 'lang_trainer_config_v1';
       const LANGUAGE_NAMES = { es: 'Spanish', en: 'English', it: 'Italian', pt: 'Portuguese', de: 'German', fr: 'French' };
+      const REINFORCE_STORAGE_KEY = 'language_reinforce_v1';
+      let reinforceSelection = new Set();
+
+      function reinforceKey(item) {
+        return JSON.stringify([item.native, item.target, item.nativeText, item.targetText]);
+      }
+
+      function readReinforce() {
+        const raw = localStorage.getItem(REINFORCE_STORAGE_KEY);
+        if (raw === null) return [];
+        const items = JSON.parse(raw);
+        if (!Array.isArray(items) || !items.every(item => item && typeof item === 'object' &&
+          ['native', 'target', 'nativeText', 'targetText'].every(key => typeof item[key] === 'string'))) {
+          throw new Error('Invalid saved reinforcement data.');
+        }
+        return items;
+      }
+
+      function writeReinforce(items) {
+        localStorage.setItem(REINFORCE_STORAGE_KEY, JSON.stringify(items));
+      }
+
+      function validReinforceItem(item) {
+        if (!item.nativeText.trim() || !item.targetText.trim()) throw new Error('Enter both phrases.');
+        if (/[\r\n]/.test(item.nativeText) || /[\r\n]/.test(item.targetText)) {
+          throw new Error('Phrases cannot contain line breaks.');
+        }
+        if (!item.native || !item.target || item.native === item.target) {
+          throw new Error('Choose two different languages.');
+        }
+      }
+
+      function currentReinforceItem() {
+        const [native, target] = getSelectedLangCodes();
+        const row = parsedRows[currentIndex];
+        if (!row) return null;
+        return { native, target, nativeText: String(row[native] || '').trim(), targetText: String(row[target] || '').trim() };
+      }
+
+      function syncReinforceMark() {
+        const checkbox = document.getElementById('sp-reinforce');
+        const status = document.getElementById('sp-reinforce-status');
+        if (!checkbox) return;
+        const item = currentReinforceItem();
+        try {
+          const items = readReinforce();
+          checkbox.checked = !!item && items.some(entry => reinforceKey(entry) === reinforceKey(item));
+          checkbox.disabled = !item;
+          status.textContent = '';
+        } catch (error) {
+          checkbox.checked = false;
+          checkbox.disabled = true;
+          status.textContent = 'Unable to read saved phrases. Existing data was not changed.';
+        }
+      }
+
+      function changeReinforceMark(checkbox) {
+        const status = document.getElementById('sp-reinforce-status');
+        try {
+          const item = currentReinforceItem();
+          if (!item) throw new Error('No current phrase.');
+          validReinforceItem(item);
+          const items = readReinforce();
+          const key = reinforceKey(item);
+          const next = items.filter(entry => reinforceKey(entry) !== key);
+          if (checkbox.checked) next.push(item);
+          writeReinforce(next);
+          status.textContent = '';
+        } catch (error) {
+          checkbox.checked = !checkbox.checked;
+          status.textContent = `Unable to save: ${error.message}`;
+        }
+      }
+
+      function openReinforce() {
+        for (const id of ['reinforceNative', 'reinforceTarget']) {
+          const select = document.getElementById(id);
+          select.replaceChildren(...Object.entries(LANGUAGE_NAMES).map(([code, name]) => new Option(name, code)));
+        }
+        const [native, target] = getSelectedLangCodes();
+        document.getElementById('reinforceNative').value = native;
+        document.getElementById('reinforceTarget').value = target;
+        reinforceSelection = new Set();
+        document.getElementById('reinforceStatus').textContent = '';
+        renderReinforce();
+      }
+
+      function renderReinforce() {
+        const list = document.getElementById('reinforceList');
+        const status = document.getElementById('reinforceStatus');
+        const native = document.getElementById('reinforceNative').value;
+        const target = document.getElementById('reinforceTarget').value;
+        list.replaceChildren();
+        let items;
+        try {
+          items = readReinforce().filter(item => item.native === native && item.target === target);
+        } catch (error) {
+          status.textContent = 'Unable to read saved phrases. Existing data was not changed.';
+          return;
+        }
+        if (!items.length) {
+          const empty = document.createElement('p');
+          empty.className = 'status';
+          empty.textContent = 'No phrases marked for this language pair.';
+          list.appendChild(empty);
+        }
+        for (const item of items) {
+          const key = reinforceKey(item);
+          const row = document.createElement('div');
+          row.className = 'reinforce-item';
+          const label = document.createElement('label');
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = reinforceSelection.has(key);
+          checkbox.onchange = () => checkbox.checked ? reinforceSelection.add(key) : reinforceSelection.delete(key);
+          const text = document.createElement('span');
+          text.textContent = item.nativeText;
+          const translation = document.createElement('small');
+          translation.textContent = item.targetText;
+          text.appendChild(translation);
+          label.append(checkbox, text);
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'secondary tiny-button';
+          remove.textContent = 'Delete';
+          remove.setAttribute('aria-label', `Delete ${item.nativeText}`);
+          remove.onclick = () => {
+            if (!confirm('Delete this marked phrase?')) return;
+            try {
+              writeReinforce(readReinforce().filter(entry => reinforceKey(entry) !== key));
+              reinforceSelection.delete(key);
+              status.textContent = 'Phrase deleted.';
+              renderReinforce();
+              syncReinforceMark();
+            } catch (error) { status.textContent = `Unable to delete: ${error.message}`; }
+          };
+          row.append(label, remove);
+          list.appendChild(row);
+        }
+      }
+
+      function loadReinforceSelection() {
+        const status = document.getElementById('reinforceStatus');
+        try {
+          const native = document.getElementById('reinforceNative').value;
+          const target = document.getElementById('reinforceTarget').value;
+          const items = readReinforce().filter(item => item.native === native && item.target === target && reinforceSelection.has(reinforceKey(item)));
+          if (!items.length) throw new Error('Select at least one phrase.');
+          items.forEach(validReinforceItem);
+          const csv = items.map(item => `${escapeCourseCsvField(item.nativeText)};${escapeCourseCsvField(item.targetText)}`).join('\n');
+          // One configuration write commits both the new CSV and the independent-session marker.
+          if (!saveConfig({
+            csv, lang1: native, lang2: target, independentSession: true,
+            show: { [native]: !!els.show[1].checked, [target]: !!els.show[2].checked },
+            read: { ...readAloudPreferences, [native]: !!els.read[1].checked, [target]: !!els.read[2].checked },
+          })) {
+            throw new Error('The new session could not be saved in this browser.');
+          }
+          stopSelectedMode();
+          independentSession = true;
+          deactivateCourseSession();
+          courseState.activeSessionKey = null;
+          setSelectedCourseUnit(null, null);
+          els.lang1Select.value = native;
+          els.lang2Select.value = target;
+          syncLanguagesAndVoices();
+          els.csvBox.value = csv;
+          ensureParsed();
+          currentIndex = 0;
+          renderCsvViewer();
+          if (isIntensiveMode()) enterIntensiveChallengeMode();
+          else { setPhraseTexts(parsedRows[0]); applyShowVisibility(); }
+          updateCourseContext();
+          window._trainer?.closeSheet?.();
+        } catch (error) { status.textContent = error.message; }
+      }
 
       function applyVisualTheme(theme) {
         visualTheme = Object.prototype.hasOwnProperty.call(THEME_NAMES, theme) ? theme : 'rainbow-playground';
@@ -5399,7 +5619,7 @@
         }
       }
 
-      function saveConfig() {
+      function saveConfig(overrides = {}) {
         try {
           const cfg = {
             show: {}, read: { ...readAloudPreferences }, voices: {},
@@ -5420,6 +5640,7 @@
             speakingAfterMin: getSpeakingAfterMinSeconds(),
             speakingCelebrationSeconds: speakingPractice.celebrationSeconds,
             speakingSoundSelections: { ...speakingSoundSelections },
+            independentSession,
           };
           const [l1, l2] = getSelectedLangCodes();
           cfg.lang1 = l1; cfg.lang2 = l2;
@@ -5430,6 +5651,7 @@
           if (els.voices[1].value) voicePreferences[l1] = els.voices[1].value;
           if (l1 !== l2 && els.voices[2].value) voicePreferences[l2] = els.voices[2].value;
           cfg.voices = { ...voicePreferences };
+          Object.assign(cfg, overrides);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
           return true;
         } catch (e) { console.warn('saveConfig failed', e); return false; }
@@ -5441,6 +5663,12 @@
           if (!raw) return;
           const cfg = JSON.parse(raw);
           savedConfig = cfg;
+          independentSession = cfg.independentSession === true;
+          if (independentSession) {
+            courseState.selectedCourseId = null;
+            courseState.selectedUnitId = null;
+            courseState.activeSessionKey = null;
+          }
           voicePreferences = {};
           if (cfg.voices && typeof cfg.voices === 'object' && !Array.isArray(cfg.voices)) {
             for (const [lang, uri] of Object.entries(cfg.voices)) {
@@ -5733,6 +5961,7 @@
       // --- Selection & Display ---
       function ensureParsed() {
         parsedRows = parseCSV(els.csvBox.value);
+        syncReinforceMark();
       }
 
       function syncRandomToggleVisualState() {
@@ -6163,6 +6392,8 @@
           hostPanel.innerHTML = `
             ${buildSpeakingCloudBackdrop('sp')}
             <div class="panel-title">Live transcription and scoring</div>
+            <label class="reinforce-mark"><input type="checkbox" id="sp-reinforce"> Mark to reinforce</label>
+            <div id="sp-reinforce-status" class="status" role="status" aria-live="polite"></div>
             <div class="speaking-reward-row">
               <div class="speaking-daily-count" role="group" aria-label="Phrases practiced today">
                 ${buildSpeakingDailyCountIcon()}
@@ -6184,6 +6415,8 @@
             </div>
           `;
           if (host) host.appendChild(hostPanel);
+          hostPanel.querySelector('#sp-reinforce').onchange = event => changeReinforceMark(event.target);
+          syncReinforceMark();
           host.classList.add('visible');
           initCollapsiblePanels();
 
@@ -8293,6 +8526,10 @@
           const { forcedIntensiveChallengeRetries, ...persistedCourseState } = courseState;
           persistedCourseState.intensiveChallengeRetries = forcedIntensiveChallengeRetries;
           localStorage.setItem(COURSES_STORAGE_KEY, JSON.stringify(persistedCourseState));
+          if (independentSession && courseState.selectedCourseId) {
+            independentSession = false;
+            if (!saveConfig()) independentSession = true;
+          }
           return true;
         } catch (error) {
           console.error('Unable to save course state:', error);
@@ -11202,6 +11439,7 @@
           button.onclick = () => {
             loadSourceFocusTarget = button;
             const target = button.dataset.loadTarget;
+            if (target === 'reinforce') openReinforce();
             setLoadScreen(target);
             const heading = document.querySelector(`[data-load-screen="${target}"] .load-page-header h2`);
             if (heading) requestAnimationFrame(() => heading.focus());
@@ -11209,6 +11447,57 @@
         });
         document.querySelectorAll('[data-load-back]').forEach(button => {
           button.onclick = () => setLoadScreen('options');
+        });
+        for (const id of ['reinforceNative', 'reinforceTarget']) {
+          document.getElementById(id).onchange = () => {
+            reinforceSelection.clear();
+            document.getElementById('reinforceStatus').textContent = '';
+            renderReinforce();
+          };
+        }
+        document.getElementById('reinforceSelectAll').onclick = () => {
+          try {
+            const native = document.getElementById('reinforceNative').value;
+            const target = document.getElementById('reinforceTarget').value;
+            reinforceSelection = new Set(readReinforce().filter(item => item.native === native && item.target === target).map(reinforceKey));
+            document.getElementById('reinforceStatus').textContent = '';
+            renderReinforce();
+          } catch (error) { document.getElementById('reinforceStatus').textContent = 'Unable to read saved phrases.'; }
+        };
+        document.getElementById('reinforceDeselectAll').onclick = () => {
+          reinforceSelection.clear();
+          renderReinforce();
+        };
+        document.getElementById('reinforceLoad').onclick = loadReinforceSelection;
+        document.getElementById('reinforceForm').onsubmit = event => {
+          event.preventDefault();
+          const status = document.getElementById('reinforceStatus');
+          try {
+            const item = {
+              native: document.getElementById('reinforceNative').value,
+              target: document.getElementById('reinforceTarget').value,
+              nativeText: document.getElementById('reinforceNativeText').value,
+              targetText: document.getElementById('reinforceTargetText').value,
+            };
+            validReinforceItem(item);
+            item.nativeText = item.nativeText.trim();
+            item.targetText = item.targetText.trim();
+            const items = readReinforce();
+            if (items.some(entry => reinforceKey(entry) === reinforceKey(item))) {
+              status.textContent = 'This phrase is already marked.';
+              return;
+            }
+            writeReinforce([...items, item]);
+            document.getElementById('reinforceForm').reset();
+            status.textContent = 'Phrase added.';
+            renderReinforce();
+            syncReinforceMark();
+          } catch (error) { status.textContent = `Unable to add: ${error.message}`; }
+        };
+        window.addEventListener('storage', event => {
+          if (event.key !== REINFORCE_STORAGE_KEY && event.key !== null) return;
+          syncReinforceMark();
+          if (!document.getElementById('loadReinforcePage').hidden) renderReinforce();
         });
 
         document.querySelectorAll('.mode-option').forEach((button) => {
@@ -11589,6 +11878,11 @@
           if (isIntensiveMode()) stopIntensivePractice();
           ensureParsed();
           if (isIntensiveMode()) enterIntensiveChallengeMode();
+          else {
+            currentIndex = parsedRows.length ? Math.max(0, Math.min(currentIndex, parsedRows.length - 1)) : -1;
+            setPhraseTexts(parsedRows[currentIndex]);
+            applyShowVisibility();
+          }
           saveConfig();
         };
 

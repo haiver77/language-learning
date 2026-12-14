@@ -15,7 +15,7 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 2.1. **Frases** (`main.main-view`, `#row-phrases`, `#phrasesView`): dos líneas reutilizables (`.phrase-line[data-pos="1"]` y `[data-pos="2"]`), cada una con etiqueta de idioma (`#lang-tag-1`, `#lang-tag-2`), texto (`#text-1`, `#text-2`) y botón de reproducción individual (`#replay-1`, `#replay-2`). En Manual Mode, un clic/toque en el espacio vacío de `main.main-view` alterna temporalmente la visibilidad de la línea 2 (Target Language); no cambia las preferencias `#show-1`/`#show-2`. Al mostrar otra frase, se restablece la visibilidad elegida en esas preferencias. Un arrastre horizontal de derecha a izquierda iniciado en ese espacio avanza como `#btnNextPhrase` y no alterna la tarjeta. Durante una sesión activa de Escritura/dictado, las líneas conservan la visibilidad de `#show-1` y `#show-2`: se muestra cada línea marcada y se oculta cada línea desmarcada. Los cambios en estas casillas se aplican de inmediato. Las líneas visibles usan el diseño compacto sobre la tarjeta de respuesta; al detener la sesión o cambiar de modo se conserva la visibilidad configurada.
 
 2.2. **Paneles de práctica condicionales**:
-- Speaking: `#speakingPracticePanel` (`.speaking-practice-panel`), con tarjeta generada al activar el modo; muestra la cantidad de frases practicadas hoy, progreso, transcripción, estado, contador de silencio y aviso de celebración.
+- Speaking: `#speakingPracticePanel` (`.speaking-practice-panel`), con tarjeta generada al activar el modo; muestra la casilla **Mark to reinforce** (`#sp-reinforce`) y su estado (`#sp-reinforce-status`), la cantidad de frases practicadas hoy, progreso, transcripción, estado, contador de silencio y aviso de celebración.
 - Escritura/dictado: `#writingPracticePanel` (`.writing-practice-panel`), con tarjeta generada al activar el modo; muestra progreso, puntuación, estado, avance y campo de respuesta (`#wr-input-host`). Mientras la práctica está activa, las frases actuales seleccionadas mediante `#show-1` y `#show-2` ocupan el espacio superior con diseño compacto, y la vista se ajusta al área visible al abrirse el teclado del teléfono (usa VisualViewport cuando está disponible y el alto de ventana como alternativa); el campo y los controles de transporte permanecen accesibles.
 - Ambos contenedores están vacíos hasta que se representa el modo correspondiente y utilizan la clase `visible` cuando se muestran.
 
@@ -61,7 +61,7 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 
 ## 7. Carga de frases y cursos
 
-7.1. **Selector de fuente** (`[data-panel="load"]`, `#loadOptions`): tarjetas `button[data-load-target]` para archivo (`file`), generación mediante prompt (`ai`), conjuntos predefinidos (`predefined`) y cursos (`courses`). Cada destino está asociado con su sección mediante `aria-controls`.
+7.1. **Selector de fuente** (`[data-panel="load"]`, `#loadOptions`): tarjetas `button[data-load-target]` para archivo (`file`), generación mediante prompt (`ai`), conjuntos predefinidos (`predefined`), frases marcadas (`reinforce`) y cursos (`courses`). Cada destino está asociado con su sección mediante `aria-controls`.
 
 7.2. **Prompt** (`#loadAiPage[data-load-screen="ai"]`, inicialmente `hidden`): retorno (`[data-load-back]`), tema (`#aiTopic`), nivel (`#aiLevel`), cantidad (`#aiQuantity`), mínimo de palabras (`#aiMinWords`), token (`#openaiToken`), carga (`#btnLoadAI`) y estado (`#aiStatus`).
 
@@ -76,6 +76,8 @@ Este inventario describe la interfaz implementada en `index.html`. Distingue la 
 - Tipo de práctica: opciones `data-action="choose-practice-type"` y aplicación `data-action="apply-practice-type"`.
 
 7.6. **Estados de carga**: mensajes como `Loading…` o `Loading courses…` se presentan en sus áreas de estado correspondientes (por ejemplo, `#aiStatus`, `#coursesStatus` o `#fileLoadStatus`); la estructura examinada no define una pantalla de carga global independiente.
+
+7.7. **Marked to reinforce** (`#loadReinforcePage`): retorno, selectores de idioma (`#reinforceNative`, `#reinforceTarget`), estado (`#reinforceStatus`), selección total/parcial (`#reinforceSelectAll`, `#reinforceDeselectAll`), lista con casillas y botones de eliminación (`#reinforceList`), carga (`#reinforceLoad`) y formulario de adición con ambas frases (`#reinforceForm`).
 
 ## 8. Visor CSV
 
