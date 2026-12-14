@@ -6,6 +6,7 @@ Definiciones breves de los términos que aparecen en la aplicación. Los rótulo
 - **Almacenamiento local**: datos guardados en el navegador para este origen; no se sincronizan entre dispositivos. Las preferencias generales, el progreso de cursos y la actividad usan `localStorage`; los recursos de cursos descargados se guardan en IndexedDB. Véase [Almacenamiento local](./local_storage.md).
 - **Auto Mode**: modo que reproduce frases automáticamente con un intervalo configurable y puede elegirlas al azar.
 - **Categoría de unidad**: dato opcional de una unidad de curso que se muestra en sus tarjetas y detalles. Véase [Funcionalidad de cursos](./cursos.md).
+- **Choose Random Unit**: acción que abre los detalles de una unidad aleatoria del curso mostrado sin seleccionarla ni iniciar la práctica. Véase [Funcionalidad de cursos](./cursos.md).
 - **Course Settings**: ajustes de cursos para los umbrales de dominio del vocabulario y los reintentos forzados de Intensive Challenge. Véase [Funcionalidad de cursos](./cursos.md).
 - **CSV**: archivo de texto con las frases cargadas en la aplicación. En cursos, los CSV de lecciones contienen dos columnas —idioma nativo y destino— separadas por punto y coma y sin encabezado. Véase [Funcionalidad de cursos](./cursos.md).
 - **Current**: indicador de la tarjeta del curso y la unidad del par seleccionado actualmente; no indica por sí solo qué sesión quedó guardada.

@@ -3183,6 +3183,9 @@
       gap: 8px;
       align-items: stretch;
     }
+    #coursesContent[data-course-screen="details"] > .course-actions {
+      margin-top: 12px;
+    }
     #coursesContent[data-course-screen="details"] .course-unit-card {
       min-width: 0;
       padding: 10px;
@@ -10220,7 +10223,10 @@
             </div>
           </section>
           <div class="course-card-top"><h3>Course units</h3><span>${course.units.length} · numeric order</span></div>
-          <div class="course-unit-list">${units.join('')}</div>`;
+          <div class="course-unit-list">${units.join('')}</div>
+          <div class="course-actions">
+            <button type="button" class="course-action" data-action="random-unit" data-course-id="${escapeCourseHtml(course.id)}">Choose Random Unit</button>
+          </div>`;
         updateCourseContext();
       }
 
@@ -11628,6 +11634,12 @@
               await startCourseUnit(courseId, unitId, false, null, selectedFocusWords);
             }
             else if (action === 'unit-details') await openUnitDetails(courseId, unitId);
+            else if (action === 'random-unit') {
+              const course = findCourse(courseId);
+              if (!course) throw new Error(`Course ${courseId} is not available.`);
+              const unit = course.units[pickRandomIndex(course.units.length)];
+              await openUnitDetails(courseId, unit.id);
+            }
             else if (action === 'unit-tab') {
               courseTab = actionButton.dataset.tab;
               await renderUnitDetails(courseId || courseState.selectedCourseId, unitId || courseState.selectedUnitId);
