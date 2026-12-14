@@ -1,6 +1,6 @@
 # Mark to reinforce
 
-En **Speaking Practice**, la casilla **Mark to reinforce** guarda automáticamente la frase actual para el par ordenado de idioma nativo y destino; desmarcarla la elimina. La casilla sigue la frase, los datos y el par activos, incluso en cursos. Cada combinación exacta de ambos textos y ambos idiomas, sin espacios exteriores, se guarda una sola vez.
+En **Manual Mode** y **Speaking Practice**, la casilla **Mark to reinforce** aparece debajo de la sección de práctica y encima de los controles de navegación de frases. Guarda automáticamente la frase actual para el par ordenado de idioma nativo y destino; desmarcarla la elimina. La casilla sigue la frase, los datos y el par activos, incluso en cursos, y permanece oculta en los demás modos. Cada combinación exacta de ambos textos y ambos idiomas, sin espacios exteriores, se guarda una sola vez.
 
 En **Load Phrases > Marked to reinforce**, los selectores comienzan con el par activo; cambiarlos solo cambia la colección mostrada. Selecciona frases individualmente o usa **Select all** y **Deselect all**. **Load phrases** requiere al menos una selección: reemplaza todo el CSV, aplica el par elegido, deselecciona curso y unidad y abre una sesión independiente. El progreso y las sesiones guardadas de cursos, incluida su posición, permanecen disponibles para reanudarlas; una recarga restaura la nueva sesión sin reactivar la anterior.
 

@@ -3450,6 +3450,10 @@
         </section>
         <div id="speakingPracticePanel" class="speaking-practice-panel" aria-live="polite"></div>
         <div id="writingPracticePanel" class="writing-practice-panel" aria-live="polite"></div>
+        <div id="reinforceControl" hidden>
+          <label class="reinforce-mark"><input type="checkbox" id="sp-reinforce"> Mark to reinforce</label>
+          <div id="sp-reinforce-status" class="status" role="status" aria-live="polite"></div>
+        </div>
 
         <div class="transport-bar" aria-label="Phrase controls">
           <label class="toggle-pill is-on" for="randomToggle" title="Random mode active: random phrase selection" aria-label="Toggle random phrase order">
@@ -6316,6 +6320,9 @@
 
       function renderModePanel() {
         const m = els.modeSelect.value;
+        const reinforceControl = document.getElementById('reinforceControl');
+        if (reinforceControl) reinforceControl.hidden = !['Manual Mode', 'Speaking Practice Mode'].includes(m);
+        syncReinforceMark();
         updateModeTitle();
         document.querySelectorAll('.mode-option').forEach((item) => {
           item.classList.toggle('active', item.dataset.mode === m);
@@ -6441,8 +6448,6 @@
           hostPanel.innerHTML = `
             ${buildSpeakingCloudBackdrop('sp')}
             <div class="panel-title">Live transcription and scoring</div>
-            <label class="reinforce-mark"><input type="checkbox" id="sp-reinforce"> Mark to reinforce</label>
-            <div id="sp-reinforce-status" class="status" role="status" aria-live="polite"></div>
             <div class="speaking-reward-row">
               <div class="speaking-daily-count" role="group" aria-label="Phrases practiced today">
                 ${buildSpeakingDailyCountIcon()}
@@ -6464,8 +6469,6 @@
             </div>
           `;
           if (host) host.appendChild(hostPanel);
-          hostPanel.querySelector('#sp-reinforce').onchange = event => changeReinforceMark(event.target);
-          syncReinforceMark();
           host.classList.add('visible');
           initCollapsiblePanels();
 
@@ -11095,6 +11098,8 @@
         const sheet = document.getElementById('bottomSheet');
         const sheetBackdrop = document.getElementById('sheetBackdrop');
         const navItems = document.querySelectorAll('.nav-item');
+        const reinforceCheckbox = document.getElementById('sp-reinforce');
+        if (reinforceCheckbox) reinforceCheckbox.onchange = event => changeReinforceMark(event.target);
         bindManualPhraseGestures();
         const fullPageSheets = new Set(['practice', 'statistics', 'settings', 'load', 'csv']);
         const settingsPanel = document.getElementById('settingsPanel');
