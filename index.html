@@ -5784,7 +5784,8 @@
       async function speakCurrentRowSequence(sessionToken, row, onSpeechError = null, courseReadSequenceOverride = null) {
         // Gather settings per slot
         const mode = els.modeSelect?.value;
-        const usesReadAloudPreferences = mode === 'Speaking Practice Mode' || mode === 'Writing Practice Mode';
+        const usesReadAloudPreferences = mode === 'Manual Mode' ||
+          mode === 'Speaking Practice Mode' || mode === 'Writing Practice Mode';
         const courseReadSequence = courseReadSequenceOverride ||
           (usesReadAloudPreferences ? null : getCourseNativeTargetReadSequence());
         const readSlots = courseReadSequence?.readSlots || {
@@ -5873,7 +5874,7 @@
         }, hardTimeoutMs);
 
         // Fallback poll: only used if onend/onerror never fire. It waits for
-        // speech to actually start, then for silence, so it can't resolve early.
+        // speech to start, then for the queue to empty and remain silent.
         // The normal path resolves immediately via onend (see below).
         let startedSpeaking = false;
         let lastSpeakingFalse = null;
@@ -5882,7 +5883,7 @@
           if (speechSynthesis.speaking) {
             startedSpeaking = true;
             lastSpeakingFalse = null;
-          } else if (startedSpeaking) {
+          } else if (startedSpeaking && !speechSynthesis.pending) {
             if (lastSpeakingFalse == null) lastSpeakingFalse = performance.now();
             if (performance.now() - lastSpeakingFalse >= 300) {
               clearInterval(poll);

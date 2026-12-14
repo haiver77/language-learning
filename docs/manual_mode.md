@@ -15,7 +15,7 @@
 
 ## Controles
 
-- **Start** reproduce la fila seleccionada conforme a las preferencias de lectura y continúa automáticamente por las demás filas. Al terminar cada lectura, pasa a la siguiente sin una pausa configurable; al terminar la última, vuelve a la primera. Si no hay idiomas marcados en **Read Aloud Languages**, Start muestra la frase actual y activa la vista de práctica enfocada, pero no inicia un ciclo ni avanza automáticamente. La navegación sigue disponible mediante gestos, **Next** y **Previous**. Si después se marca un idioma y se pulsa Start, comienza la reproducción continua. Si ya hay reproducción continua activa, otro Start no inicia un segundo ciclo.
+- **Start** reproduce la fila seleccionada conforme a las preferencias de lectura y continúa automáticamente por las demás filas. Si están marcados ambos idiomas, lee primero el de la primera columna y después el de la segunda; solo pasa a la siguiente fila cuando terminan todas las locuciones seleccionadas. Al terminar la última fila, vuelve a la primera. Si no hay idiomas marcados en **Read Aloud Languages**, Start muestra la frase actual y activa la vista de práctica enfocada, pero no inicia un ciclo ni avanza automáticamente. La navegación sigue disponible mediante gestos, **Next** y **Previous**. Si después se marca un idioma y se pulsa Start, comienza la reproducción continua. Si ya hay reproducción continua activa, otro Start no inicia un segundo ciclo.
 - **Stop** detiene la reproducción continua para que no avance a otra fila al terminar la lectura actual y sale de la vista de práctica enfocada. No interrumpe por sí mismo el audio que ya se está leyendo.
 - El botón de reproducción junto a cada idioma vuelve a leer ese idioma de la fila seleccionada, aunque esté oculto o no esté marcado en **Read Aloud Languages**. La repetición usa la voz, velocidad y tono configurados y no cancela una lectura en curso.
 - **First**, **Previous** y **Next** muestran la fila correspondiente y leen sus idiomas seleccionados en **Read Aloud Languages**. Con **Random** desactivado, Previous y Next recorren las filas secuencialmente y vuelven al extremo opuesto al pasar del inicio o del final. Con **Random** activado, Previous y Next seleccionan una fila al azar; la selección puede repetir la fila actual. **First** siempre muestra la primera fila.
@@ -30,7 +30,7 @@
 ## Sesiones de curso
 
 - Durante una sesión de curso, Random queda desactivado y no se puede activar; la reproducción continua y la navegación con Previous/Next siguen el orden secuencial de la sesión.
-- Si está marcada la lectura del idioma nativo del curso, la reproducción de la fila lee únicamente ese idioma. Si no está marcada, se aplican las preferencias generales de **Read Aloud Languages**.
+- Igual que fuera de un curso, **Read Aloud Languages** determina qué idiomas se leen: si ambos están marcados, se leen en orden de primera a segunda columna, y la fila siguiente no comienza hasta que terminan todas las locuciones seleccionadas. La selección no se limita al idioma nativo del curso.
 - Al avanzar con **Next** o al pasar automáticamente a la fila siguiente después de reproducirla, la aplicación registra la frase completada: suma la actividad diaria y, si la frase tiene vocabulario asociado, una práctica para esa palabra del curso. Repetir audio, ir a **First** o **Previous** no completa por sí solo la frase actual.
 
 ## Límites de la sesión
