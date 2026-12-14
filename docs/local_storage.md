@@ -11,6 +11,7 @@ Guarda preferencias generales de práctica y la sesión de frases que se está u
 | `lang1`, `lang2` | Códigos de los idiomas seleccionados para las dos columnas. |
 | `show`, `read`, `voices` | Objetos indexados por código de idioma. Guardan, respectivamente, si se muestra cada columna, si se lee en voz alta y la voz de síntesis seleccionada. Las preferencias de `read` se conservan por idioma; cambiar el par de idiomas con un curso seleccionado restaura las preferencias existentes. Ambas casillas de lectura permanecen habilitadas y sus cambios siguen guardándose por idioma. |
 | `rate`, `pitch` | Velocidad y tono de la voz. |
+| `manualPhraseTransitionDelaySeconds` | Espera entera no negativa, en segundos, entre el fin de todas las lecturas seleccionadas y el avance automático en Manual Mode continuo. Valor inicial: 0; si falta en una configuración antigua se restaura como 0. |
 | `font` | Tamaño de fuente de las frases. |
 | `themeDark`, `visualTheme` | Tema claro/oscuro y tema visual seleccionado. |
 | `mode`, `randomEnabled` | Modo de práctica y opción de orden aleatorio. |
@@ -23,7 +24,7 @@ Guarda preferencias generales de práctica y la sesión de frases que se está u
 | `speakingMin`, `speakingWait`, `speakingAfterMin`, `speakingCelebrationSeconds` | Umbral de similitud, espera por silencio, espera adicional y duración de la celebración de Speaking Practice. |
 | `speakingSoundSelections` | Selección de sonido para los eventos `success`, `incorrect`, `transition` y `listening`, compartidos por las tres prácticas orales. Las selecciones actuales usan `0` para **None**, `{ "kind": "prototype", "category": ..., "variant": 1–6 }` para los 18 cues de práctica, o `{ "kind": "independent", "id": ... }` para un sonido independiente. Los valores numéricos heredados `0–6` siguen aceptándose y se interpretan con la categoría asociada al evento antiguo. Los valores iniciales (Party Comet, Glass Pour, Lantern Dance y Crystal burst, respectivamente) se usan cuando falta una selección o esta es inválida; una selección guardada explícitamente, incluida **None**, se conserva. Si falta `listening` en datos existentes se usa **Crystal burst**. |
 
-Las preferencias se guardan al cambiar los controles relacionados. La selección de un conjunto predefinido también guarda su identificador y el CSV cargado. El contenido CSV, incluidas frases generadas con IA, queda persistido cuando se ejecuta un guardado de configuración; la carga de IA por sí sola no guarda inmediatamente ese contenido.
+Las preferencias se guardan al cambiar los controles relacionados. La espera de transición de Manual Mode se configura en Speaking Recognition Options, pero solo afecta a la reproducción continua de Manual Mode. La selección de un conjunto predefinido también guarda su identificador y el CSV cargado. El contenido CSV, incluidas frases generadas con IA, queda persistido cuando se ejecuta un guardado de configuración; la carga de IA por sí sola no guarda inmediatamente ese contenido.
 
 ## `language_reinforce_v1`
 

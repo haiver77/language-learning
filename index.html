@@ -3924,6 +3924,11 @@
                   <p class="speaking-option-description">Duration of the success animation.</p>
                   <div class="settings-stepper"><button type="button" data-step-target="sp-celebration-settings" data-step="-1" aria-label="Decrease match celebration time">−</button><input type="number" id="sp-celebration-settings" min="0.5" max="10" step="0.1" value="1.2" /><button type="button" data-step-target="sp-celebration-settings" data-step="1" aria-label="Increase match celebration time">+</button></div>
                 </div>
+                <div class="speaking-option-card">
+                  <div class="speaking-option-heading"><label for="manual-phrase-transition-delay">Phrase transition delay (Manual mode)</label></div>
+                  <p class="speaking-option-description">Wait after all enabled Read Aloud Languages finish before the next phrase in Manual Mode continuous playback. Does not affect manual navigation or other modes.</p>
+                  <div class="settings-stepper"><button type="button" data-step-target="manual-phrase-transition-delay" data-step="-1" aria-label="Decrease phrase transition delay">−</button><input type="number" id="manual-phrase-transition-delay" min="0" step="1" value="0" /><button type="button" data-step-target="manual-phrase-transition-delay" data-step="1" aria-label="Increase phrase transition delay">+</button></div>
+                </div>
                 <div class="speaking-option-card speaking-sounds-card">
                   <div class="speaking-option-heading"><span class="speaking-option-heading-label">Pronunciation sounds</span><svg class="speaking-sounds-mark" viewBox="0 0 40 22" aria-hidden="true" focusable="false"><path d="M1 11h5l4-7 5 14 5-18 5 20 5-12 4 3h5" /></svg></div>
                   <p class="speaking-option-description">Choose a sound for each moment in speaking practice. Changes save automatically.</p>
@@ -3931,7 +3936,7 @@
                   <div class="speaking-sound-summary" id="speakingSoundSummary"></div>
                   <p class="speaking-sound-status" id="speaking-sound-status" role="status" aria-live="polite"></p>
                 </div>
-                <p class="settings-detail-description">Changes apply to Speaking Practice, Intensive Challenge, and Intensive Memorization.</p>
+                <p class="settings-detail-description">Recognition and pronunciation sound options apply to Speaking Practice, Intensive Challenge, and Intensive Memorization.</p>
               </div>
             </section>
 
@@ -4107,6 +4112,7 @@
         speakingWait: document.getElementById('sp-wait-settings'),
         speakingAfterMin: document.getElementById('sp-after-min-settings'),
         speakingCelebration: document.getElementById('sp-celebration-settings'),
+        manualPhraseTransitionDelay: document.getElementById('manual-phrase-transition-delay'),
         visualThemeChoices: document.getElementById('visualThemeChoices'),
         activeThemeName: document.getElementById('activeThemeName'),
         themeSaveStatus: document.getElementById('themeSaveStatus'),
@@ -4161,7 +4167,7 @@
       let phraseSessionId = 0;           // Monotonic token
       let autoTimer = null;              // Auto mode interval
       let autoPracticeActive = false;
-      let manualPlaybackLoop = { active: false };
+      let manualPlaybackLoop = { active: false, generation: 0, delayTimer: null, delayResolve: null };
       let manualPracticeActive = false;
       const DEFAULT_SPEAKING_CELEBRATION_SECONDS = 1.2;
       const MIN_SPEAKING_CELEBRATION_SECONDS = 0.5;
@@ -5642,6 +5648,7 @@
             speakingWait: getSpeechSilenceWaitSeconds(),
             speakingAfterMin: getSpeakingAfterMinSeconds(),
             speakingCelebrationSeconds: speakingPractice.celebrationSeconds,
+            manualPhraseTransitionDelaySeconds: getManualPhraseTransitionDelaySeconds(),
             speakingSoundSelections: { ...speakingSoundSelections },
             independentSession,
           };
@@ -5710,6 +5717,9 @@
           }
           if (cfg.speakingCelebrationSeconds != null) {
             speakingPractice.celebrationSeconds = normalizeSpeakingCelebrationSeconds(cfg.speakingCelebrationSeconds);
+          }
+          if (cfg.manualPhraseTransitionDelaySeconds != null && els.manualPhraseTransitionDelay) {
+            els.manualPhraseTransitionDelay.value = normalizeManualPhraseTransitionDelaySeconds(cfg.manualPhraseTransitionDelaySeconds);
           }
           if (cfg.speakingSoundSelections && typeof cfg.speakingSoundSelections === 'object') {
             for (const type of Object.keys(speakingSoundSelections)) {
@@ -6075,8 +6085,25 @@
         return Promise.resolve();
       }
 
+      function normalizeManualPhraseTransitionDelaySeconds(value) {
+        const seconds = Number(value);
+        return Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+      }
+
+      function getManualPhraseTransitionDelaySeconds() {
+        return normalizeManualPhraseTransitionDelaySeconds(els.manualPhraseTransitionDelay?.value);
+      }
+
       function stopManualPlaybackLoop() {
         manualPlaybackLoop.active = false;
+        manualPlaybackLoop.generation += 1;
+        if (manualPlaybackLoop.delayTimer !== null) {
+          clearTimeout(manualPlaybackLoop.delayTimer);
+          manualPlaybackLoop.delayTimer = null;
+        }
+        const resolveDelay = manualPlaybackLoop.delayResolve;
+        manualPlaybackLoop.delayResolve = null;
+        if (resolveDelay) resolveDelay();
         syncPracticeFocusMode();
       }
 
@@ -6085,8 +6112,9 @@
         if (!parsedRows.length) return;
         if (manualPlaybackLoop.active) return;
         manualPlaybackLoop.active = true;
+        const generation = ++manualPlaybackLoop.generation;
 
-        while (manualPlaybackLoop.active) {
+        while (manualPlaybackLoop.active && generation === manualPlaybackLoop.generation) {
           if (currentIndex < 0) currentIndex = 0;
           let row = parsedRows[currentIndex];
           if (!row) {
@@ -6098,7 +6126,22 @@
           setPhraseTexts(row);
           applyShowVisibility();
           await speakCurrentRowSequence(++phraseSessionId, row);
-          if (!manualPlaybackLoop.active) break;
+          if (!manualPlaybackLoop.active || generation !== manualPlaybackLoop.generation) break;
+
+          const delayMs = getManualPhraseTransitionDelaySeconds() * 1000;
+          if (delayMs > 0) {
+            await new Promise(resolve => {
+              manualPlaybackLoop.delayResolve = resolve;
+              manualPlaybackLoop.delayTimer = setTimeout(() => {
+                if (generation === manualPlaybackLoop.generation) {
+                  manualPlaybackLoop.delayTimer = null;
+                  manualPlaybackLoop.delayResolve = null;
+                }
+                resolve();
+              }, delayMs);
+            });
+            if (!manualPlaybackLoop.active || generation !== manualPlaybackLoop.generation) break;
+          }
 
           const nextIndex = getRandomSelectionEnabled()
             ? pickRandomIndex(parsedRows.length)
@@ -6106,8 +6149,10 @@
           setCoursePhraseIndex(nextIndex, true);
         }
 
-        manualPlaybackLoop.active = false;
-        syncPracticeFocusMode();
+        if (generation === manualPlaybackLoop.generation) {
+          manualPlaybackLoop.active = false;
+          syncPracticeFocusMode();
+        }
       }
 
       // Jump to the first phrase and display/speak it in the existing visualizers.
@@ -6155,7 +6200,7 @@
 
       function initCollapsiblePanels() {
         document.querySelectorAll('.sheet .panel').forEach((panel) => {
-          const header = panel.querySelector('.panel-title');
+          const header = Array.from(panel.children).find((child) => child.matches('.panel-title'));
           if (!header || header.dataset.collapsibleBound === 'true') return;
 
           header.dataset.collapsibleBound = 'true';
@@ -11864,6 +11909,12 @@
             }
             speakingPractice.celebrationSeconds = normalizeSpeakingCelebrationSeconds(els.speakingCelebration.value);
             els.speakingCelebration.value = speakingPractice.celebrationSeconds.toFixed(1);
+            saveConfig();
+          };
+        }
+        if (els.manualPhraseTransitionDelay) {
+          els.manualPhraseTransitionDelay.oninput = () => {
+            els.manualPhraseTransitionDelay.value = normalizeManualPhraseTransitionDelaySeconds(els.manualPhraseTransitionDelay.value);
             saveConfig();
           };
         }

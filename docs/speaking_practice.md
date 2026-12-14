@@ -78,6 +78,7 @@ In a course session, this successful transition increments the associated vocabu
 - `Min. Similarity (%)` accepts integer values from 50 to 100.
 - `Silence Wait (sec)` is at least 1 second.
 - `Wait After Reach Min. Similarity (sec)` is at least 0 seconds; zero means no delayed wait for rule 2.
+- **Phrase transition delay (Manual mode)** is also located in **Settings > Speaking Recognition Options**, but applies exclusively to Manual Mode continuous playback. It does not delay Speaking Practice or the other speaking modes.
 - `Match celebration time (sec)` accepts values from 0.5 to 10 seconds in 0.1-second increments, defaults to 1.2 seconds, and is persisted in browser local storage.
 - Speaking-practice settings are persisted in browser local storage. The similarity, silence, and after-minimum controls are also shared with the Speaking Practice panel.
 - Changing **Target Language** in **Settings > Languages** changes the language used for subsequent practice.

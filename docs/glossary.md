@@ -27,6 +27,7 @@ Definiciones breves de los términos que aparecen en la aplicación. Los rótulo
 - **Native-Only Repetitions**: ajuste de Intensive Memorization que determina cuántos intentos de recuerdo se hacen mostrando solo la frase en idioma nativo.
 - **Nivel de dominio**: estado calculado a partir de las prácticas de una palabra: Sin practicar, Conocida, En aprendizaje, Aprendida o Mastered. Véase [Funcionalidad de cursos](./cursos.md).
 - **Phrases per day**: meta diaria de frases completadas, configurable en Settings y utilizada por las vistas de actividad.
+- **Phrase transition delay (Manual mode)**: espera, configurada en Speaking Recognition Options, después de leer los idiomas habilitados y antes de avanzar a la siguiente frase durante la reproducción continua de Manual Mode. No afecta a la navegación manual ni a otros modos. Véase [Manual Mode](./manual_mode.md).
 - **Practice Format**: formato de curso que especifica qué filas de las lecciones forman la sesión; no es lo mismo que el modo de práctica, que define cómo se ejercitan las frases. Véase [Funcionalidad de cursos](./cursos.md).
 - **Practice mode**: forma de practicar las frases, como Manual Mode, Speaking Practice, Intensive Challenge, Intensive Memorization, Dictate Practice o Auto Mode.
 - **Progreso de curso**: recuento global por idioma y palabra de prácticas completadas y pronunciaciones correctas; se comparte entre cursos y unidades en el mismo navegador. Véase [Funcionalidad de cursos](./cursos.md).
