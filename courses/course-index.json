@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "cd5385f737108f11852f1ead914ab21ec6660c82",
+  "revision": "8d5d4367834312fb7711b3696482ab019621516c",
   "courses": [
     {
       "id": "ESEN-Participar_conversaciones_cotidianas",
@@ -18,6 +18,30 @@
         "Unit_11",
         "Unit_12",
         "Unit_13"
+      ]
+    },
+    {
+      "id": "ESEN-Vocabulario_bíblico",
+      "units": [
+        "Unit_1",
+        "Unit_2",
+        "Unit_3",
+        "Unit_4",
+        "Unit_5",
+        "Unit_6",
+        "Unit_7",
+        "Unit_8",
+        "Unit_9",
+        "Unit_10",
+        "Unit_11",
+        "Unit_12",
+        "Unit_13",
+        "Unit_14",
+        "Unit_15",
+        "Unit_16",
+        "Unit_17",
+        "Unit_18",
+        "Unit_19"
       ]
     },
     {
