@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "8d5d4367834312fb7711b3696482ab019621516c",
+  "revision": "4a4c9a3566919e36b34928ec25b078c558115a8b",
   "courses": [
     {
       "id": "ESEN-Participar_conversaciones_cotidianas",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "id": "ESEN-Vocabulario_bíblico",
+      "id": "ESEN-Vocabulario_biblico",
       "units": [
         "Unit_1",
         "Unit_2",
