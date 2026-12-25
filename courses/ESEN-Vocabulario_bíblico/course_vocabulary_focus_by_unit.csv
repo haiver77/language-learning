@@ -1,0 +1,588 @@
+unit;vocabulary_focus;native
+Unit_1;Blessings;Bendiciones
+Unit_1;Holy Spirit;Espíritu Santo
+Unit_1;Rewards;Recompensas / Galardones
+Unit_1;Angels;Ángeles
+Unit_1;Repent;Arrepentirse
+Unit_1;Promises of God;Promesas de Dios
+Unit_1;Fear of the Lord;Temor de Dios / del Señor
+Unit_1;Sanctified;Santificado
+Unit_1;The Almighty;El Todopoderoso
+Unit_1;Free will;Libre albedrío
+Unit_1;Omniscient;Omnisciente
+Unit_1;Redemptive providence;Providencia redentora
+Unit_1;Sovereign decision;Decisión soberana
+Unit_1;Persuade;Persuadir / Convencer
+Unit_1;Rebellious;Rebelde
+Unit_1;Revere;Reverenciar / Venerar
+Unit_1;Bow before;Inclinarse / Postrarse
+Unit_1;Many are called and few are chosen;Muchos son los llamados y pocos los escogidos
+Unit_1;Before the foundation of the world;Antes de la fundación del mundo
+Unit_1;Book of life;Libro de la vida
+Unit_1;Chosen ones;Los escogidos / Elegidos
+Unit_1;Divine grace;Gracia divina
+Unit_1;True gospel;El verdadero evangelio
+Unit_1;True path;El camino verdadero
+Unit_1;Belong to God;Pertenecer a Dios
+Unit_1;Supply all their needs;Suplir nuestras necesidades
+Unit_1;Lord of Hosts;Señor de los Ejércitos
+Unit_1;Be born of water and the spirit;Nacer de agua y del Espíritu
+Unit_1;Most assuredly;De cierto, de cierto / Con toda seguridad
+Unit_1;Kingdom of God;Reino de Dios
+Unit_1;Savior;Salvador
+Unit_1;Forerunner of salvation;Precursor / Pionero de la salvación
+Unit_1;God made man;Dios hecho hombre
+Unit_1;Fountain of water of everlasting life;Fuente de agua de vida eterna
+Unit_1;Pure gospel;Evangelio puro
+Unit_1;Abide;Morar / Habitar / Permanecer
+Unit_1;Shepherd;Pastorear / Guiar
+Unit_1;Ascend to heaven;Ascender al cielo
+Unit_1;Come down from heaven;Descender del cielo
+Unit_1;Serpent in the wilderness;Serpiente en el desierto
+Unit_1;Samaritan woman;Mujer samaritana
+Unit_2;Humankind;Humanidad
+Unit_2;Soul;Alma
+Unit_2;Spirit;Espíritu
+Unit_2;Breath of life;Aliento de vida
+Unit_2;Conscience;Conciencia (voz interior que distingue el bien del mal)
+Unit_2;Consciousness;Conciencia (estado de estar despierto y darse cuenta de las cosas)
+Unit_2;Conceptualization;Conceptualización
+Unit_2;Matter;Materia
+Unit_2;Eternity;Eternidad
+Unit_2;Torment;Tormento / Sufrimiento
+Unit_2;Dwelling;Morada / Habitación
+Unit_2;Perish;Perecer / Morir
+Unit_2;Prolong life;Prolongar la vida
+Unit_2;Everlasting life;Vida eterna
+Unit_2;Springs of the sea;Manantiales / Fuentes del mar
+Unit_2;Depths;Las profundidades / Abismo
+Unit_2;Gates of death;Puertas de la muerte
+Unit_2;Shadow of death;Sombra de muerte
+Unit_2;Breadth of the earth;Anchura / Amplitud de la tierra
+Unit_2;Dwelling of light and darkness;Morada de la luz y las tinieblas
+Unit_2;Overflow;Desbordarse
+Unit_2;Mysteries of God;Misterios de Dios
+Unit_2;Dust;Polvo (volver al polvo)
+Unit_2;Exist in spirit;Existir en espíritu
+Unit_2;Return to God;Volver a Dios
+Unit_3;Proverb;Proverbio
+Unit_3;Commandment;Mandamiento
+Unit_3;Psalms;Salmos
+Unit_3;Doctrine;Doctrina
+Unit_3;Scriptures;Escrituras
+Unit_3;Sabbath;Día de reposo / Sábado
+Unit_3;Wisdom;Sabiduría
+Unit_3;Beatitudes;Bienaventuranzas
+Unit_3;Understanding;Entendimiento
+Unit_3;Sand on the seashore;Arena a la orilla del mar
+Unit_3;Ecclesiastes;Eclesiastés
+Unit_3;Song of Solomon;Cantar de los Cantares
+Unit_3;Foolish man;Hombre necio
+Unit_3;Wise man;Hombre sabio
+Unit_3;First Kings;Primer libro de Reyes
+Unit_3;Moderation;Moderación / Mesura
+Unit_3;Moderate;Moderado / Mesurado
+Unit_3;Balanced;Equilibrado / Balanceado
+Unit_3;Overly righteous;Excesivamente justo
+Unit_3;Overly wise;Excesivamente sabio
+Unit_3;Overconfident;Exceso de confianza / Confiado de más
+Unit_3;Strict;Estricto / Riguroso
+Unit_3;Harsh;Duro / Severo
+Unit_3;Inhumane;Inhumano / Despiadado
+Unit_3;Flexible;Flexible
+Unit_3;Flexibility;Flexibilidad
+Unit_3;Lenient;Indulgente
+Unit_3;Tolerant;Tolerante
+Unit_3;Fairness;Equidad / Imparcialidad
+Unit_3;Measured;Medido / Prudente
+Unit_3;Faithful to scripture;Fiel a las Escrituras
+Unit_3;So be it;Así sea / Amén
+Unit_3;Twist the doctrine;Tergiversar / Torcer la doctrina
+Unit_3;Gentiles;Gentiles
+Unit_3;Circumcision;Circuncisión
+Unit_3;Jews;Judíos
+Unit_3;Abolish;Abolir / Anular
+Unit_3;Bible studies;Estudios bíblicos
+Unit_4;Prophecy;Profecía
+Unit_4;Revelations;Revelaciones
+Unit_4;Comeliness;Hermosura / Parecer (bíblico)
+Unit_4;Tender plant;Renuevo / Planta tierna
+Unit_4;Dry ground;Tierra seca
+Unit_4;Cherubim;Querubines
+Unit_4;Four living creatures;Cuatro seres vivientes
+Unit_4;Whirlwind;Torbellino / Viento tempestuoso
+Unit_4;Raging fire;Fuego envolvente / abrasador
+Unit_4;Brightness;Resplandor / Brillo
+Unit_4;Amber;Ámbar
+Unit_4;Likeness;Semejanza / Apariencia
+Unit_4;Calf;Becerro / Ternero
+Unit_4;Ox;Buey
+Unit_4;Representative and symbolic;Representativo y simbólico
+Unit_4;Banners;Estandartes / Banderas
+Unit_4;Israelites;Israelitas
+Unit_4;Besiege;Sitiar / Asediar
+Unit_4;In ruins;En ruinas
+Unit_4;Taken captive;Llevado cautivo
+Unit_4;Plague;Plaga / Peste
+Unit_4;Prophesy;Profetizar
+Unit_4;Sole of the foot;Planta del pie
+Unit_5;Spiritual gifts;Dones espirituales
+Unit_5;Laying on of hands;Imposición de manos
+Unit_5;Gift of healing;Don de sanidad
+Unit_5;Ailment;Dolencia / Enfermedad
+Unit_5;Manifestation;Manifestación
+Unit_5;Speak in tongues;Hablar en lenguas
+Unit_5;Angelic tongues;Lenguas angelicales
+Unit_5;Prophet;Profeta
+Unit_5;Prophetess;Profetisa
+Unit_5;Gift of prophecy;Don de profecía
+Unit_5;Gift of discernment;Don de discernimiento
+Unit_5;Gift of deliverance;Don de liberación
+Unit_5;Spells;Hechizos / Conjuros
+Unit_5;Tormented;Atormentado
+Unit_5;Healings;Sanidades
+Unit_5;Miracles and wonders;Milagros y maravillas / prodigios
+Unit_5;Shepherd;Pastor
+Unit_5;Green pastures;Delicados pastos / Verdes praderas
+Unit_5;Still waters;Aguas de reposo / Tranquilas
+Unit_5;Valley of the shadow of death;Valle de sombra de muerte
+Unit_5;Rod and staff;Vara y cayado
+Unit_5;Incurable diseases;Enfermedades incurables
+Unit_5;Emotional stability;Estabilidad emocional
+Unit_5;Afflict;Afligir / Atormentar
+Unit_6;Witchcraft;Brujería
+Unit_6;Sorcery;Hechicería
+Unit_6;Curses;Maldiciones
+Unit_6;Deliver;Liberar / Librar
+Unit_6;Rebuke;Reprender
+Unit_6;Cast out demons;Echar fuera demonios
+Unit_6;Scorn;Desprecio / Escarnio
+Unit_6;Reproaches;Reproches / Oprobios
+Unit_6;Crown of thorns;Corona de espinas
+Unit_6;Stubbornness;Terquedad / Obstinación
+Unit_6;Hardness of heart;Dureza de corazón
+Unit_6;Archangel;Arcángel
+Unit_6;Contend;Contender / Luchar / Disputar
+Unit_6;Dispute;Disputar / Discutir sobre
+Unit_6;Reviling accusation;Acusación injuriosa / Juicio de maldición
+Unit_6;Condemn;Condenar
+Unit_6;Meddle;Entrometerse / Inmiscuirse
+Unit_6;Fraud;Fraude / Impostor / Engañador
+Unit_6;Agony;Agonía
+Unit_6;The Lord rebuke you;El Señor te reprenda
+Unit_6;Curse;Maldecir
+Unit_6;Unclean spirits;Espíritus inmundos
+Unit_7;Idolatry;Idolatría
+Unit_7;Idolatrous;Idólatra
+Unit_7;Greedy;Codicioso / Avaro
+Unit_7;Fanatic / Fanatical;Fanático
+Unit_7;Over-the-top;Exagerado / Desmedido
+Unit_7;Content;Contento / Satisfecho
+Unit_7;Displease;Desagradar / Disgustar
+Unit_7;Hinder;Obstaculizar / Impedir
+Unit_7;Temptation;Tentación
+Unit_7;Spiritual poverty;Pobreza espiritual
+Unit_7;Foolishness;Necedad / Insensatez
+Unit_7;Haughtiness;Altivez
+Unit_7;Arrogance;Arrogancia
+Unit_7;Gossip;Chisme / Murmuración
+Unit_7;Slander;Calumnia / Difamación
+Unit_7;Deceive;Engañar
+Unit_7;Vengeance;Venganza
+Unit_7;Discontent;Descontento / Inconforme
+Unit_7;Wicked;Malvado / Perverso
+Unit_7;Carnal;Carnal
+Unit_7;Worldly;Mundano
+Unit_7;Materialistic;Materialista
+Unit_7;In the flesh;En la carne
+Unit_7;Unfaithfulness;Infidelidad
+Unit_7;Deceit;Engaño
+Unit_7;Disbelief;Incredulidad
+Unit_7;Participate in others sins;Participar en pecados ajenos
+Unit_7;Wickedness;Maldad / Iniquidad
+Unit_7;Stubborn;Tercos / Obstinados
+Unit_7;Unbelieving;Incrédulos
+Unit_7;Hardhearted;Duros de corazón
+Unit_7;Secret sins;Pecados ocultos / secretos
+Unit_7;Idolaters;Idólatras
+Unit_7;Vices;Vicios
+Unit_7;Avoid sin;Evitar el pecado
+Unit_8;Altercations;Altercados / Discusiones
+Unit_8;Integrity;Integridad
+Unit_8;Wrath;Ira / Cólera
+Unit_8;Bad temper;Mal genio / Mal carácter
+Unit_8;Pride;Orgullo / Soberbia
+Unit_8;Envy;Envidia
+Unit_8;Resentful;Rencoroso / Resentido
+Unit_8;Humble oneself;Humillarse / Ser humilde
+Unit_8;Submit;Someterse
+Unit_8;Willingness;Disposición / Buena voluntad
+Unit_8;Mindset;Mentalidad
+Unit_8;Flaws;Defectos / Imperfecciones
+Unit_8;Capabilities;Capacidades / Habilidades
+Unit_8;Scars;Cicatrices / Secuelas
+Unit_8;Hypocrisy;Hipocresía
+Unit_8;Play the hypocrite;Fingir / Actuar con hipocresía
+Unit_8;Steadfastness;Firmeza / Constancia
+Unit_8;Assurance;Seguridad / Certeza / Convicción
+Unit_8;Courageous;Valiente / Corajudo
+Unit_8;Cowardly;Cobarde
+Unit_8;Ashamed;Avergonzado
+Unit_8;Spiritual identity;Identidad espiritual
+Unit_8;Vanities of life;Vanidades de la vida
+Unit_9;Modesty;Modestia / Sencillez
+Unit_9;Mercy;Misericordia
+Unit_9;Upright;Recto / Íntegro
+Unit_9;Righteous;Justo / Recto
+Unit_9;Merciful and gracious;Misericordioso y clemente
+Unit_9;Good works;Buenas obras
+Unit_9;Deeds;Obras / Actos
+Unit_9;Largeness of heart;Anchura de corazón
+Unit_9;Prudence;Prudencia
+Unit_9;Imprudent;Imprudente
+Unit_9;Virtues;Virtudes
+Unit_9;Compassion;Compasión
+Unit_9;Generosity;Generosidad
+Unit_9;Generous;Generoso
+Unit_9;Noble;Noble
+Unit_9;Justice;Justicia
+Unit_9;Fair;Justo / Imparcial
+Unit_9;Fruits of the Spirit;Frutos del Espíritu
+Unit_9;Qualities;Cualidades
+Unit_9;Human behavior;Comportamiento humano
+Unit_9;Righteousness;Justicia / Rectitud
+Unit_9;Harmony;Armonía
+Unit_9;Bear fruit;Dar fruto
+Unit_9;Suffers long;Sufrido / Paciente (el amor es sufrido)
+Unit_9;Kind;Benigno / Bondadoso / Amable
+Unit_9;Kindness;Bondad / Amabilidad
+Unit_9;Parade itself;Jactarse / Alardear / Hacer alarde
+Unit_9;Puffed up;Envanece / Engreído / Inflado de orgullo
+Unit_9;Boastful;Jactancioso / Presumido
+Unit_9;Tolerance;Tolerancia
+Unit_9;Tolerate;Tolerar / Soportar
+Unit_9;Trustworthy;Confiable / Digno de confianza
+Unit_9;Grudges;Rencores / Resentimientos
+Unit_9;Humiliate;Humillar
+Unit_10;Spiritual growth;Crecimiento espiritual
+Unit_10;Triumph;Triunfo / Victoria
+Unit_10;Reflection;Reflexión / Meditación
+Unit_10;Guidance;Orientación / Guía
+Unit_10;Rejoice;Regocijarse / Alegrarse
+Unit_10;Diligent;Diligente / Aplicado
+Unit_10;Diligence;Diligencia
+Unit_10;Steadfast;Firme / Constante
+Unit_10;Distrust;Desconfiar
+Unit_10;Despair;Desesperación
+Unit_10;Anguish;Angustia
+Unit_10;Discouraged;Desanimado / Desalentado
+Unit_10;Vanity;Vanidad
+Unit_10;Prudent;Prudente
+Unit_10;Dependent;Dependiente
+Unit_10;Reliant;Acomodado
+Unit_10;Whim;Capricho
+Unit_10;Tribulations;Tribulaciones / Pruebas
+Unit_10;Surrender;Entregar / Rendir
+Unit_10;Conviction;Convicción
+Unit_10;Cry out;Clamar
+Unit_10;Call upon;Suplicar
+Unit_10;Have mercy;Ten misericordia
+Unit_10;Align ourselves with God;Alinearse con Dios
+Unit_10;Endure hardship;Soportar dificultades / pruebas
+Unit_10;Win Gods heart;Ganarse el corazón de Dios
+Unit_10;Kneel down;Arrodillarse
+Unit_10;Spiritual maturity;Madurez espiritual
+Unit_10;Conduct ourselves;Comportarse / Conducirse
+Unit_10;Good manners;Buenos modales / Educación
+Unit_10;Admonish;Amonestar / Advertir
+Unit_10;Exhort;Exhortar / Animar
+Unit_10;Encourage;Alentar / Animar
+Unit_10;Progress (verb);Progresar / Avanzar
+Unit_10;Strive to mature;Esforzarse por madurar
+Unit_10;Put into practice;Poner en práctica
+Unit_10;Learning journey;Recorrido / Camino de aprendizaje
+Unit_10;Pleas;Súplicas / Ruegos
+Unit_10;Persecuted;Perseguido
+Unit_10;Persecution;Persecución
+Unit_10;Slandered;Calumniado / Difamado
+Unit_11;Matrimony;Matrimonio
+Unit_11;Upbringing;Crianza / Educación en el hogar
+Unit_11;Peers;Compañeros / Pares
+Unit_11;Mock;Burlarse / Mofarse
+Unit_11;Mockery;Burla / Mofa
+Unit_11;Bullying;Acoso escolar / Intimidación
+Unit_11;Coercion;Coerción / Presión forzada
+Unit_11;Debauchery;Desenfreno / Libertinaje
+Unit_11;Well-mannered;Educado / De buenos modales
+Unit_11;Faculty;Cuerpo docente / Profesores
+Unit_11;Raise;Criar / Educar
+Unit_11;Instill;Inculcar
+Unit_11;Fall in love;Enamorarse
+Unit_11;Commitment;Compromiso / Entrega
+Unit_11;Commit oneself;Comprometerse / Entregarse
+Unit_11;Lukewarm;Tibio / Indiferente
+Unit_11;Spouse;Cónyuge / Esposo(a)
+Unit_11;Strife;Contienda / Discordia
+Unit_11;Hatred;Odio / Aborrecimiento
+Unit_11;Break apart;Separarse / Desintegrarse (el hogar)
+Unit_11;Precarious;Precario / Difícil
+Unit_12;Believers;Creyentes
+Unit_12;Congregate;Congregarse
+Unit_12;Disciples;Discípulos
+Unit_12;Preach;Predicar
+Unit_12;Testimony;Testimonio
+Unit_12;Intimate fellowship;Comunión íntima
+Unit_12;Fellowship;Compañerismo
+Unit_12;Do Gods will;Hacer la voluntad de Dios
+Unit_12;Longings;Anhelos / Deseos profundos
+Unit_12;Dear friend;Amigo entrañable / querido
+Unit_12;Comfort;Consolar / Reconfortar
+Unit_12;Catastrophe;Catástrofe / Desastre
+Unit_12;Collapse;Derrumbarse / Colapsar
+Unit_12;First-time guests;Invitados por primera vez
+Unit_12;Newcomers;Nuevos creyentes / Recién llegados
+Unit_12;Priests;Sacerdotes
+Unit_12;Evangelize;Evangelizar
+Unit_12;Apostle;Apóstol
+Unit_12;Congregation;Congregación
+Unit_12;House of the Lord;Casa del Señor
+Unit_13;Real estate;Bienes raíces / Propiedades
+Unit_13;Living expenses;Gastos de manutención / Sustento
+Unit_13;Serve as a judge;Servir como juez
+Unit_13;Institutions;Instituciones
+Unit_13;Political party;Partido político
+Unit_13;Elections;Elecciones
+Unit_13;Ruler;Gobernante / Mandatario
+Unit_13;Patriarchs;Patriarcas
+Unit_13;Comply with regulations;Cumplir con las normas / regulaciones
+Unit_13;Offender;Infractor / Transgresor
+Unit_13;Political sphere;Esfera política
+Unit_13;Political field;Campo político
+Unit_13;Bribe;Sobornar
+Unit_13;Be bribed;Ser sobornado
+Unit_13;Cast a vote;Emitir un voto / Votar
+Unit_13;Supporters;Simpatizantes / Seguidores
+Unit_13;Negligence;Negligencia / Descuido
+Unit_13;Appoint;Designar / Nombrar
+Unit_13;Guidelines;Directrices / Pautas
+Unit_13;Prosper;Prosperar
+Unit_13;Tithes;Diezmos
+Unit_13;Tithe (verb);Diezmar / Dar el diezmo
+Unit_13;Offerings;Ofrendas
+Unit_13;Storehouse;Alfolí / Granero / Despensa
+Unit_13;Entrepreneurship;Emprendimiento
+Unit_13;Entrepreneurs;Emprendedores
+Unit_13;Net profit;Ganancia neta / Utilidad neta
+Unit_13;Profitability;Rentabilidad
+Unit_13;Operating expenses;Gastos operativos
+Unit_13;Raw materials;Materias primas
+Unit_13;Accounting;Contabilidad
+Unit_13;Reinvest;Reinvertir
+Unit_13;Scarce;Escaso / Limitado
+Unit_13;Raise money;Recaudar fondos / dinero
+Unit_13;Wages;Salarios / Sueldos
+Unit_13;Windows of heaven;Ventanas de los cielos
+Unit_13;Pour out blessing;Derramar bendición
+Unit_13;Levites;Levitas
+Unit_13;Harvest (verb);Cosechar / Recolectar
+Unit_13;Crops;Cosechas / Cultivos
+Unit_14;Statues;Estatuas
+Unit_14;Figurines;Figurillas
+Unit_14;Porcelain;Porcelana
+Unit_14;Gold-plated;Bañado en oro
+Unit_14;Keepsake;Recuerdo (objeto que guardas de un lugar o de un viaje)
+Unit_14;Memento;Recuerdo (objeto que evoca a alguien o algo del pasado)
+Unit_14;Scapular;Escapulario
+Unit_14;Superstition;Superstición
+Unit_14;Amulet;Amuleto (objeto al que se atribuye poder protector)
+Unit_14;Charm;Amuleto (objeto pequeño que se lleva para la buena suerte)
+Unit_14;Credibility;Credibilidad
+Unit_14;Disrespectful;Irrespetuoso
+Unit_14;Disrespect;Faltar el respeto
+Unit_14;Soap operas;Telenovelas
+Unit_14;Portray;Retratar / Representar
+Unit_14;Cast;Elegir elenco / Reparto
+Unit_14;Lead actor;Actor principal / Protagonista
+Unit_14;Broadcast;Transmitir / Emitir
+Unit_14;Distraction;Distracción
+Unit_14;Judgment;Criterio / Juicio propio
+Unit_14;Physical appearance;Apariencia física
+Unit_14;Episode;Episodio / Capítulo
+Unit_14;Get distracted;Distraerse
+Unit_14;Exercise their own judgment;Ejercer su propio criterio
+Unit_15;Neglect;Descuidar / Desatender
+Unit_15;Get rid of;Deshacerse de
+Unit_15;Turn away from;Apartarse de / Alejarse de
+Unit_15;Attain;Alcanzar / Lograr
+Unit_15;Hold back;Contenerse
+Unit_15;Restrain oneself;Refrenarse
+Unit_15;Overlook;Pasar por alto
+Unit_15;Seek revenge;Buscar venganza
+Unit_15;Press on;Seguir adelante / Perseverar
+Unit_15;Turn away;Aplacar / Apartarse
+Unit_15;Forsake;Abandonar / Renunciar a
+Unit_15;Take advantage of;Aprovecharse de
+Unit_15;Clash;Chocar / Entrar en conflicto
+Unit_15;Disintegrate;Desintegrarse / Descomponerse
+Unit_15;Deduce;Deducir / Inferir
+Unit_15;Dwell;Habitar / Morar
+Unit_15;Dwelt;Habitó / Moró
+Unit_15;Pass away;Fallecer / Morir
+Unit_15;Long for;Anhelar / Desear profundamente
+Unit_15;Starve;Morirse de hambre / Pasar hambre
+Unit_15;Pile up;Acumularse / Amontonarse
+Unit_15;Seize;Embargar / Confiscar
+Unit_15;Single out;Señalar / Aislar
+Unit_15;Exert;Ejercer (influencia / manipulación)
+Unit_15;Be swayed;Dejarse llevar / Influenciar
+Unit_15;Aid;Auxiliar / Ayudar
+Unit_15;Prevail;Prevalecer
+Unit_15;Cleanse;Purificar / Limpiar
+Unit_15;Deal with;Tratar con / Lidiar con
+Unit_15;Embrace;Acoger / Abrazar
+Unit_15;Endow;Dotar / Conceder capacidades
+Unit_15;Divide in half;Dividir por la mitad
+Unit_15;Admire;Admirar
+Unit_15;Intervene;Intervenir
+Unit_15;Retain;Conservar / Retener
+Unit_15;Shy away from;Evitar / Rehuir
+Unit_15;Set aside;Apartar / Reservar
+Unit_15;Account for;Tener en cuenta / Considerar
+Unit_15;Oversee;Supervisar / Velar por
+Unit_16;Persist;Persistir / Continuar
+Unit_16;Sink in;Calar / Asimilarse / Entenderse bien
+Unit_16;Fall back into;Recaer en / Volver a caer en
+Unit_16;Remain silent;Permanecer en silencio / Callado
+Unit_16;Navigate;Desenvolverse / Navegar
+Unit_16;Acquire;Adquirir
+Unit_16;Set apart;Distinguir / Diferenciar / Separar
+Unit_16;Disturb;Perturbar / Molestar
+Unit_16;Investigate;Investigar / Averiguar
+Unit_16;Look out for;Estar atento a / Buscar señales
+Unit_16;Warn;Advertir / Avisar
+Unit_16;Starve to death;Matar de hambre
+Unit_16;Kill from thirst;Matar de sed
+Unit_16;Forbid;Prohibir
+Unit_16;Forbade;Prohibido
+Unit_16;Dare;Atreverse a
+Unit_16;Stand out;Destacar / Sobresalir
+Unit_16;Resemble;Asemejarse a / Parecerse a
+Unit_16;Engulf;Envolver / Engullir
+Unit_16;Decipher;Descifrar
+Unit_16;Wipe out;Aniquilar / Exterminar
+Unit_16;Bury;Enterrar / Sepultar
+Unit_16;Bake;Hornear
+Unit_16;Conclude;Concluir / Llegar a la conclusión
+Unit_16;Prevent;Impedir / Evitar
+Unit_16;Suppose;Suponer
+Unit_16;Withstand someone face-to-face;Resistir / Oponerse cara a cara
+Unit_16;Withdraw;Retirarse / Apartarse
+Unit_16;Expand on;Ampliar / Desarrollar (un tema)
+Unit_16;Acknowledge;Reconocer / Saludar / Hacer caso
+Unit_16;Scold;Regañar / Reprender
+Unit_16;Back down;Echarse atrás / Retroceder
+Unit_16;Lie down;Recostarse / Acostarse
+Unit_16;Lead someone beside;Guiar / Conducir a alguien junto a
+Unit_16;Fathom;Comprender / Sondear / Entender a fondo
+Unit_16;Faint;Desmayar / Desfallecer / Rendirse
+Unit_16;Encounter;Encontrarse con / Experimentar
+Unit_16;Lift up;Levantar / Animar / Fortalecer
+Unit_16;Endure;Soportar / Resistir
+Unit_16;Withstand;Afrontar / Resistir
+Unit_17;Give free rein;Dar rienda suelta
+Unit_17;Go hand in hand;Ir de la mano
+Unit_17;Sit idly by;Quedarse de brazos cruzados
+Unit_17;Within our reach;A nuestro alcance
+Unit_17;Set our hearts on;Poner el corazón en
+Unit_17;Set a good example;Dar un buen ejemplo
+Unit_17;Command respect;Imponer respeto
+Unit_17;In good standing;Estar a bien / En buena posición
+Unit_17;Stray from the path;Desviarse del camino
+Unit_17;Meet the requirements;Cumplir los requisitos
+Unit_17;Put oneself in someone elses shoes;Ponerse en los zapatos de otro
+Unit_17;Fall ill;Enfermarse / Caer enfermo
+Unit_17;Out of curiosity;Por curiosidad
+Unit_17;Offer a helping hand;Echar una mano / Ayudar
+Unit_17;Make a bad deal;Hacer un mal trato / negocio
+Unit_17;Consider the consequences;Considerar las consecuencias
+Unit_17;Point out faults;Señalar defectos / Faltas
+Unit_17;Meet in the middle;Llegar a un punto medio
+Unit_17;Pretend to be clueless;Hacerse el desentendido
+Unit_17;Closed script;Guion cerrado
+Unit_17;Touch ones heart;Tocar el corazón
+Unit_17;Exercise their free will;Ejercer su libre albedrío
+Unit_17;Give a chance;Dar una oportunidad
+Unit_17;From all walks of life;De todos los ámbitos / estratos sociales
+Unit_17;Have the final say;Tener la última palabra
+Unit_17;To the letter;Al pie de la letra
+Unit_17;The root of the problem;La raíz del problema
+Unit_17;Go in one ear and out the other;Entrar por un oído y salir por el otro
+Unit_18;Make room;Hacer espacio / Dar lugar
+Unit_18;Waste time;Desperdiciar el tiempo
+Unit_18;With all your senses;Con todos tus sentidos
+Unit_18;Put your heart into it;Poner el corazón en ello
+Unit_18;Set a trap;Tender una trampa
+Unit_18;Set on fire;Prender fuego / Incendiar
+Unit_18;At work;Estar actuando / En marcha
+Unit_18;Set limits;Poner límites
+Unit_18;Beyond what we know;Más allá de lo que sabemos
+Unit_18;Be to be blamed;Ser digno de reproche / Tener la culpa
+Unit_18;Be carried away;Dejarse arrastrar / Llevar
+Unit_18;Hang out with;Pasar el rato / Juntarse con
+Unit_18;Hold ones head high;Mantener la frente en alto
+Unit_18;Stand strong;Mantenerse firme
+Unit_18;I shall not want;Nada me faltará
+Unit_18;Urge to cry;Ganas de llorar / Impulso de llorar
+Unit_18;Disrupt sleep;Interrumpir / Alterar el sueño
+Unit_18;Open doors;Abrir puertas
+Unit_18;Exercise patience;Ejercer la paciencia
+Unit_18;Give assistance;Brindar asistencia / Ayudar
+Unit_18;Celebrate achievements;Celebrar los logros
+Unit_18;Enjoy abundance;Disfrutar de abundancia
+Unit_18;Be consistent;Ser coherente / Consistente
+Unit_18;Stir the heart;Conmover / Mover el corazón
+Unit_18;Run out of;Quedarse sin (dinero / fondos)
+Unit_18;Fall short;Quedarse corto / No alcanzar
+Unit_18;Pay a lot of attention;Prestar mucha atención
+Unit_18;Remain steadfast in your mind;Permanecer firme en la mente
+Unit_19;Tied down;Atado
+Unit_19;Enslaved;Esclavizado
+Unit_19;Bold;Atrevido / Audaz
+Unit_19;Mindful;Consciente / Atento
+Unit_19;In an orderly fashion;De manera ordenada
+Unit_19;Composed of;Compuesto de
+Unit_19;Made up of;Conformado por
+Unit_19;Housed;Alojado / Resguardado
+Unit_19;In the meantime;Mientras tanto
+Unit_19;Unexpectedly;Inesperadamente / De sorpresa
+Unit_19;Isolated;Aislado
+Unit_19;Excluded;Excluido / Apartado
+Unit_19;Upside down;Patas arriba / Al revés
+Unit_19;In advance;De antemano
+Unit_19;Removed from;Distante / Alejado de
+Unit_19;In danger;En peligro
+Unit_19;Suddenly;De repente / Súbitamente
+Unit_19;Exceedingly;Sumamente / En gran manera
+Unit_19;Carelessly;Descuidadamente / Sin pensar
+Unit_19;Thoroughly;Minuciosamente / A fondo
+Unit_19;Disheartened;Desalentado / Desanimado
+Unit_19;Astonished;Asombrado / Atónito
+Unit_19;Just barely;A duras penas / Con lo justo
+Unit_19;Firmly established;Firmemente establecido
+Unit_19;Tied together;Estar ligados / Unidos
+Unit_19;Misguided concept;Concepto erróneo / equivocado
+Unit_19;In unison;Al unísono / Conjuntamente
+Unit_19;Skeptical;Escéptico
+Unit_19;Stagnant;Estancado
+Unit_19;Vice versa;Viceversa / Al contrario
+Unit_19;Not necessarily;No necesariamente
+Unit_19;Over and over again;Una y otra vez / Repetidamente
+Unit_19;Highly skilled;Altamente capacitado / Experto
+Unit_19;Otherwise;De lo contrario / Si no
+Unit_19;At the very least;Por lo menos / Como mínimo
+Unit_19;Regardless of whether;Independientemente de si / Sin importar si
+Unit_19;Back then;En aquel entonces / En ese tiempo
+Unit_19;On the contrary;Por el contrario / Al contrario
+Unit_19;Genuinely;Genuinamente / Sinceramente
+Unit_19;Straightforward;Sencillo / Directo / Claro
+Unit_19;Continually;Continuamente / Constantemente
